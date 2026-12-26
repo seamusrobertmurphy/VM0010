@@ -312,7 +312,9 @@ gwp <- c(co2 = 1, ch4 = 28, n2o = 265)
 # https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
 ef_forestry <- c(co2 = 74100, ch4 = 4.15, n2o = 28.6)
 ef_transport <- c(co2 = 74100, ch4 = 3.9, n2o = 3.9)
-hv_tj_kg <- 43e-6
+# Diesel net calorific value, 43.0 TJ per Gg, 2006 IPCC Guidelines, volume 2, chapter 1, Table 1.2, page 1.18
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf
+hv_tj_kg <- 43.0 / 1e6
 density_kg_kl <- 840
 
 ef_fuel <- sum(ef_forestry * hv_tj_kg * density_kg_kl / 1000 * gwp)

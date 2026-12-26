@@ -576,9 +576,10 @@ $$EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000
 $$EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O}$$
 
 The emission factors are the IPCC defaults for diesel in forestry
-machinery and in road transport (IPCC 2006, Tables 3.3.1, 3.2.1 and
-3.2.2). The heating value and density are placeholders, which a project
-replaces with values for its own fuel.
+machinery and in road transport (IPCC 2006b, Tables 3.3.1, 3.2.1 and
+3.2.2). The heating value is the IPCC default for diesel, 43.0 TJ per
+thousand tonnes (IPCC 2006a, Table 1.2). The density is a placeholder,
+which a project replaces with the value for its own fuel.
 
 ``` r
 # Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)
@@ -589,7 +590,9 @@ gwp <- c(co2 = 1, ch4 = 28, n2o = 265)
 # https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
 ef_forestry <- c(co2 = 74100, ch4 = 4.15, n2o = 28.6)
 ef_transport <- c(co2 = 74100, ch4 = 3.9, n2o = 3.9)
-hv_tj_kg <- 43e-6
+# Diesel net calorific value, 43.0 TJ per Gg, 2006 IPCC Guidelines, volume 2, chapter 1, Table 1.2, page 1.18
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf
+hv_tj_kg <- 43.0 / 1e6
 density_kg_kl <- 840
 
 ef_fuel <- sum(ef_forestry * hv_tj_kg * density_kg_kl / 1000 * gwp)
@@ -1432,9 +1435,17 @@ Tropical Trees.” *Global Change Biology* 20 (10): 3177–90.
 
 </div>
 
+<div id="ref-ipcc2006intro" class="csl-entry">
+
+IPCC. 2006a. “Introduction.” In *2006 IPCC Guidelines for National
+Greenhouse Gas Inventories, Volume 2: Energy*. IGES, Japan.
+<https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf>.
+
+</div>
+
 <div id="ref-ipcc2006" class="csl-entry">
 
-IPCC. 2006. “Mobile Combustion.” In *2006 IPCC Guidelines for National
+———. 2006b. “Mobile Combustion.” In *2006 IPCC Guidelines for National
 Greenhouse Gas Inventories, Volume 2: Energy*. IGES, Japan.
 <https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf>.
 

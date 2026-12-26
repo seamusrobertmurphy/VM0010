@@ -1715,7 +1715,7 @@ div.column {
 <p>Equation 48 converts an emission factor per unit of energy into a factor per kilolitre of fuel. Equation 47 converts methane and nitrous oxide to CO<sub>2</sub> equivalents.</p>
 <p><span class="math display">\[EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000}\]</span></p>
 <p><span class="math display">\[EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O}\]</span></p>
-<p>The emission factors are the IPCC defaults for diesel in forestry machinery and in road transport <span class="citation" data-cites="ipcc2006">(<a href="#ref-ipcc2006" role="doc-biblioref">IPCC 2006</a>, Tables 3.3.1, 3.2.1 and 3.2.2)</span>. The heating value and density are placeholders, which a project replaces with values for its own fuel.</p>
+<p>The emission factors are the IPCC defaults for diesel in forestry machinery and in road transport <span class="citation" data-cites="ipcc2006">(<a href="#ref-ipcc2006" role="doc-biblioref">IPCC 2006b</a>, Tables 3.3.1, 3.2.1 and 3.2.2)</span>. The heating value is the IPCC default for diesel, 43.0 TJ per thousand tonnes <span class="citation" data-cites="ipcc2006intro">(<a href="#ref-ipcc2006intro" role="doc-biblioref">IPCC 2006a</a>, Table 1.2)</span>. The density is a placeholder, which a project replaces with the value for its own fuel.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf</span></span>
@@ -1725,12 +1725,14 @@ div.column {
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf</span></span>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>ef_forestry <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">co2 =</span> <span class="dv">74100</span>, <span class="at">ch4 =</span> <span class="fl">4.15</span>, <span class="at">n2o =</span> <span class="fl">28.6</span>)</span>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>ef_transport <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">co2 =</span> <span class="dv">74100</span>, <span class="at">ch4 =</span> <span class="fl">3.9</span>, <span class="at">n2o =</span> <span class="fl">3.9</span>)</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>hv_tj_kg <span class="ot">&lt;-</span> <span class="fl">43e-6</span></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>density_kg_kl <span class="ot">&lt;-</span> <span class="dv">840</span></span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>ef_fuel <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_forestry <span class="sc">*</span> hv_tj_kg <span class="sc">*</span> density_kg_kl <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> gwp)</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>ef_road <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_transport <span class="sc">*</span> hv_tj_kg <span class="sc">*</span> density_kg_kl <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> gwp)</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">ef_fuel =</span> ef_fuel, <span class="at">ef_road =</span> ef_road)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Diesel net calorific value, 43.0 TJ per Gg, 2006 IPCC Guidelines, volume 2, chapter 1, Table 1.2, page 1.18</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>hv_tj_kg <span class="ot">&lt;-</span> <span class="fl">43.0</span> <span class="sc">/</span> <span class="fl">1e6</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>density_kg_kl <span class="ot">&lt;-</span> <span class="dv">840</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>ef_fuel <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_forestry <span class="sc">*</span> hv_tj_kg <span class="sc">*</span> density_kg_kl <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> gwp)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>ef_road <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_transport <span class="sc">*</span> hv_tj_kg <span class="sc">*</span> density_kg_kl <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> gwp)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">ef_fuel =</span> ef_fuel, <span class="at">ef_road =</span> ef_road)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> ef_fuel  ef_road 
 2.954443 2.717766 </code></pre>
@@ -3266,8 +3268,11 @@ Brown, S., T. Pearson, N. Moore, A. Parveen, S. Ambagis, and D. Shoch. 2005. <sp
 <div id="ref-chave2014" class="csl-entry" role="listitem">
 Chave, Jérôme, Maxime Réjou-Méchain, Alberto Búrquez, Emmanuel Chidumayo, Matthew S. Colgan, Welington B. C. Delitti, et al. 2014. <span>“Improved Allometric Models to Estimate the Aboveground Biomass of Tropical Trees.”</span> <em>Global Change Biology</em> 20 (10): 3177–90. <a href="https://doi.org/10.1111/gcb.12629">https://doi.org/10.1111/gcb.12629</a>.
 </div>
+<div id="ref-ipcc2006intro" class="csl-entry" role="listitem">
+IPCC. 2006a. <span>“Introduction.”</span> In <em>2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy</em>. IGES, Japan. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf">https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf</a>.
+</div>
 <div id="ref-ipcc2006" class="csl-entry" role="listitem">
-IPCC. 2006. <span>“Mobile Combustion.”</span> In <em>2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy</em>. IGES, Japan. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf">https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf</a>.
+———. 2006b. <span>“Mobile Combustion.”</span> In <em>2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy</em>. IGES, Japan. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf">https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf</a>.
 </div>
 <div id="ref-ipcc2019" class="csl-entry" role="listitem">
 ———. 2019. <span>“2019 Refinement to the 2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories.”</span> IPCC, Switzerland. <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html">https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</a>.
