@@ -529,13 +529,15 @@ Table&nbsp;3.2: Harvested and extracted carbon for the three largest species in 
 <section id="eq6" class="level2">
 <h2 class="anchored" data-anchor-id="eq6">EQ6: Damaged trees</h2>
 <p><span class="math display">\[C_{RSD,j,i|BSL} = C_{EX,j,i|BSL} \times F_{RSD|BSL} \tag{6}\]</span></p>
-<p>where <span class="math inline">\(F_{RSD|BSL}\)</span> is the carbon in damaged trees for each tonne of carbon extracted. The methodology lists five values, all from tropical forests, and none for temperate forest. The example used the lowest, 1.74 for the Republic of Congo <span class="citation" data-cites="brown2005">(<a href="references.html#ref-brown2005" role="doc-biblioref">Brown et al. 2005</a>)</span>, which gives the smallest baseline emissions. A project in Virginia would need a published value for its own forest type.</p>
+<p>where <span class="math inline">\(F_{RSD|BSL}\)</span> is the carbon in damaged trees for each tonne of carbon extracted. The methodology lists five values, all from tropical forests, from 1.74 to 3.10. The example used 0.13, derived from a study of selection cutting in four hardwood stands in West Virginia <span class="citation" data-cites="lamson1985">(<a href="references.html#ref-lamson1985" role="doc-biblioref">Lamson, Smith, and Miller 1985</a>, Table 1)</span>.</p>
+<p>For every 640 cubic feet per acre marked for cutting, logging destroyed 53 and left 33 bent or leaning. Dividing the damaged 86 by 640 gives 0.13. The study measured wood volume, so the example assumed that damaged and harvested trees had similar wood density. The ratio leaves out the branches of damaged trees, which makes the baseline emissions smaller.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Residual stand damage factor, Republic of Congo, VM0010 v1.4, section 9.1, page 56</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>f_rsd <span class="ot">&lt;-</span> <span class="fl">1.74</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>strata <span class="ot">&lt;-</span> strata <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">c_rsd =</span> c_ex <span class="sc">*</span> f_rsd)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Logging damage in Appalachian hardwood stands, Lamson et al. (1985), Table 1, page 118</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://doi.org/10.1093/njaf/2.4.117</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Destroyed plus bent or leaning volume over marked volume (cubic feet per acre)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>f_rsd <span class="ot">&lt;-</span> <span class="fu">round</span>((<span class="dv">53</span> <span class="sc">+</span> <span class="dv">33</span>) <span class="sc">/</span> <span class="dv">640</span>, <span class="dv">2</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>strata <span class="ot">&lt;-</span> strata <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">c_rsd =</span> c_ex <span class="sc">*</span> f_rsd)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="eq7" class="level2">
@@ -576,17 +578,17 @@ Table&nbsp;3.3: Logging slash in each stratum and its parts (tC ha<sup>-1</sup>)
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">78.6</td>
 <td style="text-align: right;">39.2</td>
-<td style="text-align: right;">68.1</td>
+<td style="text-align: right;">5.1</td>
 <td style="text-align: right;">0.8</td>
-<td style="text-align: right;">108.4</td>
+<td style="text-align: right;">45.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">94.4</td>
 <td style="text-align: right;">39.3</td>
-<td style="text-align: right;">68.4</td>
+<td style="text-align: right;">5.1</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">124.5</td>
+<td style="text-align: right;">61.2</td>
 </tr>
 </tbody>
 </table>
@@ -601,11 +603,11 @@ Table&nbsp;3.3: Logging slash in each stratum and its parts (tC ha<sup>-1</sup>)
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
-<div id="ref-brown2005" class="csl-entry" role="listitem">
-Brown, S., T. Pearson, N. Moore, A. Parveen, S. Ambagis, and D. Shoch. 2005. <span>“Impact of Selective Logging on the Carbon Stocks of Tropical Forests: <span class="nocase">Republic of Congo</span> as a Case Study.”</span> Cooperative Agreement No. EEM-A-00-03-00006-00. Report submitted to the United States Agency for International Development.
-</div>
 <div id="ref-ipcc2006forest" class="csl-entry" role="listitem">
 IPCC. 2006. <span>“Forest Land.”</span> In <em>2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories, Volume 4: Agriculture, Forestry and Other Land Use</em>. IGES, Japan. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/4_Volume4/V4_04_Ch4_Forest_Land.pdf">https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/4_Volume4/V4_04_Ch4_Forest_Land.pdf</a>.
+</div>
+<div id="ref-lamson1985" class="csl-entry" role="listitem">
+Lamson, Neil I., H. Clay Smith, and Gary W. Miller. 1985. <span>“Logging Damage Using an Individual-Tree Selection Practice in <span>Appalachian</span> Hardwood Stands.”</span> <em>Northern Journal of Applied Forestry</em> 2 (4): 117–20. <a href="https://doi.org/10.1093/njaf/2.4.117">https://doi.org/10.1093/njaf/2.4.117</a>.
 </div>
 </div>
 </section>

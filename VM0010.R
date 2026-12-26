@@ -153,9 +153,10 @@ strata |>
 
 ## -----------------------------------------------------------------------------
 #| label: eq6
-# Residual stand damage factor, Republic of Congo, VM0010 v1.4, section 9.1, page 56
-# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
-f_rsd <- 1.74
+# Logging damage in Appalachian hardwood stands, Lamson et al. (1985), Table 1, page 118
+# https://doi.org/10.1093/njaf/2.4.117
+# Destroyed plus bent or leaning volume over marked volume (cubic feet per acre)
+f_rsd <- round((53 + 33) / 640, 2)
 
 strata <- strata |> mutate(c_rsd = c_ex * f_rsd)
 
@@ -631,7 +632,7 @@ credits <- baseline |>
     er = (c_fuel - pmin(0, ghg_bsl) + pmin(0, c_net_prj)) * (1 - lf_me) * (1 - u_deduction),
     cr = (pmax(0, c_net_prj) - pmax(0, ghg_bsl)) * (1 - u_deduction))
 
-credits |> filter(t %in% c(1:5, 10:12, 20, 30)) |> show_table(0)
+credits |> filter(t %in% c(1:5, 8:10, 20, 30)) |> show_table(0)
 
 
 ## -----------------------------------------------------------------------------
@@ -667,18 +668,18 @@ credits <- credits |> mutate(vcu_cr = cr - bu_cr)
 credits <- credits |> mutate(vcu_er = er - bu_er)
 
 credits |>
-  filter(t %in% c(1:5, 10:12, 20, 30)) |>
+  filter(t %in% c(1:5, 8:10, 20, 30)) |>
   select(t, er, bu_er, vcu_er, cr, bu_cr, vcu_cr) |>
   show_table(0)
 
 
 ## -----------------------------------------------------------------------------
 #| label: fig-credits
-#| fig-cap: "Verified Carbon Units in the first 11 project years of the worked example."
+#| fig-cap: "Verified Carbon Units in the first eight project years of the worked example."
 #| fig-width: 7
 #| fig-height: 3.5
 credits |>
-  filter(t <= 11) |>
+  filter(t <= 8) |>
   select(t, Reductions = vcu_er, Removals = vcu_cr) |>
   pivot_longer(-t) |>
   ggplot(aes(t, value, fill = name)) +

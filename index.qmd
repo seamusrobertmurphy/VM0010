@@ -13,7 +13,7 @@ Chapters 2 to 9 follow the order of the equations in the methodology. Each chapt
 
 The example is a dummy project in a Virginia hardwood forest. The tree diameters and species are real measurements from the Smithsonian forest plot at Front Royal. The plots, strata, harvest schedule, fuel use, fire and storm are invented. Defaults for temperate forest came from the IPCC and from the methodology.
 
-One default did not match the forest. The methodology lists damage to neighbouring trees for tropical forests only, so [equation 6](03-harvested-carbon.qmd#eq6) used the lowest tropical value.
+One default came from outside the methodology, which lists damage to neighbouring trees for tropical forests only. [Equation 6](03-harvested-carbon.qmd#eq6) used a value from hardwood stands in West Virginia [@lamson1985].
 
 ## Eligibility
 

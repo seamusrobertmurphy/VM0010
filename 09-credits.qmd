@@ -50,18 +50,18 @@ $$VCU_{ER,t^*} = ER_{t^*} - Bu_{ER,t^*} \tag{46}$$
 credits <- credits |> mutate(vcu_er = er - bu_er)
 
 credits |>
-  filter(t %in% c(1:5, 10:12, 20, 30)) |>
+  filter(t %in% c(1:5, 8:10, 20, 30)) |>
   select(t, er, bu_er, vcu_er, cr, bu_cr, vcu_cr) |>
   show_table(0)
 ```
 
 ```{r}
 #| label: fig-credits
-#| fig-cap: "Verified Carbon Units in the first 11 project years of the worked example."
+#| fig-cap: "Verified Carbon Units in the first eight project years of the worked example."
 #| fig-width: 7
 #| fig-height: 3.5
 credits |>
-  filter(t <= 11) |>
+  filter(t <= 8) |>
   select(t, Reductions = vcu_er, Removals = vcu_cr) |>
   pivot_longer(-t) |>
   ggplot(aes(t, value, fill = name)) +
@@ -74,6 +74,6 @@ credits |>
   theme(legend.position = "top")
 ```
 
-In year 1 the example earned `r format(round(credits$vcu_er[1]), big.mark = ",")` reduction credits and `r format(round(credits$vcu_cr[1]), big.mark = ",")` removal credits. The figure stops at year 11, because removals fell below zero from year 12, as [chapter 8](08-reductions.qmd#annual-results) explains.
+In year 1 the example earned `r format(round(credits$vcu_er[1]), big.mark = ",")` reduction credits and `r format(round(credits$vcu_cr[1]), big.mark = ",")` removal credits. The figure stops at year 8, because removals fell below zero from year 9, as [chapter 8](08-reductions.qmd#annual-results) explains.
 
 Every credit figure in this book came from dummy inputs and describes no real project.

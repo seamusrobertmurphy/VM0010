@@ -114,10 +114,10 @@ credits <- baseline |>
     er = (c_fuel - pmin(0, ghg_bsl) + pmin(0, c_net_prj)) * (1 - lf_me) * (1 - u_deduction),
     cr = (pmax(0, c_net_prj) - pmax(0, ghg_bsl)) * (1 - u_deduction))
 
-credits |> filter(t %in% c(1:5, 10:12, 20, 30)) |> show_table(0)
+credits |> filter(t %in% c(1:5, 8:10, 20, 30)) |> show_table(0)
 ```
 
-In year 4 the storm outweighed forest growth, so there were no removals. From year 12, the printed form of [equation 26](06-baseline.qmd#eq26) turned the baseline into a net gain of carbon. Equation 41 subtracts that gain, so removals fell below zero. From then on, emission reductions came only from fuel.
+In year 4 the storm outweighed forest growth, so there were no removals. From year 8, the printed form of [equation 26](06-baseline.qmd#eq26) turned the baseline into a net gain of carbon. From then on, emission reductions came only from fuel. Equation 41 subtracts the gain, so removals shrank in year 8 and fell below zero from year 9.
 
 ```{r}
 #| label: save-credits

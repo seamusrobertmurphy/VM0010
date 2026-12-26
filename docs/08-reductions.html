@@ -509,7 +509,7 @@ Table&nbsp;8.3: Uncertainty of each scenario, as a fraction of the mean, from th
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">er =</span> (c_fuel <span class="sc">-</span> <span class="fu">pmin</span>(<span class="dv">0</span>, ghg_bsl) <span class="sc">+</span> <span class="fu">pmin</span>(<span class="dv">0</span>, c_net_prj)) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> lf_me) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> u_deduction),</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">cr =</span> (<span class="fu">pmax</span>(<span class="dv">0</span>, c_net_prj) <span class="sc">-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, ghg_bsl)) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> u_deduction))</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>credits <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">10</span><span class="sc">:</span><span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">30</span>)) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>credits <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">8</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>)) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="tbl-eq40" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq40-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -531,83 +531,83 @@ Table&nbsp;8.4: Emission reductions (er) and removals (cr) by project year (tCO<
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">-8,686</td>
+<td style="text-align: right;">-6,370</td>
 <td style="text-align: right;">339</td>
 <td style="text-align: right;">338</td>
-<td style="text-align: right;">5,414</td>
+<td style="text-align: right;">4,025</td>
 <td style="text-align: right;">339</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">-12,103</td>
+<td style="text-align: right;">-7,472</td>
 <td style="text-align: right;">692</td>
 <td style="text-align: right;">338</td>
-<td style="text-align: right;">7,465</td>
+<td style="text-align: right;">4,686</td>
 <td style="text-align: right;">692</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">-14,754</td>
+<td style="text-align: right;">-7,807</td>
 <td style="text-align: right;">955</td>
 <td style="text-align: right;">338</td>
-<td style="text-align: right;">9,055</td>
+<td style="text-align: right;">4,887</td>
 <td style="text-align: right;">955</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">-16,639</td>
+<td style="text-align: right;">-7,376</td>
 <td style="text-align: right;">-333</td>
 <td style="text-align: right;">338</td>
-<td style="text-align: right;">9,986</td>
+<td style="text-align: right;">4,429</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">-17,757</td>
+<td style="text-align: right;">-6,179</td>
 <td style="text-align: right;">1,751</td>
 <td style="text-align: right;">338</td>
-<td style="text-align: right;">10,857</td>
+<td style="text-align: right;">3,910</td>
 <td style="text-align: right;">1,751</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2,011</td>
+<td style="text-align: right;">2,810</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">798</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6,274</td>
+<td style="text-align: right;">3,163</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">-3,111</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">-11,854</td>
+<td style="text-align: right;">11,303</td>
 <td style="text-align: right;">3,516</td>
-<td style="text-align: right;">338</td>
-<td style="text-align: right;">7,315</td>
-<td style="text-align: right;">3,516</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">-4,164</td>
-<td style="text-align: right;">3,869</td>
-<td style="text-align: right;">338</td>
-<td style="text-align: right;">2,701</td>
-<td style="text-align: right;">3,869</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">4,292</td>
-<td style="text-align: right;">4,222</td>
 <td style="text-align: right;">338</td>
 <td style="text-align: right;">203</td>
-<td style="text-align: right;">-70</td>
+<td style="text-align: right;">-7,787</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">99,529</td>
+<td style="text-align: right;">122,686</td>
 <td style="text-align: right;">7,046</td>
 <td style="text-align: right;">338</td>
 <td style="text-align: right;">203</td>
-<td style="text-align: right;">-92,483</td>
+<td style="text-align: right;">-115,640</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">291,113</td>
+<td style="text-align: right;">314,270</td>
 <td style="text-align: right;">10,576</td>
 <td style="text-align: right;">338</td>
 <td style="text-align: right;">203</td>
-<td style="text-align: right;">-280,537</td>
+<td style="text-align: right;">-303,694</td>
 </tr>
 </tbody>
 </table>
@@ -616,7 +616,7 @@ Table&nbsp;8.4: Emission reductions (er) and removals (cr) by project year (tCO<
 </figure>
 </div>
 </div>
-<p>In year 4 the storm outweighed forest growth, so there were no removals. From year 12, the printed form of <a href="./06-baseline.html#eq26">equation 26</a> turned the baseline into a net gain of carbon. Equation 41 subtracts that gain, so removals fell below zero. From then on, emission reductions came only from fuel.</p>
+<p>In year 4 the storm outweighed forest growth, so there were no removals. From year 8, the printed form of <a href="./06-baseline.html#eq26">equation 26</a> turned the baseline into a net gain of carbon. From then on, emission reductions came only from fuel. Equation 41 subtracts the gain, so removals shrank in year 8 and fell below zero from year 9.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(credits, <span class="at">file =</span> <span class="st">"data/08-reductions.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>

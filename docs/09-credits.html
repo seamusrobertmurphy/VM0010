@@ -333,7 +333,7 @@ window.Quarto = {
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>credits <span class="ot">&lt;-</span> credits <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">vcu_er =</span> er <span class="sc">-</span> bu_er)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>credits <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">10</span><span class="sc">:</span><span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">30</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">8</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, er, bu_er, vcu_er, cr, bu_cr, vcu_cr) <span class="sc">|&gt;</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="tbl-eq46" class="cell quarto-float quarto-figure quarto-figure-center anchored">
@@ -358,93 +358,93 @@ Table&nbsp;9.1: Reductions, removals, buffer credits and Verified Carbon Units b
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">5,414</td>
-<td style="text-align: right;">1,303</td>
-<td style="text-align: right;">4,111</td>
+<td style="text-align: right;">4,025</td>
+<td style="text-align: right;">955</td>
+<td style="text-align: right;">3,069</td>
 <td style="text-align: right;">339</td>
 <td style="text-align: right;">51</td>
 <td style="text-align: right;">288</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">7,465</td>
-<td style="text-align: right;">1,815</td>
-<td style="text-align: right;">5,649</td>
+<td style="text-align: right;">4,686</td>
+<td style="text-align: right;">1,121</td>
+<td style="text-align: right;">3,565</td>
 <td style="text-align: right;">692</td>
 <td style="text-align: right;">104</td>
 <td style="text-align: right;">588</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">9,055</td>
-<td style="text-align: right;">2,213</td>
-<td style="text-align: right;">6,842</td>
+<td style="text-align: right;">4,887</td>
+<td style="text-align: right;">1,171</td>
+<td style="text-align: right;">3,716</td>
 <td style="text-align: right;">955</td>
 <td style="text-align: right;">143</td>
 <td style="text-align: right;">812</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">9,986</td>
-<td style="text-align: right;">2,446</td>
-<td style="text-align: right;">7,540</td>
+<td style="text-align: right;">4,429</td>
+<td style="text-align: right;">1,056</td>
+<td style="text-align: right;">3,372</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">10,857</td>
-<td style="text-align: right;">2,664</td>
-<td style="text-align: right;">8,194</td>
+<td style="text-align: right;">3,910</td>
+<td style="text-align: right;">927</td>
+<td style="text-align: right;">2,983</td>
 <td style="text-align: right;">1,751</td>
 <td style="text-align: right;">263</td>
 <td style="text-align: right;">1,488</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">7,315</td>
-<td style="text-align: right;">1,778</td>
-<td style="text-align: right;">5,537</td>
-<td style="text-align: right;">3,516</td>
-<td style="text-align: right;">527</td>
-<td style="text-align: right;">2,988</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">2,701</td>
-<td style="text-align: right;">625</td>
-<td style="text-align: right;">2,077</td>
-<td style="text-align: right;">3,869</td>
-<td style="text-align: right;">580</td>
-<td style="text-align: right;">3,289</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
 <td style="text-align: right;">203</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">203</td>
-<td style="text-align: right;">-70</td>
-<td style="text-align: right;">-11</td>
-<td style="text-align: right;">-60</td>
+<td style="text-align: right;">798</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">679</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">-3,111</td>
+<td style="text-align: right;">-467</td>
+<td style="text-align: right;">-2,645</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">-7,787</td>
+<td style="text-align: right;">-1,168</td>
+<td style="text-align: right;">-6,619</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">203</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">203</td>
-<td style="text-align: right;">-92,483</td>
-<td style="text-align: right;">-13,873</td>
-<td style="text-align: right;">-78,611</td>
+<td style="text-align: right;">-115,640</td>
+<td style="text-align: right;">-17,346</td>
+<td style="text-align: right;">-98,294</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">30</td>
 <td style="text-align: right;">203</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">203</td>
-<td style="text-align: right;">-280,537</td>
-<td style="text-align: right;">-42,081</td>
-<td style="text-align: right;">-238,456</td>
+<td style="text-align: right;">-303,694</td>
+<td style="text-align: right;">-45,554</td>
+<td style="text-align: right;">-258,140</td>
 </tr>
 </tbody>
 </table>
@@ -455,7 +455,7 @@ Table&nbsp;9.1: Reductions, removals, buffer credits and Verified Carbon Units b
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>credits <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">&lt;=</span> <span class="dv">11</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">&lt;=</span> <span class="dv">8</span>) <span class="sc">|&gt;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, <span class="at">Reductions =</span> vcu_er, <span class="at">Removals =</span> vcu_cr) <span class="sc">|&gt;</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>t) <span class="sc">|&gt;</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(t, value, <span class="at">fill =</span> name)) <span class="sc">+</span></span>
@@ -473,13 +473,13 @@ Table&nbsp;9.1: Reductions, removals, buffer credits and Verified Carbon Units b
 <img src="09-credits_files/figure-html/fig-credits-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-credits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.1: Verified Carbon Units in the first 11 project years of the worked example.
+Figure&nbsp;9.1: Verified Carbon Units in the first eight project years of the worked example.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>In year 1 the example earned 4,111 reduction credits and 288 removal credits. The figure stops at year 11, because removals fell below zero from year 12, as <a href="./08-reductions.html#annual-results">chapter 8</a> explains.</p>
+<p>In year 1 the example earned 3,069 reduction credits and 288 removal credits. The figure stops at year 8, because removals fell below zero from year 9, as <a href="./08-reductions.html#annual-results">chapter 8</a> explains.</p>
 <p>Every credit figure in this book came from dummy inputs and describes no real project.</p>
 
 

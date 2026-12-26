@@ -78,13 +78,16 @@ Slash is the dead wood left on the forest floor. It has three parts, the unextra
 
 $$C_{RSD,j,i|BSL} = C_{EX,j,i|BSL} \times F_{RSD|BSL} \tag{6}$$
 
-where $F_{RSD|BSL}$ is the carbon in damaged trees for each tonne of carbon extracted. The methodology lists five values, all from tropical forests, and none for temperate forest. The example used the lowest, 1.74 for the Republic of Congo [@brown2005], which gives the smallest baseline emissions. A project in Virginia would need a published value for its own forest type.
+where $F_{RSD|BSL}$ is the carbon in damaged trees for each tonne of carbon extracted. The methodology lists five values, all from tropical forests, from 1.74 to 3.10. The example used 0.13, derived from a study of selection cutting in four hardwood stands in West Virginia [@lamson1985, Table 1].
+
+For every 640 cubic feet per acre marked for cutting, logging destroyed 53 and left 33 bent or leaning. Dividing the damaged 86 by 640 gives 0.13. The study measured wood volume, so the example assumed that damaged and harvested trees had similar wood density. The ratio leaves out the branches of damaged trees, which makes the baseline emissions smaller.
 
 ```{r}
 #| label: eq6
-# Residual stand damage factor, Republic of Congo, VM0010 v1.4, section 9.1, page 56
-# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
-f_rsd <- 1.74
+# Logging damage in Appalachian hardwood stands, Lamson et al. (1985), Table 1, page 118
+# https://doi.org/10.1093/njaf/2.4.117
+# Destroyed plus bent or leaning volume over marked volume (cubic feet per acre)
+f_rsd <- round((53 + 33) / 640, 2)
 
 strata <- strata |> mutate(c_rsd = c_ex * f_rsd)
 ```
