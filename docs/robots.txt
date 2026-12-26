@@ -1,1 +1,1 @@
-Sitemap: https://seamusrobertmurphy.github.io/VM0010-starter-template/sitemap.xml
+Sitemap: https://seamusrobertmurphy.github.io/VM0010/sitemap.xml

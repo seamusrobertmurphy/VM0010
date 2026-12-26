@@ -4,14 +4,15 @@ project:
 
 website:
   title: "VM0010"
+  site-url: https://seamusrobertmurphy.github.io/VM0010/
+  repo-url: https://github.com/seamusrobertmurphy/VM0010
   navbar:
     left:
-      - href: VM0010-starter-template.qmd
+      - href: index.qmd
 
 format:
   html:
     theme: cosmo
-    css: styles.css
     toc: true
 
 editor: visual

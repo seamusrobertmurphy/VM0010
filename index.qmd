@@ -1,0 +1,967 @@
+---
+title: "Reporting Template"
+date: 2024-11-04
+author: 
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351 
+    email: seamusrobertmurphy@gmail.com
+abstract: > 
+  The following workflow provides a example script for quantifying 
+  greenhouse gas emissions reduction of projects designed under the
+  [VM0010 (V1.4)](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf) methodology.
+keywords:
+  - REDD+
+  - VCS
+  - IFM
+  - Carbon verification
+format: 
+  html:
+    toc: true
+    toc-location: right
+    toc-title: "**Contents**"
+    toc-depth: 5
+    toc-expand: 4
+    theme: [minimal, styles.scss]
+highlight-style: github
+bibliography: references.bib
+df-print: kable
+prefer-html: true
+aliases:
+  - VM0010-starter-template.html
+---
+
+```{r setup}
+#| warning: false
+#| message: false
+#| error: false
+#| include: false
+#| echo: false
+
+#install.packages("easypackages")
+pacman::p_load(
+  "animation",
+  "BIOMASS",
+  "dataMaid",
+  "dplyr",
+  "extrafont",
+  "htmltools",
+  "janitor",
+  "kableExtra",
+  "knitr",
+  "openxlsx",
+  "tinytex")
+
+knitr::opts_chunk$set(
+            echo = TRUE, 
+            message = FALSE, 
+            warning = FALSE,
+            error = TRUE, 
+            comment = NA, 
+            tidy.opts = list(width.cutoff = 60))
+
+options(htmltools.dir.version = FALSE, htmltools.preserve.raw = FALSE)
+sf::sf_use_s2(use_s2 = FALSE)
+```
+
+```{css, echo=FALSE, class.source = 'foldable'}
+div.column {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+}
+
+#TOC::before {
+  content: "";
+  display: block;
+  height: 50px;
+  width: 200px;
+  background-image: url(https://verra.org/wp-content/uploads/2024/11/VCS-overview-300x254-1.webp);
+  background-size: contain;
+  background-position: center;
+  background-position: 50% 50%;
+  padding-top: 5px !important;
+  background-repeat: no-repeat;
+}
+```
+
+# 1. Import
+
+#### Import dummy data {#sec-1.1}
+
+```{r dummy-import}
+#| warning: false
+#| message: false
+#| error: false
+#| echo: true
+
+set.seed(333)
+dataset_raw <- openxlsx::read.xlsx("./assets/dataset_raw.xlsx")
+write.csv(dataset_raw, "./assets/dataset_tidy.csv", row.names = FALSE)
+dataset_tidy <- read.csv("./assets/dataset_tidy.csv")
+dataset_tidy |> kbl() |> kable_styling()
+```
+
+#### Review dummy data {#sec-1.2}
+
+```{r dummy-audit}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: false
+#| echo: true
+
+str(dataset_tidy)
+dplyr::count(dataset_tidy, Species..j.)
+
+saveHTML(dataMaid::makeDataReport(
+  dataset_tidy,
+  output = "html",
+  codebook = TRUE,
+  onlyProblematic = TRUE,
+  visuals = setVisuals(all = "basicVisual"),
+  replace = TRUE
+  )
+) # output "dataMaid_dataset_tidy.html" shown in Appendix A.1
+```
+
+```{r dummy-audit-quiet}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: false
+
+str(dataset_tidy)
+dplyr::count(dataset_tidy, Species..j.)
+```
+
+# 2. Tidy
+
+#### Tidy dummy data {#sec-1.3}
+
+Clean dataset and relabel to match [VM0010 Verra Methodology](https://verra.org/wp-content/uploads/2018/03/VM0010-Methodology-for-IMF-LtPF-v1.3_0.pdf) and [Tidyverse style guide](https://style.tidyverse.org/)
+
+```{r dummy-audit-tidy}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: true
+
+data.table::setnames(dataset_tidy, old = "Stratum..i.", new = "stratum_i", skip_absent = TRUE)
+data.table::setnames(dataset_tidy, old = "Species..j.", new = "species_j", skip_absent = TRUE)
+data.table::setnames(dataset_tidy, old = "Plot..sp.", new = "plot_sp", skip_absent = TRUE)
+data.table::setnames(dataset_tidy, old = "Tree..l.", new = "tree_l", skip_absent = TRUE)
+data.table::setnames(dataset_tidy, old = "Volume..V_.l.j.I.sp..", new = "volume", skip_absent = TRUE)
+dataset_tidy$species_j[dataset_tidy$species_j == "sp4"] <- "Sp4"
+dataset_tidy$species_j  = as.factor(dataset_tidy$species_j)
+dataset_tidy$stratum_i  = as.factor(dataset_tidy$stratum_i)
+```
+
+Compute new variables & save copy of cleaned `dataset_tidy.csv`
+
+```{r dummy-audit-save}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: true
+
+dataset_tidy$bcef_r     = 0.7
+dataset_tidy$cf         = 0.5
+dataset_tidy$d          = 0.5
+dataset_tidy$a_sp       = 0.1
+dataset_tidy$a_sp_m2    = dataset_tidy$a_sp * 10000
+
+dataset_tidy = dataset_tidy %>%
+  group_by(stratum_i) %>%
+  mutate(a_I_m2 = sum(a_sp_m2), a_I_ha = sum(a_sp)) 
+
+write.csv(dataset_tidy, "./assets/dataset_tidy.csv", row.names = FALSE)
+dataset_tidy |> kbl() |> kable_styling()
+```
+
+# 3. Equations
+
+Note all four equations that follow derive estimates according to specific species, whether measured at the plot level, stratum or globally. Hence, caution is advised when computing initial, absolute estimates and when deriving or applying hectare expansion factors.
+
+On page 19 of [VM0010 Methodology](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf), 'equation 1' calculates merchantable timber volume in cubic meters using the following:
+
+#### EQ1: Plot biomass
+
+$$V_{j,i|sp} = \sum_{l = 1}^{L} V_{l,j,i,sp}$$
+
+where $V_{j,i|sp}$ refers to the sum of merchantable volume of species *j* from plot *sp* in stratum *i,* as computed in the following.
+
+```{r eq1}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: true
+
+dataset_tidy = dataset_tidy |>
+  group_by(species_j, stratum_i, plot_sp) |>
+  mutate(vji_sp_m3 = sum(volume))
+
+# compute new variable 'vji_sp_m3'
+data.table::setDT(dataset_tidy)[, .(
+  vji_sp_m3 = sum(volume)
+  ),
+  by = .(stratum_i, plot_sp, species_j)
+] |> kbl() |> kable_styling()
+```
+
+#### EQ2: Strata biomass
+
+On page 19 of the VM0010 Methodology, 'equation 2' provides calculation of merchantable timber volume of a species at the stratum level:
+
+$$V_{j,i|BSL} = \displaystyle \frac{1}{SP} \sum_{sp=1}^{sp} \displaystyle \frac{V_{j,i,sp}}{A_{sp}}$$
+
+where $V_{j,i|BSL}$ refers to the [***mean***]{.underline} merchantable timber volume of species *j* measured across all plots within stratum *i* in the baseline scenario. Volume estimates are derived in terms of m^3^/ha^-1^ using an expansion factor derived as the ratio of plot area 1,000m^2^ to 10,000m^2^, as follows.
+
+```{r eq2}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: true
+
+dataset_tidy = dataset_tidy |>
+  group_by(stratum_i) |>
+  mutate(sp_n = n_distinct(plot_sp)) |>
+  group_by(stratum_i, species_j) |>
+  mutate(vji_ha_m3 = sum(volume / a_sp) / sp_n)
+
+data.table::setDT(dataset_tidy)[, .(
+  vji_sp_m3,
+  vji_ha_m3
+  ),
+  by = .(stratum_i, species_j)
+] |> kbl() |> kable_styling()
+```
+
+#### EQ3: Harvest carbon
+
+On page 20 of the VM0010 Methodology, 'equation 3' provides calculation of carbon stock of harvested timber volumes for species *i* in stratum *i*.
+
+In the absence of harvest plan data, carbon stocks of commercial timber will be derived from the full inventory `dataset_tidy`.
+
+This differs to 'equation 3' below, which measures mean carbon stock from volumes of 'harvested biomass' $C_{HB,j,i|BSL}$ comprised of volumes estimates from extracted timber that is destined off-site for market sales, in addition to volume estimates from extracted timber that is remaining on-site due to damage or use during site operations and road construction. The difference in destinations of these carbon stocks means that alternative carbon factors must be applied in their calculation, as indicated in following two equations
+
+$$C_{HB,j,i|BSL} = (V_{EX,j,i|BSL} + V_{EX,INF,j,i|BSL} ) * BCEF_{R} * CF_{j}$$
+
+Carbon estimates are calculated in units of metric tons per hectare (tC/ha^-1^) by multiplying mean volume per hectare of extracted timber of species *i* from stratum *j* by the carbon fraction $CF$ (default = 0.5) and biomass conversion and expansion factor $BCEF_{R}$ of that species. If needed, VM0010 methoodology provides guidance on approriate literature source for defining CF with prioritiy of local forest types over national and regional forest types, over forest types from neighboring countries. However, if defaulting to global forest type values, recommendations point to chapter four of [@krey1Chapter4] that cite value of 1.11. We rely on the provided value of 0.7.
+
+```{r eq3}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: true
+
+
+dataset_tidy <- dataset_tidy %>%
+  mutate(v_ex_inf = 0, chb_ha_tC = (vji_ha_m3 + v_ex_inf) * bcef_r * cf)
+
+data.table::setDT(dataset_tidy)[, .(
+  vji_sp_m3,
+  vji_ha_m3,
+  chb_ha_tC
+  ),
+  by = .(stratum_i, species_j)
+] |> kbl() |> kable_styling()
+```
+
+#### EQ4: Extracted carbon
+
+"Not all of the harvested biomass leaves the forest because the timber harvested has two components: 1) wood removed to market (extracted timber) and 2) wood remaining in the forest as a result of harvest" (VM0010, 2024:21).
+
+To account for all harvest removals, 'equation 4' computes mean carbon of species *i* in stratum *j* by adding mean timber to market ($V_{EX,j,i|BSL}$) and mean timber used in harvest infrastructure ($V_{EX,INF,j,i|BSL}$). This sum is then multiplied by the wood density $D$ and carbon fraction $CF$ of that species and reported in units of tC.ha^-1^ using the following formula:
+
+$$C_{EX,j,i|BSL} = (V_{EX,j,i|BSL} + V_{EX,INF,j,i|BSL} ) * D_{j} * CF_{j}$$
+
+```{r eq4}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: true
+
+dataset_tidy <- dataset_tidy %>%
+  mutate(cex_ha_tC = (vji_ha_m3 + v_ex_inf) * d * cf)
+
+data.table::setDT(dataset_tidy)[, .(
+  vji_sp_m3,
+  vji_ha_m3,
+  chb_ha_tC,
+  cex_ha_tC
+  ),
+  by = .(stratum_i, species_j)
+] |> kbl() |> kable_styling()
+```
+
+#### EQ5: Slash carbon
+
+$$\Delta C_{DWSLASH,i,p|BSL} = \sum_{j=1}^{J} [C_{HB,j,i|BSL} - C_{EX,j,i|BSL} + C_{RSD,j,i|BSL} + C_{notHB,inf,j,i|BSL}]$$
+
+Equation 5 computes carbon change produced by slash as "the difference between the total carbon stock of the harvested biomass and the carbon stock of the extracted timber, plus the residual stand damage and biomass of trees left to decay as a result forestry infrastructure establishment". Specifically, values of $C_{notHB,inf,j,i|BSL}$ are computed by applying a fractional value of timber used in harvesting infrastructure development ($F_{V,INF,HWP}$), which the project proponent provides. If no credible estimate exists, all timber cleared for infrastructure is assumed to be processed into sawnwood, a fraction of 100% (VM0010, 2024:54). The result is computed below equation 7, once equations 6 and 7 are in place.
+
+#### EQ6: Damaged carbon
+
+$C_{RSD,j,i|BSL}$ is defined in units of tC·ha^-1^ as mean carbon change from residual stand damage as computed in the following:
+
+$$C_{RSD,j,i|BSL} = C_{EX,j,i|BSL} \times F_{RSD|BSL}$$
+
+where $F_{RSD|BSL}$ represents a dimensionless value for the factor of "residual stand damage" per species in that area. On page 56 of the VM0010 document, residual stand damage values are listed by country. The value of 1.74 for the Republic of Congo [@brown2005] was applied in the following:
+
+```{r eq6}
+#| warning: false
+#| message: false
+#| error: false
+#| eval: true
+#| echo: true
+
+dataset_tidy = dataset_tidy %>%
+  mutate(f_rsd = 1.74)
+
+dataset_tidy = dataset_tidy %>%
+  mutate(c_rsd = cex_ha_tC * f_rsd)
+
+data.table::setDT(dataset_tidy)[, .(
+  vji_sp_m3,
+  vji_ha_m3,
+  chb_ha_tC,
+  c_rsd
+  ),
+  by = .(stratum_i, species_j)
+] |> kbl() |> kable_styling()
+```
+
+#### EQ7: Undamaged carbon
+
+Equation 7 computes the mean carbon stock of trees that were cleared for forestry infrastructure but **not** extracted, as follows.
+
+$$C_{notHB,inf,j,i|BSL} = V_{notEX,inf,j,i|BSL} \times BCEF_R \times CF_j$$
+
+The dummy inventory holds no infrastructure plan, so the cleared volume was set to zero. A project with a harvest plan replaces `v_inf` with its own cleared volume in m^3^ ha^-1^.
+
+```{r eq7}
+strata <- dataset_tidy |>
+  as_tibble() |>
+  distinct(stratum_i, species_j, vji_ha_m3, v_ex_inf, bcef_r, cf, chb_ha_tC, cex_ha_tC, c_rsd) |>
+  mutate(v_inf = 0, f_v_inf_hwp = 1, v_notex_inf = v_inf * (1 - f_v_inf_hwp), c_nothb_inf = v_notex_inf * bcef_r * cf)
+
+strata |> select(stratum_i, species_j, vji_ha_m3, v_ex_inf, v_notex_inf, c_nothb_inf) |> kbl(digits = 2) |> kable_styling()
+```
+
+With equations 6 and 7 in place, equation 5 was computed for each stratum.
+
+```{r eq5}
+slash <- strata |>
+  summarise(c_dwslash = sum(chb_ha_tC - cex_ha_tC + c_rsd + c_nothb_inf), .by = stratum_i)
+
+slash |> kbl(digits = 2) |> kable_styling()
+```
+
+#### EQ8: Wood products
+
+Equation 8 sums the carbon stock of extracted timber across species in each stratum.
+
+$$C_{EX,i|BSL} = \sum_{j=1}^{J} C_{EX,j,i|BSL}$$
+
+The extracted timber is then assigned to wood product classes $k$, using local expert knowledge of harvest activities and markets. The shares below are dummy values.
+
+```{r eq8}
+# Wood waste (WW), short-lived (SLF) and oxidised (OF, tropical) fractions, VM0010 v1.4, section 9.1, page 69
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+products <- tibble(
+  product_k = c("Sawnwood", "Wood-based panels", "Other industrial roundwood", "Paper and paperboard"),
+  share = c(0.60, 0.20, 0.15, 0.05),
+  ww = 0.24,
+  slf = c(0.12, 0.06, 0.18, 0.24),
+  of = c(0.86, 0.98, 0.99, 0.99))
+
+hwp <- strata |>
+  summarise(c_ex = sum(cex_ha_tC), .by = stratum_i) |>
+  tidyr::expand_grid(products) |>
+  mutate(c_ex_k = c_ex * share)
+
+hwp |> select(stratum_i, product_k, share, c_ex, c_ex_k) |> kbl(digits = 2) |> kable_styling()
+```
+
+#### EQ9: HWP carbon loss ^year-0^
+
+Equation 9 calculates the carbon emitted at the time of harvest, as follows.
+
+$$\Delta C_{WP0,i|BSL} = \sum_{k} C_{EX,i,k|BSL} \times (WW_k + SLF_k)$$
+
+where $WW_k$ is the fraction lost as wood waste and $SLF_k$ is the fraction held in products that last less than three years. The wood waste fraction of 0.24 applies to developing countries [@winjum1998].
+
+```{r eq9}
+hwp <- hwp |> mutate(c_wp0 = c_ex_k * (ww + slf))
+
+hwp |> select(stratum_i, product_k, c_ex_k, ww, slf, c_wp0) |> kbl(digits = 2) |> kable_styling()
+```
+
+#### EQ10: HWP carbon store
+
+Equation 10 computes the carbon that enters the wood products pool and is not emitted at harvest.
+
+$$C_{WP,i|BSL} = \sum_{k} (C_{EX,i,k|BSL} - \Delta C_{WP0,i|BSL})$$
+
+The loss from equation 9 was subtracted within each product class. Subtracting the stratum total from every class would count the same loss once per class.
+
+```{r eq10}
+hwp <- hwp |> mutate(c_wp = c_ex_k - c_wp0)
+
+hwp |> select(stratum_i, product_k, c_ex_k, c_wp0, c_wp) |> kbl(digits = 2) |> kable_styling()
+```
+
+#### EQ11: HWP carbon loss ^year-100^
+
+Equation 11 computes the carbon in wood products that are retired between 3 and 100 years after harvest.
+
+$$\Delta C_{WP100,i,p|BSL} = \sum_{k} (C_{WP,i|BSL} \times OF_k)$$
+
+where $OF_k$ is the fraction of carbon in product type *k* that is emitted over that period, given by forest region.
+
+![](./assets/OF-VM0010.png){fig-align="center" width="500"}
+
+The tropical fractions were applied within each product class, then summed by stratum.
+
+```{r eq11}
+hwp <- hwp |> mutate(c_wp100 = c_wp * of)
+
+pools <- hwp |>
+  summarise(c_ex = sum(c_ex_k), c_wp0 = sum(c_wp0), c_wp = sum(c_wp), c_wp100 = sum(c_wp100), .by = stratum_i) |>
+  left_join(slash, by = "stratum_i")
+
+pools |> kbl(digits = 2) |> kable_styling()
+```
+
+#### Harvest schedule
+
+Equations 13 to 28 need the area logged in each stratum and land parcel, and the year of harvest. The dummy schedule logs one parcel a year for 30 years. Each parcel holds 60 ha of stratum 1 and 40 ha of stratum 2.
+
+```{r schedule}
+schedule <- tidyr::expand_grid(parcel_p = 1:30, stratum_i = factor(1:2)) |>
+  mutate(area_ha = if_else(stratum_i == "1", 60, 40), harvest_year = parcel_p)
+
+logged <- schedule |>
+  left_join(summarise(strata, v_ex = sum(vji_ha_m3), .by = stratum_i), by = "stratum_i") |>
+  summarise(volume_m3 = sum(v_ex * area_ha), area_ha = sum(area_ha), .by = harvest_year)
+
+logged |> head(5) |> kbl(digits = 0) |> kable_styling()
+```
+
+#### EQ12: Fuel emissions
+
+Total fuel emissions are the sum of the sources in Table 2, page 12 of [VM0010](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf). Version 1.4 divided this sum by 44/12. Verra removed that division on 4 September 2026 because the inputs were already in tCO~2~e [@verra2026corrections]. The corrected equation is as follows.
+
+$$C_{FUEL} = E_{HARVEST} + E_{HAULING} + E_{TRANSPORT} + E_{PROCESSING}$$
+
+Accounting for fuel is optional, and leaving it out is conservative. The four sources follow in equations 13 to 21, and the total is computed after equation 21.
+
+#### EQ47-48: Fuel factor
+
+Equation 48 converts an emission factor per unit of energy into a factor per kilolitre of fuel. Equation 47 converts methane and nitrous oxide to CO~2~ equivalents.
+
+$$EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000}$$
+
+$$EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O}$$
+
+The emission factors, heating value and density below are placeholders for diesel. A project replaces them with the values in Table 3.3.1 of the IPCC (2006) guidelines, volume 2, chapter 3.
+
+```{r eq47}
+# Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)
+# https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf
+gwp <- c(co2 = 1, ch4 = 28, n2o = 265)
+ef_kg_tj <- c(co2 = 74000, ch4 = 4, n2o = 30)
+hv_tj_kg <- 43e-6
+density_kg_kl <- 840
+
+ef_fuel <- sum(ef_kg_tj * hv_tj_kg * density_kg_kl / 1000 * gwp)
+ef_fuel
+```
+
+#### EQ13: Harvesting fuel emissions
+
+$$E_{HARVEST} = FC_{HARVEST} \times EF_{FUEL} \times \sum_{j,i,p} V_{EX,j,i|BSL} \times A_i$$
+
+where $FC_{HARVEST}$ is the fuel used to fell and extract each cubic metre of log (kL m^-3^) and $EF_{FUEL}$ is the fuel emission factor (tCO~2~e kL^-1^). Both come from the project's own records, or from other companies in the region or published studies where no records exist. The lower end of the harvester range was applied, which is the conservative choice [@klvac2009].
+
+```{r eq13}
+# Harvester fuel use, 1.28 to 1.73 L per m3, VM0010 v1.4, Table A4, page 90
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+fuel <- logged |> mutate(e_harvest = 1.28 / 1000 * ef_fuel * volume_m3)
+
+fuel |> head(3) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ14: Hauling fuel emissions
+
+$$E_{HAULING} = FC_{HAULING} \times EF_{FUEL} \times \sum_{j,i} V_{EX,j,i|BSL} \times A_i$$
+
+where $FC_{HAULING}$ is the fuel used to haul each cubic metre of log to the collection depot. The dummy value was 1 litre per cubic metre.
+
+```{r eq14}
+fuel <- fuel |> mutate(e_hauling = 1 / 1000 * ef_fuel * volume_m3)
+
+fuel |> head(3) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ15: Truck trips
+
+$$N_{TRUCKS-TRANSPORT} = \frac{\sum_{j,i} V_{EX,j,i|BSL} \times A_i}{CAP_{TRUCK}}$$
+
+where $CAP_{TRUCK}$ is the load of one truck, set here to a dummy value of 30 m^3^.
+
+```{r eq15}
+fuel <- fuel |> mutate(n_trucks = volume_m3 / 30)
+```
+
+#### EQ16: Transport distance
+
+$$KM_{TRANSPORT-TOTAL} = KM_{TRANSPORT} \times N_{TRUCKS-TRANSPORT} \times 2$$
+
+where $KM_{TRANSPORT}$ is the shortest route from the depot to the mill, set here to 50 km. The factor of 2 covers the return trip.
+
+```{r eq16}
+fuel <- fuel |> mutate(km_total = 50 * n_trucks * 2)
+```
+
+#### EQ17: Transport emissions
+
+$$E_{TRANSPORT} = \frac{KM_{TRANSPORT-TOTAL}}{EFF_{VEHICLE}} \times EF_{FUEL}$$
+
+where $EFF_{VEHICLE}$ is the distance driven per kilolitre of fuel, set here to 2,000 km. Equation 17 takes the IPCC factor for road transport, which replaces `ef_fuel` in a real project.
+
+```{r eq17}
+fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_fuel)
+
+fuel |> select(harvest_year, volume_m3, n_trucks, km_total, e_transport) |> head(3) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ18: Mill electricity
+
+$$Q_{PROCESSING} = \sum_{j,i} V_{EX,j,i|BSL} \times A_i \times E_{DEMAND}$$
+
+where $E_{DEMAND}$ is the electricity used to process each cubic metre. The value for Brazil, 20 kWh m^-3^, was applied.
+
+```{r eq18}
+# Sawmill electricity demand, Brazil, VM0010 v1.4, Table A5, page 91
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+fuel <- fuel |> mutate(q_processing = volume_m3 * 20)
+```
+
+#### EQ19: Grid emissions
+
+$$E_{PROCESSING} = Q_{PROCESSING} \times EF_{ELECTRICITY}$$
+
+where $EF_{ELECTRICITY}$ is the national grid factor from the International Energy Agency, set here to a dummy value of 0.0005 tCO~2~e kWh^-1^.
+
+```{r eq19}
+fuel <- fuel |> mutate(e_processing = q_processing * 0.0005)
+
+fuel |> select(harvest_year, q_processing, e_processing) |> head(3) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ20: Generator size
+
+Equations 20 and 21 replace equation 19 where the mill has no grid supply.
+
+$$PR_{GENERATOR} = \frac{Q_{PROCESSING}}{T_{GENERATOR}}$$
+
+where $T_{GENERATOR}$ is the running time of the generator, set here to 2,000 hours a year.
+
+```{r eq20}
+generator <- fuel |> transmute(harvest_year, q_processing, pr_kw = q_processing / 2000)
+```
+
+#### EQ21: Generator emissions
+
+$$E_{PROCESSING} = FC_{GENERATOR} \times T_{GENERATOR} \times EF_{FUEL}$$
+
+where $FC_{GENERATOR}$ is the fuel used per hour, read from Table A3 for the smallest generator that meets the power rating.
+
+```{r eq21}
+# Diesel generator fuel use at full load, kL per hour, VM0010 v1.4, Table A3, page 89
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+table_a3 <- tibble(size_kw = c(20, 40, 60, 100, 125, 150, 200, 300, 500), fc_full = c(0.006, 0.015, 0.018, 0.028, 0.034, 0.041, 0.055, 0.081, 0.135))
+
+generator <- generator |>
+  left_join(table_a3, by = join_by(closest(pr_kw <= size_kw))) |>
+  mutate(e_generator = fc_full * 2000 * ef_fuel)
+
+generator |> head(3) |> kbl(digits = 3) |> kable_styling()
+```
+
+The example mill was on the grid, so equation 19 supplied the processing term of equation 12.
+
+```{r eq12}
+fuel <- fuel |> mutate(c_fuel = e_harvest + e_hauling + e_transport + e_processing)
+
+fuel |> select(harvest_year, e_harvest, e_hauling, e_transport, e_processing, c_fuel) |> head(3) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ22: Forest regrowth
+
+$$C_{RG,i,p|BSL} = RGR_i \times t^*$$
+
+where $RGR_i$ is the regrowth rate after harvest (tC ha^-1^ yr^-1^) and $t^*$ is the number of years since the project started. The example used the IPCC growth rate for primary tropical rainforest in Africa, 1.3 tonnes of dry matter per hectare a year [@ipcc2019].
+
+```{r eq22}
+# Aboveground net biomass growth in natural forests, 2019 Refinement, volume 4, chapter 4, Table 4.9
+# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html
+rgr <- 1.3 * 0.5
+years <- tibble(t = 1:30, c_rg = rgr * t)
+
+years |> head(5) |> kbl(digits = 2) |> kable_styling()
+```
+
+# 4. Baseline emissions
+
+Verra corrected section 8.1 of the methodology in September 2025. Baseline emissions are no longer averaged over the crediting period, and each year carries its own losses [@verra2025correction]. Each parcel was therefore placed in an age class for every project year.
+
+```{r ages}
+ages <- schedule |>
+  tidyr::expand_grid(t = 1:30) |>
+  filter(harvest_year <= t) |>
+  mutate(age = t - harvest_year + 1) |>
+  left_join(pools, by = "stratum_i")
+```
+
+#### EQ23: Year one
+
+$$\Delta C_{NET|BSL(1)} = \sum_{i,p} A_{1,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \Delta C_{WP0,i,p|BSL} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right)$$
+
+In the first year, a parcel loses a tenth of its slash, all of its short-lived wood carbon and a twentieth of its longer-lived wood products.
+
+```{r eq23}
+net_1 <- ages |> filter(age == 1) |> summarise(net_1 = sum(area_ha * (c_dwslash / 10 + c_wp0 + c_wp100 / 20)), .by = t)
+```
+
+#### EQ24: Years 2-10
+
+$$\Delta C_{NET|BSL(2-10)} = \sum_{i,p} A_{2-10,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right)$$
+
+```{r eq24}
+net_2_10 <- ages |> filter(between(age, 2, 10)) |> summarise(net_2_10 = sum(area_ha * (c_dwslash / 10 + c_wp100 / 20)), .by = t)
+```
+
+#### EQ25: Years 11-20
+
+$$\Delta C_{NET|BSL(11-20)} = \sum_{i,p} A_{11-20,i,p} \times \frac{\Delta C_{WP100,i,p|BSL}}{20}$$
+
+The slash has fully decayed by year 10, so only wood products remain.
+
+```{r eq25}
+net_11_20 <- ages |> filter(between(age, 11, 20)) |> summarise(net_11_20 = sum(area_ha * c_wp100 / 20), .by = t)
+```
+
+#### EQ26: Regrowth gain
+
+$$\Delta C_{NET|BSL(1+)} = \sum_{i,p} A_{t^*,i,p} \times \Delta C_{RG,i|BSL}$$
+
+where $A_{t^*,i,p}$ is the total area harvested up to year $t^*$. Version 1.4 multiplies that whole area by $t^*$ years of regrowth, including parcels logged that year. The table sets this beside a single year of regrowth, `one_year`, which was the form used in version 1.3. The printed version 1.4 form was carried forward, because it gives the smaller baseline loss.
+
+```{r eq26}
+regrowth <- ages |>
+  summarise(area_cum = sum(area_ha), .by = t) |>
+  left_join(years, by = "t") |>
+  mutate(net_rg = area_cum * c_rg, one_year = area_cum * rgr)
+
+regrowth |> filter(t %in% c(1, 5, 10, 20, 30)) |> kbl(digits = 2) |> kable_styling()
+```
+
+#### EQ27: Baseline change
+
+$$\Delta C_{NET|BSL,t^*} = \sum_{p=1}^{P} \left[-\Delta C_{NET,p|BSL(1)} - \Delta C_{NET,p|BSL(2-10)} - \Delta C_{NET,p|BSL(11-20)} + \Delta C_{NET,p|BSL(1+)}\right]$$
+
+A negative result is a net loss of carbon from the forest.
+
+```{r eq27}
+baseline <- net_1 |>
+  left_join(net_2_10, by = "t") |>
+  left_join(net_11_20, by = "t") |>
+  left_join(select(regrowth, t, net_rg), by = "t") |>
+  mutate(across(everything(), \(x) coalesce(x, 0)), c_net_bsl = -net_1 - net_2_10 - net_11_20 + net_rg)
+```
+
+#### EQ28: Baseline CO~2~e
+
+$$GHG_{NET|BSL,t^*} = \Delta C_{NET|BSL,t^*} \times \frac{44}{12}$$
+
+```{r eq28}
+baseline <- baseline |> mutate(ghg_bsl = c_net_bsl * 44 / 12)
+
+baseline |> filter(t %in% c(1:10, 20, 30)) |> kbl(digits = 0) |> kable_styling()
+```
+
+# 5. Project emissions
+
+Project emissions combine forest growth with losses from fire, other natural disturbance and illegal logging. Growth is counted only for trees that would have been harvested in the baseline scenario.
+
+#### EQ29: Plot carbon
+
+$$C_{AB,j,i,t,sp|PRJ} = \sum_{l=1}^{L_{j,i,sp,t}} f_j(X,Y...) \times CF_j$$
+
+where $f_j(X,Y...)$ is an equation that converts tree measurements to aboveground biomass. The example used the pantropical equation of @chave2014, which takes diameter, height and wood density. The dummy inventory holds only volumes, so diameters were derived from them for a tree 25 m tall with a form factor of 0.5. Each tree then grew 0.5 cm a year for five years.
+
+```{r eq29}
+monitoring <- dataset_tidy |>
+  as_tibble() |>
+  mutate(h = 25, dbh_t1 = 100 * sqrt(volume / (0.5 * h * pi / 4)), dbh_t2 = dbh_t1 + 0.5 * 5) |>
+  tidyr::pivot_longer(c(dbh_t1, dbh_t2), names_to = "event", names_prefix = "dbh_", values_to = "dbh") |>
+  mutate(agb_t = BIOMASS::computeAGB(D = dbh, WD = d, H = h))
+
+plot_species <- monitoring |>
+  summarise(c_ab = sum(agb_t * cf), .by = c(event, stratum_i, plot_sp, a_sp, species_j))
+
+plot_species |> tidyr::pivot_wider(names_from = event, values_from = c_ab) |> kbl(digits = 2) |> kable_styling()
+```
+
+#### EQ30: Plot total
+
+$$C_{AB,i,t,sp|PRJ} = \sum_{j=1}^{J} C_{AB,j,i,t,sp|PRJ}$$
+
+```{r eq30}
+plot_total <- plot_species |> summarise(c_ab = sum(c_ab), .by = c(event, stratum_i, plot_sp, a_sp))
+```
+
+#### EQ31: Stratum mean
+
+$$C_{AB,i,t|PRJ} = \frac{1}{SP} \times \sum_{sp=1}^{SP} \frac{C_{AB,i,t,sp|PRJ}}{A_{sp}}$$
+
+```{r eq31}
+stratum_mean <- plot_total |>
+  summarise(c_ab_ha = mean(c_ab / a_sp), .by = c(event, stratum_i)) |>
+  tidyr::pivot_wider(names_from = event, values_from = c_ab_ha)
+
+stratum_mean |> kbl(digits = 2) |> kable_styling()
+```
+
+#### EQ32: Annual growth
+
+$$\Delta C_{AB,t|PRJ} = \sum_{i,p} \left(A_{t^*,i,p} \times \frac{C_{AB,i,t2|PRJ} - C_{AB,i,t1|PRJ}}{T}\right) \times \frac{44}{12}$$
+
+where $T$ is the number of years between measurements. The growth rate was multiplied by the area that the baseline would have harvested by each year.
+
+```{r eq32}
+growth <- ages |>
+  left_join(mutate(stratum_mean, growth_ha = (t2 - t1) / 5), by = "stratum_i") |>
+  summarise(c_ab_prj = sum(area_ha * growth_ha) * 44 / 12, .by = t)
+
+growth |> head(5) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ33: Fire emissions
+
+$$\Delta C_{DIST-FR,t|PRJ} = \sum_{i=1}^{M} A_{burn,i,t} \times B_{i,t|PRJ} \times COMF_i \times G_{g,i} \times 10^{-3} \times GWP_{CH4}$$
+
+where $COMF_i$ is the share of biomass burnt and $G_{g,i}$ is the methane released per kilogram burnt. The methodology prints a warming potential of 21 for methane. The VCS Standard has since required the value of 28 applied here. The dummy fire burnt 10 ha of stratum 1 in year 3.
+
+#### EQ34: Biomass exposed
+
+$$B_{i,t|PRJ} = \sum_{j} V_{EX,j,i|BSL} \times BCEF_R$$
+
+This is the biomass that stands in the project scenario but would have been harvested in the baseline. It feeds equation 33.
+
+```{r eq33}
+# Combustion factor, all primary tropical forests, and methane factor, tropical forest
+# 2019 Refinement, volume 4, chapter 2, Tables 2.6 and 2.5
+# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html
+biomass <- strata |> summarise(b_prj = sum(vji_ha_m3 * bcef_r), c_ab_bsl = sum(chb_ha_tC), .by = stratum_i)
+
+fire <- tibble(t = 3, stratum_i = factor(1, levels = 1:2), a_burn = 10) |>
+  left_join(biomass, by = "stratum_i") |>
+  mutate(c_fire = a_burn * b_prj * 0.36 * 6.8 * 1e-3 * gwp[["ch4"]])
+
+fire |> select(t, stratum_i, a_burn, b_prj, c_fire) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ35: Other disturbance
+
+$$\Delta C_{DIST,t|PRJ} = \sum_{i=1}^{M} \left(A_{dist,i,t} \times \sum_{j=1}^{J} C_{AB,i,j|BSL}\right) \times \frac{44}{12}$$
+
+Wind, pests and disease are assumed to kill the whole stand in the year they strike. The harvested biomass stock from equation 3 stood in for $C_{AB,i,j|BSL}$. The dummy storm felled 5 ha of stratum 2 in year 4.
+
+```{r eq35}
+storm <- tibble(t = 4, stratum_i = factor(2, levels = 1:2), a_dist = 5) |>
+  left_join(biomass, by = "stratum_i") |>
+  mutate(c_storm = a_dist * c_ab_bsl * 44 / 12)
+
+storm |> select(t, stratum_i, a_dist, c_ab_bsl, c_storm) |> kbl(digits = 1) |> kable_styling()
+```
+
+#### EQ36: No logging
+
+Where interviews with surrounding communities, or limited field sampling, find no illegal logging, the loss is zero.
+
+$$\Delta C_{DIST-IL,t|PRJ} = 0$$
+
+#### EQ37: Illegal logging
+
+$$\Delta C_{DIST-IL,t|PRJ} = \sum_{i=1}^{M} \left(A_{DIST-IL,i} \times \frac{C_{DIST-IL,i,t|PRJ}}{AP_i}\right) \times \left(1 + \frac{V_{EX,INF,j,i|BSL}}{V_{EX,j,i|BSL}}\right) + C_{FUEL} \times \frac{C_{DIST-IL,t|PRJ}}{\sum_{i=1}^{I} C_{EX,i|BSL} \times \frac{44}{12} \times A_i}$$
+
+The first term scales the carbon found in sampled stumps up to the area that loggers can reach. The second adds fuel emissions in proportion. The dummy survey covered 3 per cent of a 20 ha access zone in stratum 1 and found stumps worth 2 tCO~2~e. Sampling runs every five years, so the result was divided by five.
+
+```{r eq37}
+il <- strata |>
+  summarise(inf_ratio = sum(v_ex_inf) / sum(vji_ha_m3), .by = stratum_i) |>
+  mutate(a_il = c(20, 0), ap = a_il * 0.03, c_il_plots = c(2, 0), c_il = if_else(ap > 0, a_il * c_il_plots / ap, 0))
+
+c_ex_logged <- pools |> left_join(filter(schedule, parcel_p == 1), by = "stratum_i") |> summarise(sum(c_ex * 44 / 12 * area_ha)) |> pull()
+
+c_illegal <- (sum(il$c_il * (1 + il$inf_ratio)) + fuel$c_fuel[1] * sum(il$c_il) / c_ex_logged) / 5
+c_illegal
+```
+
+#### EQ38: Project change
+
+$$\Delta C_{NET,t|PRJ} = \Delta C_{AB,t|PRJ} - (\Delta C_{DIST-FR,t|PRJ} + \Delta C_{DIST,t|PRJ} + \Delta C_{DIST-IL,t|PRJ})$$
+
+```{r eq38}
+project <- growth |>
+  left_join(select(fire, t, c_fire), by = "t") |>
+  left_join(select(storm, t, c_storm), by = "t") |>
+  mutate(across(c(c_fire, c_storm), \(x) coalesce(x, 0)), c_illegal = c_illegal, c_net_prj = c_ab_prj - (c_fire + c_storm + c_illegal))
+```
+
+#### EQ39: Project total
+
+$$\Delta C_{NET|PRJ} = \sum_{t=1}^{t^*} \Delta C_{NET,t|PRJ}$$
+
+```{r eq39}
+project <- project |> mutate(c_net_prj_total = cumsum(c_net_prj))
+
+project |> head(10) |> kbl(digits = 1) |> kable_styling()
+```
+
+# 6. Leakage
+
+Leakage from activity shifting must be zero. The project proponent shows this with harvest records and management plans for all other land under their control.
+
+#### Market leakage
+
+Box 2 of the methodology sets the leakage factor $LF_{ME}$. It compares the merchantable share of biomass in each project stratum, $PMP_i$, with the share in the forests where logging would move, $PML_{FT}$.
+
+| Merchantable share where logging would move | $LF_{ME}$ |
+|:--|--:|
+| Within 15% of the project stratum | 0.4 |
+| More than 15% below the project stratum | 0.7 |
+| More than 15% above the project stratum | 0.2 |
+
+The shares below are dummy values. The final factor was weighted by stratum area.
+
+```{r leakage}
+leakage <- tibble(stratum_i = factor(1:2), area_ha = c(1800, 1200), pmp = c(0.50, 0.65), pml_ft = 0.50) |>
+  mutate(difference = pml_ft / pmp - 1, lf_me = case_when(difference < -0.15 ~ 0.7, difference > 0.15 ~ 0.2, .default = 0.4))
+
+lf_me <- weighted.mean(leakage$lf_me, leakage$area_ha)
+
+leakage |> kbl(digits = 2) |> kable_styling()
+```
+
+# 7. Reductions and removals
+
+#### EQ42: Total uncertainty
+
+$$U_{total|LtPF} = \sqrt{U_{|PRJ}^2 + U_{|BSL}^2}$$
+
+Equations 40 and 41 both need the uncertainty from equation 42, so it was computed first. No deduction applies at or below 0.15. The two components below are dummy values.
+
+```{r eq42}
+u_total <- sqrt(0.12^2 + 0.10^2)
+u_deduction <- if_else(u_total > 0.15, u_total, 0)
+
+c(lf_me = lf_me, u_total = u_total, u_deduction = u_deduction) |> round(3)
+```
+
+#### EQ40: Emission reductions
+
+Verra corrected the brackets of equations 40 and 41 on 4 September 2026 [@verra2026corrections]. The corrected form is as follows.
+
+$$ER_{t^*} = [C_{FUEL} - MIN(0, \Delta C_{NET|BSL,t^*}) + MIN(0, \Delta C_{NET|PRJ})] \times (1 - LF_{ME}) \times (1 - U_{total|LtPF})$$
+
+Credits were computed year by year, so the project term took the annual change from equation 38. Entering the running total from equation 39 every year would credit the same growth more than once.
+
+```{r eq40}
+credits <- baseline |>
+  select(t, ghg_bsl) |>
+  left_join(select(project, t, c_net_prj), by = "t") |>
+  left_join(select(fuel, t = harvest_year, c_fuel), by = "t") |>
+  mutate(er = (c_fuel - pmin(0, ghg_bsl) + pmin(0, c_net_prj)) * (1 - lf_me) * (1 - u_deduction))
+```
+
+#### EQ41: Carbon removals
+
+$$CR_{t^*} = [MAX(0, \Delta C_{NET|PRJ}) - MAX(0, \Delta C_{NET|BSL,t^*})] \times (1 - U_{total|LtPF})$$
+
+```{r eq41}
+credits <- credits |> mutate(cr = (pmax(0, c_net_prj) - pmax(0, ghg_bsl)) * (1 - u_deduction))
+
+credits |> filter(t %in% c(1:10, 20, 30)) |> kbl(digits = 0) |> kable_styling()
+```
+
+From year 11, the printed form of equation 26 turned the baseline into a net gain of carbon. Equation 41 subtracts that gain, so removals fell below zero.
+
+# 8. Verified Carbon Units
+
+#### EQ43: Removals buffer
+
+$$Bu_{CR,t^*} = [MAX(0, \Delta C_{NET|PRJ}) - MAX(0, \Delta C_{NET|BSL,t^*})] \times NPR_{\%}$$
+
+where $NPR_{\%}$ is the project's non-permanence risk rating, set here to a dummy value of 15 per cent.
+
+```{r eq43}
+credits <- credits |> mutate(bu_cr = (pmax(0, c_net_prj) - pmax(0, ghg_bsl)) * 0.15)
+```
+
+#### EQ44: Reductions buffer
+
+$$Bu_{ER,t^*} = [MIN(0, \Delta C_{NET|PRJ}) - MIN(0, \Delta C_{NET|BSL,t^*})] \times NPR_{\%}$$
+
+```{r eq44}
+credits <- credits |> mutate(bu_er = (pmin(0, c_net_prj) - pmin(0, ghg_bsl)) * 0.15)
+```
+
+#### EQ45: Removal credits
+
+$$VCU_{CR,t^*} = CR_{t^*} - Bu_{CR,t^*}$$
+
+```{r eq45}
+credits <- credits |> mutate(vcu_cr = cr - bu_cr)
+```
+
+#### EQ46: Reduction credits
+
+$$VCU_{ER,t^*} = ER_{t^*} - Bu_{ER,t^*}$$
+
+```{r eq46}
+credits <- credits |> mutate(vcu_er = er - bu_er)
+
+credits |> filter(t %in% c(1:10, 20, 30)) |> select(t, er, bu_er, vcu_er, cr, bu_cr, vcu_cr) |> kbl(digits = 0) |> kable_styling()
+```
+
+Every credit figure on this page came from dummy inputs and describes no real project.
+
+# Appendix
+
+### A.1 DataMaid audit
+
+```{r}
+#| eval: false
+htmltools::includeHTML("dataMaid_dataset_tidy.html")
+```
+
+![](assets/dataMaid_dataset_tidy.png)
+
+```{r}
+# convert markdown to script.R 
+xfun::Rscript_call(knitr::purl, list("index.qmd", output = "VM0010.R", quiet = TRUE))
+
+# display environment setup
+devtools::session_info()
+```
