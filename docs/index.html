@@ -1715,19 +1715,25 @@ div.column {
 <p>Equation 48 converts an emission factor per unit of energy into a factor per kilolitre of fuel. Equation 47 converts methane and nitrous oxide to CO<sub>2</sub> equivalents.</p>
 <p><span class="math display">\[EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000}\]</span></p>
 <p><span class="math display">\[EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O}\]</span></p>
-<p>The emission factors, heating value and density below are placeholders for diesel. A project replaces them with the values in Table 3.3.1 of the IPCC (2006) guidelines, volume 2, chapter 3.</p>
+<p>The emission factors are the IPCC defaults for diesel in forestry machinery and in road transport <span class="citation" data-cites="ipcc2006">(<a href="#ref-ipcc2006" role="doc-biblioref">IPCC 2006</a>, Tables 3.3.1, 3.2.1 and 3.2.2)</span>. The heating value and density are placeholders, which a project replaces with values for its own fuel.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>gwp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">co2 =</span> <span class="dv">1</span>, <span class="at">ch4 =</span> <span class="dv">28</span>, <span class="at">n2o =</span> <span class="dv">265</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>ef_kg_tj <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">co2 =</span> <span class="dv">74000</span>, <span class="at">ch4 =</span> <span class="dv">4</span>, <span class="at">n2o =</span> <span class="dv">30</span>)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>hv_tj_kg <span class="ot">&lt;-</span> <span class="fl">43e-6</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>density_kg_kl <span class="ot">&lt;-</span> <span class="dv">840</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>ef_fuel <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_kg_tj <span class="sc">*</span> hv_tj_kg <span class="sc">*</span> density_kg_kl <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> gwp)</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>ef_fuel</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Diesel emission factors in kg per TJ, 2006 IPCC Guidelines, volume 2, chapter 3</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Forestry machinery, Table 3.3.1, page 3.36; road transport, Tables 3.2.1 and 3.2.2, pages 3.16 and 3.21</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>ef_forestry <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">co2 =</span> <span class="dv">74100</span>, <span class="at">ch4 =</span> <span class="fl">4.15</span>, <span class="at">n2o =</span> <span class="fl">28.6</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>ef_transport <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">co2 =</span> <span class="dv">74100</span>, <span class="at">ch4 =</span> <span class="fl">3.9</span>, <span class="at">n2o =</span> <span class="fl">3.9</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>hv_tj_kg <span class="ot">&lt;-</span> <span class="fl">43e-6</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>density_kg_kl <span class="ot">&lt;-</span> <span class="dv">840</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>ef_fuel <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_forestry <span class="sc">*</span> hv_tj_kg <span class="sc">*</span> density_kg_kl <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> gwp)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>ef_road <span class="ot">&lt;-</span> <span class="fu">sum</span>(ef_transport <span class="sc">*</span> hv_tj_kg <span class="sc">*</span> density_kg_kl <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> gwp)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">ef_fuel =</span> ef_fuel, <span class="at">ef_road =</span> ef_road)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.964079</code></pre>
+<pre><code> ef_fuel  ef_road 
+2.954443 2.717766 </code></pre>
 </div>
 </div>
 </section>
@@ -1756,19 +1762,19 @@ div.column {
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">39.7</td>
+<td style="text-align: right;">39.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">39.7</td>
+<td style="text-align: right;">39.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">39.7</td>
+<td style="text-align: right;">39.6</td>
 </tr>
 </tbody>
 </table>
@@ -1799,22 +1805,22 @@ div.column {
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">39.7</td>
-<td style="text-align: right;">31</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">30.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">39.7</td>
-<td style="text-align: right;">31</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">30.9</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">39.7</td>
-<td style="text-align: right;">31</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">30.9</td>
 </tr>
 </tbody>
 </table>
@@ -1840,9 +1846,9 @@ div.column {
 <section id="eq17-transport-emissions" class="level4">
 <h4 class="anchored" data-anchor-id="eq17-transport-emissions">EQ17: Transport emissions</h4>
 <p><span class="math display">\[E_{TRANSPORT} = \frac{KM_{TRANSPORT-TOTAL}}{EFF_{VEHICLE}} \times EF_{FUEL}\]</span></p>
-<p>where <span class="math inline">\(EFF_{VEHICLE}\)</span> is the distance driven per kilolitre of fuel, set here to 2,000 km. Equation 17 takes the IPCC factor for road transport, which replaces <code>ef_fuel</code> in a real project.</p>
+<p>where <span class="math inline">\(EFF_{VEHICLE}\)</span> is the distance driven per kilolitre of fuel, set here to 2,000 km. Equation 17 takes the road transport factor, <code>ef_road</code>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">e_transport =</span> km_total <span class="sc">/</span> <span class="dv">2000</span> <span class="sc">*</span> ef_fuel)</span>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">e_transport =</span> km_total <span class="sc">/</span> <span class="dv">2000</span> <span class="sc">*</span> ef_road)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>fuel <span class="sc">|&gt;</span> <span class="fu">select</span>(harvest_year, volume_m3, n_trucks, km_total, e_transport) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">3</span>) <span class="sc">|&gt;</span> <span class="fu">kbl</span>(<span class="at">digits =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">kable_styling</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
@@ -1862,21 +1868,21 @@ div.column {
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">348.8</td>
 <td style="text-align: right;">34880</td>
-<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">47.4</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">348.8</td>
 <td style="text-align: right;">34880</td>
-<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">47.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">10464</td>
 <td style="text-align: right;">348.8</td>
 <td style="text-align: right;">34880</td>
-<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">47.4</td>
 </tr>
 </tbody>
 </table>
@@ -1973,7 +1979,7 @@ div.column {
 <td style="text-align: right;">104.64</td>
 <td style="text-align: right;">125</td>
 <td style="text-align: right;">0.034</td>
-<td style="text-align: right;">201.557</td>
+<td style="text-align: right;">200.902</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
@@ -1981,7 +1987,7 @@ div.column {
 <td style="text-align: right;">104.64</td>
 <td style="text-align: right;">125</td>
 <td style="text-align: right;">0.034</td>
-<td style="text-align: right;">201.557</td>
+<td style="text-align: right;">200.902</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
@@ -1989,7 +1995,7 @@ div.column {
 <td style="text-align: right;">104.64</td>
 <td style="text-align: right;">125</td>
 <td style="text-align: right;">0.034</td>
-<td style="text-align: right;">201.557</td>
+<td style="text-align: right;">200.902</td>
 </tr>
 </tbody>
 </table>
@@ -2015,27 +2021,27 @@ div.column {
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">39.7</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">30.9</td>
+<td style="text-align: right;">47.4</td>
 <td style="text-align: right;">104.6</td>
-<td style="text-align: right;">227.1</td>
+<td style="text-align: right;">222.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">39.7</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">30.9</td>
+<td style="text-align: right;">47.4</td>
 <td style="text-align: right;">104.6</td>
-<td style="text-align: right;">227.1</td>
+<td style="text-align: right;">222.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">39.7</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">30.9</td>
+<td style="text-align: right;">47.4</td>
 <td style="text-align: right;">104.6</td>
-<td style="text-align: right;">227.1</td>
+<td style="text-align: right;">222.5</td>
 </tr>
 </tbody>
 </table>
@@ -2605,7 +2611,7 @@ div.column {
 <span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>c_illegal <span class="ot">&lt;-</span> (<span class="fu">sum</span>(il<span class="sc">$</span>c_il <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> il<span class="sc">$</span>inf_ratio)) <span class="sc">+</span> fuel<span class="sc">$</span>c_fuel[<span class="dv">1</span>] <span class="sc">*</span> <span class="fu">sum</span>(il<span class="sc">$</span>c_il) <span class="sc">/</span> c_ex_logged) <span class="sc">/</span> <span class="dv">5</span></span>
 <span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>c_illegal</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 13.64894</code></pre>
+<pre><code>[1] 13.64265</code></pre>
 </div>
 </div>
 </section>
@@ -2692,7 +2698,7 @@ div.column {
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">13.6</td>
 <td style="text-align: right;">1346.0</td>
-<td style="text-align: right;">3700.5</td>
+<td style="text-align: right;">3700.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">7</td>
@@ -2728,7 +2734,7 @@ div.column {
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">13.6</td>
 <td style="text-align: right;">2252.4</td>
-<td style="text-align: right;">11350.4</td>
+<td style="text-align: right;">11350.5</td>
 </tr>
 </tbody>
 </table>
@@ -2861,96 +2867,96 @@ div.column {
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">-5574</td>
 <td style="text-align: right;">213</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">2350</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">2348</td>
 <td style="text-align: right;">180</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">-7190</td>
 <td style="text-align: right;">440</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">3004</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">3002</td>
 <td style="text-align: right;">371</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">-8328</td>
 <td style="text-align: right;">629</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">3465</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">3463</td>
 <td style="text-align: right;">531</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">-8991</td>
 <td style="text-align: right;">-47</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">3714</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">3713</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">-9176</td>
 <td style="text-align: right;">1119</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">3809</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">3807</td>
 <td style="text-align: right;">945</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">-8885</td>
 <td style="text-align: right;">1346</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">3691</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">3689</td>
 <td style="text-align: right;">1136</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">-8117</td>
 <td style="text-align: right;">1573</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">3380</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">3378</td>
 <td style="text-align: right;">1327</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">-6873</td>
 <td style="text-align: right;">1799</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">2876</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">2874</td>
 <td style="text-align: right;">1518</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">-5152</td>
 <td style="text-align: right;">2026</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">2178</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">2177</td>
 <td style="text-align: right;">1709</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">-2954</td>
 <td style="text-align: right;">2252</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">1288</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">1286</td>
 <td style="text-align: right;">1901</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">65768</td>
 <td style="text-align: right;">4518</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">92</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">90</td>
 <td style="text-align: right;">-51682</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">30</td>
 <td style="text-align: right;">184934</td>
 <td style="text-align: right;">6784</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">92</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">90</td>
 <td style="text-align: right;">-150322</td>
 </tr>
 </tbody>
@@ -3007,108 +3013,108 @@ div.column {
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">2350</td>
+<td style="text-align: right;">2348</td>
 <td style="text-align: right;">836</td>
-<td style="text-align: right;">1513</td>
+<td style="text-align: right;">1512</td>
 <td style="text-align: right;">180</td>
 <td style="text-align: right;">32</td>
 <td style="text-align: right;">148</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">3004</td>
+<td style="text-align: right;">3002</td>
 <td style="text-align: right;">1078</td>
-<td style="text-align: right;">1925</td>
+<td style="text-align: right;">1924</td>
 <td style="text-align: right;">371</td>
 <td style="text-align: right;">66</td>
 <td style="text-align: right;">305</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">3465</td>
+<td style="text-align: right;">3463</td>
 <td style="text-align: right;">1249</td>
-<td style="text-align: right;">2216</td>
+<td style="text-align: right;">2214</td>
 <td style="text-align: right;">531</td>
 <td style="text-align: right;">94</td>
 <td style="text-align: right;">437</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">3714</td>
+<td style="text-align: right;">3713</td>
 <td style="text-align: right;">1342</td>
-<td style="text-align: right;">2373</td>
+<td style="text-align: right;">2371</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">3809</td>
+<td style="text-align: right;">3807</td>
 <td style="text-align: right;">1376</td>
-<td style="text-align: right;">2432</td>
+<td style="text-align: right;">2430</td>
 <td style="text-align: right;">945</td>
 <td style="text-align: right;">168</td>
 <td style="text-align: right;">777</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">3691</td>
+<td style="text-align: right;">3689</td>
 <td style="text-align: right;">1333</td>
-<td style="text-align: right;">2358</td>
+<td style="text-align: right;">2356</td>
 <td style="text-align: right;">1136</td>
 <td style="text-align: right;">202</td>
 <td style="text-align: right;">934</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">3380</td>
+<td style="text-align: right;">3378</td>
 <td style="text-align: right;">1218</td>
-<td style="text-align: right;">2162</td>
+<td style="text-align: right;">2160</td>
 <td style="text-align: right;">1327</td>
 <td style="text-align: right;">236</td>
 <td style="text-align: right;">1091</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">2876</td>
+<td style="text-align: right;">2874</td>
 <td style="text-align: right;">1031</td>
-<td style="text-align: right;">1845</td>
+<td style="text-align: right;">1843</td>
 <td style="text-align: right;">1518</td>
 <td style="text-align: right;">270</td>
 <td style="text-align: right;">1248</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">2178</td>
+<td style="text-align: right;">2177</td>
 <td style="text-align: right;">773</td>
-<td style="text-align: right;">1406</td>
+<td style="text-align: right;">1404</td>
 <td style="text-align: right;">1709</td>
 <td style="text-align: right;">304</td>
 <td style="text-align: right;">1405</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">1288</td>
+<td style="text-align: right;">1286</td>
 <td style="text-align: right;">443</td>
-<td style="text-align: right;">845</td>
+<td style="text-align: right;">843</td>
 <td style="text-align: right;">1901</td>
 <td style="text-align: right;">338</td>
 <td style="text-align: right;">1563</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">92</td>
+<td style="text-align: right;">90</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">92</td>
+<td style="text-align: right;">90</td>
 <td style="text-align: right;">-51682</td>
 <td style="text-align: right;">-9187</td>
 <td style="text-align: right;">-42495</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">92</td>
+<td style="text-align: right;">90</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">92</td>
+<td style="text-align: right;">90</td>
 <td style="text-align: right;">-150322</td>
 <td style="text-align: right;">-26723</td>
 <td style="text-align: right;">-123600</td>
@@ -3260,8 +3266,11 @@ Brown, S., T. Pearson, N. Moore, A. Parveen, S. Ambagis, and D. Shoch. 2005. <sp
 <div id="ref-chave2014" class="csl-entry" role="listitem">
 Chave, Jérôme, Maxime Réjou-Méchain, Alberto Búrquez, Emmanuel Chidumayo, Matthew S. Colgan, Welington B. C. Delitti, et al. 2014. <span>“Improved Allometric Models to Estimate the Aboveground Biomass of Tropical Trees.”</span> <em>Global Change Biology</em> 20 (10): 3177–90. <a href="https://doi.org/10.1111/gcb.12629">https://doi.org/10.1111/gcb.12629</a>.
 </div>
+<div id="ref-ipcc2006" class="csl-entry" role="listitem">
+IPCC. 2006. <span>“Mobile Combustion.”</span> In <em>2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy</em>. IGES, Japan. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf">https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf</a>.
+</div>
 <div id="ref-ipcc2019" class="csl-entry" role="listitem">
-IPCC. 2019. <span>“2019 Refinement to the 2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories.”</span> IPCC, Switzerland. <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html">https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</a>.
+———. 2019. <span>“2019 Refinement to the 2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories.”</span> IPCC, Switzerland. <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html">https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</a>.
 </div>
 <div id="ref-klvac2009" class="csl-entry" role="listitem">
 Klvac, Radomir, and Alois Skoupy. 2009. <span>“Characteristic Fuel Consumption and Exhaust Emissions in Fully Mechanized Logging Operations.”</span> <em>Journal of Forest Research</em> 14 (6): 328–34. <a href="https://doi.org/10.1007/s10310-009-0143-7">https://doi.org/10.1007/s10310-009-0143-7</a>.

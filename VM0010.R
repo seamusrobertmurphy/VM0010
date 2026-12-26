@@ -307,12 +307,17 @@ logged |> head(5) |> kbl(digits = 0) |> kable_styling()
 # Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)
 # https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf
 gwp <- c(co2 = 1, ch4 = 28, n2o = 265)
-ef_kg_tj <- c(co2 = 74000, ch4 = 4, n2o = 30)
+# Diesel emission factors in kg per TJ, 2006 IPCC Guidelines, volume 2, chapter 3
+# Forestry machinery, Table 3.3.1, page 3.36; road transport, Tables 3.2.1 and 3.2.2, pages 3.16 and 3.21
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
+ef_forestry <- c(co2 = 74100, ch4 = 4.15, n2o = 28.6)
+ef_transport <- c(co2 = 74100, ch4 = 3.9, n2o = 3.9)
 hv_tj_kg <- 43e-6
 density_kg_kl <- 840
 
-ef_fuel <- sum(ef_kg_tj * hv_tj_kg * density_kg_kl / 1000 * gwp)
-ef_fuel
+ef_fuel <- sum(ef_forestry * hv_tj_kg * density_kg_kl / 1000 * gwp)
+ef_road <- sum(ef_transport * hv_tj_kg * density_kg_kl / 1000 * gwp)
+c(ef_fuel = ef_fuel, ef_road = ef_road)
 
 
 ## ----eq13---------------------------------------------------------------------
@@ -338,7 +343,7 @@ fuel <- fuel |> mutate(km_total = 50 * n_trucks * 2)
 
 
 ## ----eq17---------------------------------------------------------------------
-fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_fuel)
+fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_road)
 
 fuel |> select(harvest_year, volume_m3, n_trucks, km_total, e_transport) |> head(3) |> kbl(digits = 1) |> kable_styling()
 

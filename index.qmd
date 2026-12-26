@@ -471,18 +471,23 @@ $$EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000
 
 $$EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O}$$
 
-The emission factors, heating value and density below are placeholders for diesel. A project replaces them with the values in Table 3.3.1 of the IPCC (2006) guidelines, volume 2, chapter 3.
+The emission factors are the IPCC defaults for diesel in forestry machinery and in road transport [@ipcc2006, Tables 3.3.1, 3.2.1 and 3.2.2]. The heating value and density are placeholders, which a project replaces with values for its own fuel.
 
 ```{r eq47}
 # Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)
 # https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf
 gwp <- c(co2 = 1, ch4 = 28, n2o = 265)
-ef_kg_tj <- c(co2 = 74000, ch4 = 4, n2o = 30)
+# Diesel emission factors in kg per TJ, 2006 IPCC Guidelines, volume 2, chapter 3
+# Forestry machinery, Table 3.3.1, page 3.36; road transport, Tables 3.2.1 and 3.2.2, pages 3.16 and 3.21
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
+ef_forestry <- c(co2 = 74100, ch4 = 4.15, n2o = 28.6)
+ef_transport <- c(co2 = 74100, ch4 = 3.9, n2o = 3.9)
 hv_tj_kg <- 43e-6
 density_kg_kl <- 840
 
-ef_fuel <- sum(ef_kg_tj * hv_tj_kg * density_kg_kl / 1000 * gwp)
-ef_fuel
+ef_fuel <- sum(ef_forestry * hv_tj_kg * density_kg_kl / 1000 * gwp)
+ef_road <- sum(ef_transport * hv_tj_kg * density_kg_kl / 1000 * gwp)
+c(ef_fuel = ef_fuel, ef_road = ef_road)
 ```
 
 #### EQ13: Harvesting fuel emissions
@@ -535,10 +540,10 @@ fuel <- fuel |> mutate(km_total = 50 * n_trucks * 2)
 
 $$E_{TRANSPORT} = \frac{KM_{TRANSPORT-TOTAL}}{EFF_{VEHICLE}} \times EF_{FUEL}$$
 
-where $EFF_{VEHICLE}$ is the distance driven per kilolitre of fuel, set here to 2,000 km. Equation 17 takes the IPCC factor for road transport, which replaces `ef_fuel` in a real project.
+where $EFF_{VEHICLE}$ is the distance driven per kilolitre of fuel, set here to 2,000 km. Equation 17 takes the road transport factor, `ef_road`.
 
 ```{r eq17}
-fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_fuel)
+fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_road)
 
 fuel |> select(harvest_year, volume_m3, n_trucks, km_total, e_transport) |> head(3) |> kbl(digits = 1) |> kable_styling()
 ```

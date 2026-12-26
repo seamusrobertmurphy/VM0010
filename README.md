@@ -575,23 +575,30 @@ $$EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000
 
 $$EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O}$$
 
-The emission factors, heating value and density below are placeholders
-for diesel. A project replaces them with the values in Table 3.3.1 of
-the IPCC (2006) guidelines, volume 2, chapter 3.
+The emission factors are the IPCC defaults for diesel in forestry
+machinery and in road transport (IPCC 2006, Tables 3.3.1, 3.2.1 and
+3.2.2). The heating value and density are placeholders, which a project
+replaces with values for its own fuel.
 
 ``` r
 # Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)
 # https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf
 gwp <- c(co2 = 1, ch4 = 28, n2o = 265)
-ef_kg_tj <- c(co2 = 74000, ch4 = 4, n2o = 30)
+# Diesel emission factors in kg per TJ, 2006 IPCC Guidelines, volume 2, chapter 3
+# Forestry machinery, Table 3.3.1, page 3.36; road transport, Tables 3.2.1 and 3.2.2, pages 3.16 and 3.21
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
+ef_forestry <- c(co2 = 74100, ch4 = 4.15, n2o = 28.6)
+ef_transport <- c(co2 = 74100, ch4 = 3.9, n2o = 3.9)
 hv_tj_kg <- 43e-6
 density_kg_kl <- 840
 
-ef_fuel <- sum(ef_kg_tj * hv_tj_kg * density_kg_kl / 1000 * gwp)
-ef_fuel
+ef_fuel <- sum(ef_forestry * hv_tj_kg * density_kg_kl / 1000 * gwp)
+ef_road <- sum(ef_transport * hv_tj_kg * density_kg_kl / 1000 * gwp)
+c(ef_fuel = ef_fuel, ef_road = ef_road)
 ```
 
-    [1] 2.964079
+     ef_fuel  ef_road 
+    2.954443 2.717766 
 
 #### EQ13: Harvesting fuel emissions
 
@@ -614,9 +621,9 @@ fuel |> head(3) |> kbl(digits = 1) |> kable_styling()
 
 | harvest_year | volume_m3 | area_ha | e_harvest |
 |-------------:|----------:|--------:|----------:|
-|            1 |     10464 |     100 |      39.7 |
-|            2 |     10464 |     100 |      39.7 |
-|            3 |     10464 |     100 |      39.7 |
+|            1 |     10464 |     100 |      39.6 |
+|            2 |     10464 |     100 |      39.6 |
+|            3 |     10464 |     100 |      39.6 |
 
 #### EQ14: Hauling fuel emissions
 
@@ -633,9 +640,9 @@ fuel |> head(3) |> kbl(digits = 1) |> kable_styling()
 
 | harvest_year | volume_m3 | area_ha | e_harvest | e_hauling |
 |-------------:|----------:|--------:|----------:|----------:|
-|            1 |     10464 |     100 |      39.7 |        31 |
-|            2 |     10464 |     100 |      39.7 |        31 |
-|            3 |     10464 |     100 |      39.7 |        31 |
+|            1 |     10464 |     100 |      39.6 |      30.9 |
+|            2 |     10464 |     100 |      39.6 |      30.9 |
+|            3 |     10464 |     100 |      39.6 |      30.9 |
 
 #### EQ15: Truck trips
 
@@ -664,20 +671,20 @@ fuel <- fuel |> mutate(km_total = 50 * n_trucks * 2)
 $$E_{TRANSPORT} = \frac{KM_{TRANSPORT-TOTAL}}{EFF_{VEHICLE}} \times EF_{FUEL}$$
 
 where $EFF_{VEHICLE}$ is the distance driven per kilolitre of fuel, set
-here to 2,000 km. Equation 17 takes the IPCC factor for road transport,
-which replaces `ef_fuel` in a real project.
+here to 2,000 km. Equation 17 takes the road transport factor,
+`ef_road`.
 
 ``` r
-fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_fuel)
+fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_road)
 
 fuel |> select(harvest_year, volume_m3, n_trucks, km_total, e_transport) |> head(3) |> kbl(digits = 1) |> kable_styling()
 ```
 
 | harvest_year | volume_m3 | n_trucks | km_total | e_transport |
 |-------------:|----------:|---------:|---------:|------------:|
-|            1 |     10464 |    348.8 |    34880 |        51.7 |
-|            2 |     10464 |    348.8 |    34880 |        51.7 |
-|            3 |     10464 |    348.8 |    34880 |        51.7 |
+|            1 |     10464 |    348.8 |    34880 |        47.4 |
+|            2 |     10464 |    348.8 |    34880 |        47.4 |
+|            3 |     10464 |    348.8 |    34880 |        47.4 |
 
 #### EQ18: Mill electricity
 
@@ -747,9 +754,9 @@ generator |> head(3) |> kbl(digits = 3) |> kable_styling()
 
 | harvest_year | q_processing |  pr_kw | size_kw | fc_full | e_generator |
 |-------------:|-------------:|-------:|--------:|--------:|------------:|
-|            1 |       209280 | 104.64 |     125 |   0.034 |     201.557 |
-|            2 |       209280 | 104.64 |     125 |   0.034 |     201.557 |
-|            3 |       209280 | 104.64 |     125 |   0.034 |     201.557 |
+|            1 |       209280 | 104.64 |     125 |   0.034 |     200.902 |
+|            2 |       209280 | 104.64 |     125 |   0.034 |     200.902 |
+|            3 |       209280 | 104.64 |     125 |   0.034 |     200.902 |
 
 The example mill was on the grid, so equation 19 supplied the processing
 term of equation 12.
@@ -762,9 +769,9 @@ fuel |> select(harvest_year, e_harvest, e_hauling, e_transport, e_processing, c_
 
 | harvest_year | e_harvest | e_hauling | e_transport | e_processing | c_fuel |
 |-------------:|----------:|----------:|------------:|-------------:|-------:|
-|            1 |      39.7 |        31 |        51.7 |        104.6 |  227.1 |
-|            2 |      39.7 |        31 |        51.7 |        104.6 |  227.1 |
-|            3 |      39.7 |        31 |        51.7 |        104.6 |  227.1 |
+|            1 |      39.6 |      30.9 |        47.4 |        104.6 |  222.5 |
+|            2 |      39.6 |      30.9 |        47.4 |        104.6 |  222.5 |
+|            3 |      39.6 |      30.9 |        47.4 |        104.6 |  222.5 |
 
 #### EQ22: Forest regrowth
 
@@ -1076,7 +1083,7 @@ c_illegal <- (sum(il$c_il * (1 + il$inf_ratio)) + fuel$c_fuel[1] * sum(il$c_il) 
 c_illegal
 ```
 
-    [1] 13.64894
+    [1] 13.64265
 
 #### EQ38: Project change
 
@@ -1106,11 +1113,11 @@ project |> head(10) |> kbl(digits = 1) |> kable_styling()
 |   3 |    679.8 |   36.8 |     0.0 |      13.6 |     629.3 |          1281.8 |
 |   4 |    906.4 |    0.0 |   939.4 |      13.6 |     -46.6 |          1235.2 |
 |   5 |   1133.0 |    0.0 |     0.0 |      13.6 |    1119.4 |          2354.6 |
-|   6 |   1359.6 |    0.0 |     0.0 |      13.6 |    1346.0 |          3700.5 |
+|   6 |   1359.6 |    0.0 |     0.0 |      13.6 |    1346.0 |          3700.6 |
 |   7 |   1586.2 |    0.0 |     0.0 |      13.6 |    1572.6 |          5273.1 |
 |   8 |   1812.8 |    0.0 |     0.0 |      13.6 |    1799.2 |          7072.3 |
 |   9 |   2039.4 |    0.0 |     0.0 |      13.6 |    2025.8 |          9098.1 |
-|  10 |   2266.0 |    0.0 |     0.0 |      13.6 |    2252.4 |         11350.4 |
+|  10 |   2266.0 |    0.0 |     0.0 |      13.6 |    2252.4 |         11350.5 |
 
 # 6. Leakage
 
@@ -1198,18 +1205,18 @@ credits |> filter(t %in% c(1:10, 20, 30)) |> kbl(digits = 0) |> kable_styling()
 
 |   t | ghg_bsl | c_net_prj | c_fuel |   er |      cr |
 |----:|--------:|----------:|-------:|-----:|--------:|
-|   1 |   -5574 |       213 |    227 | 2350 |     180 |
-|   2 |   -7190 |       440 |    227 | 3004 |     371 |
-|   3 |   -8328 |       629 |    227 | 3465 |     531 |
-|   4 |   -8991 |       -47 |    227 | 3714 |       0 |
-|   5 |   -9176 |      1119 |    227 | 3809 |     945 |
-|   6 |   -8885 |      1346 |    227 | 3691 |    1136 |
-|   7 |   -8117 |      1573 |    227 | 3380 |    1327 |
-|   8 |   -6873 |      1799 |    227 | 2876 |    1518 |
-|   9 |   -5152 |      2026 |    227 | 2178 |    1709 |
-|  10 |   -2954 |      2252 |    227 | 1288 |    1901 |
-|  20 |   65768 |      4518 |    227 |   92 |  -51682 |
-|  30 |  184934 |      6784 |    227 |   92 | -150322 |
+|   1 |   -5574 |       213 |    223 | 2348 |     180 |
+|   2 |   -7190 |       440 |    223 | 3002 |     371 |
+|   3 |   -8328 |       629 |    223 | 3463 |     531 |
+|   4 |   -8991 |       -47 |    223 | 3713 |       0 |
+|   5 |   -9176 |      1119 |    223 | 3807 |     945 |
+|   6 |   -8885 |      1346 |    223 | 3689 |    1136 |
+|   7 |   -8117 |      1573 |    223 | 3378 |    1327 |
+|   8 |   -6873 |      1799 |    223 | 2874 |    1518 |
+|   9 |   -5152 |      2026 |    223 | 2177 |    1709 |
+|  10 |   -2954 |      2252 |    223 | 1286 |    1901 |
+|  20 |   65768 |      4518 |    223 |   90 |  -51682 |
+|  30 |  184934 |      6784 |    223 |   90 | -150322 |
 
 From year 11, the printed form of equation 26 turned the baseline into a
 net gain of carbon. Equation 41 subtracts that gain, so removals fell
@@ -1256,18 +1263,18 @@ credits |> filter(t %in% c(1:10, 20, 30)) |> select(t, er, bu_er, vcu_er, cr, bu
 
 |   t |   er | bu_er | vcu_er |      cr |  bu_cr |  vcu_cr |
 |----:|-----:|------:|-------:|--------:|-------:|--------:|
-|   1 | 2350 |   836 |   1513 |     180 |     32 |     148 |
-|   2 | 3004 |  1078 |   1925 |     371 |     66 |     305 |
-|   3 | 3465 |  1249 |   2216 |     531 |     94 |     437 |
-|   4 | 3714 |  1342 |   2373 |       0 |      0 |       0 |
-|   5 | 3809 |  1376 |   2432 |     945 |    168 |     777 |
-|   6 | 3691 |  1333 |   2358 |    1136 |    202 |     934 |
-|   7 | 3380 |  1218 |   2162 |    1327 |    236 |    1091 |
-|   8 | 2876 |  1031 |   1845 |    1518 |    270 |    1248 |
-|   9 | 2178 |   773 |   1406 |    1709 |    304 |    1405 |
-|  10 | 1288 |   443 |    845 |    1901 |    338 |    1563 |
-|  20 |   92 |     0 |     92 |  -51682 |  -9187 |  -42495 |
-|  30 |   92 |     0 |     92 | -150322 | -26723 | -123600 |
+|   1 | 2348 |   836 |   1512 |     180 |     32 |     148 |
+|   2 | 3002 |  1078 |   1924 |     371 |     66 |     305 |
+|   3 | 3463 |  1249 |   2214 |     531 |     94 |     437 |
+|   4 | 3713 |  1342 |   2371 |       0 |      0 |       0 |
+|   5 | 3807 |  1376 |   2430 |     945 |    168 |     777 |
+|   6 | 3689 |  1333 |   2356 |    1136 |    202 |     934 |
+|   7 | 3378 |  1218 |   2160 |    1327 |    236 |    1091 |
+|   8 | 2874 |  1031 |   1843 |    1518 |    270 |    1248 |
+|   9 | 2177 |   773 |   1404 |    1709 |    304 |    1405 |
+|  10 | 1286 |   443 |    843 |    1901 |    338 |    1563 |
+|  20 |   90 |     0 |     90 |  -51682 |  -9187 |  -42495 |
+|  30 |   90 |     0 |     90 | -150322 | -26723 | -123600 |
 
 Every credit figure on this page came from dummy inputs and describes no
 real project.
@@ -1425,9 +1432,17 @@ Tropical Trees.” *Global Change Biology* 20 (10): 3177–90.
 
 </div>
 
+<div id="ref-ipcc2006" class="csl-entry">
+
+IPCC. 2006. “Mobile Combustion.” In *2006 IPCC Guidelines for National
+Greenhouse Gas Inventories, Volume 2: Energy*. IGES, Japan.
+<https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf>.
+
+</div>
+
 <div id="ref-ipcc2019" class="csl-entry">
 
-IPCC. 2019. “2019 Refinement to the 2006 IPCC Guidelines for National
+———. 2019. “2019 Refinement to the 2006 IPCC Guidelines for National
 Greenhouse Gas Inventories.” IPCC, Switzerland.
 <https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html>.
 
