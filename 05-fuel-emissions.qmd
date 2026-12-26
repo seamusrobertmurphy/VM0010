@@ -1,0 +1,196 @@
+# Fuel Emissions
+
+{{< include _setup.qmd >}}
+
+This chapter estimates the emissions from machinery, trucks and sawmills in the baseline scenario. Equations 12 to 21 come from section 8.1.4 of the methodology, and equations 47 and 48 from its appendices. Accounting for fuel is optional, and leaving it out is conservative.
+
+```{r}
+#| label: load
+load("data/03-harvested-carbon.rda")
+```
+
+## Harvest schedule
+
+Equations 13 to 28 need the area logged in each stratum and land parcel, and the year of harvest. The dummy schedule logged one parcel a year for 30 years. Each parcel held 60 ha of stratum 1 and 40 ha of stratum 2.
+
+```{r}
+#| label: tbl-schedule
+#| tbl-cap: "Volume (m^3^) and area (ha) logged in the first three years."
+schedule <- expand_grid(parcel_p = 1:30, stratum_i = factor(1:2)) |>
+  mutate(area_ha = if_else(stratum_i == "1", 60, 40), harvest_year = parcel_p)
+
+logged <- schedule |>
+  left_join(summarise(strata, v_ex = sum(v_ex), .by = stratum_i), by = "stratum_i") |>
+  summarise(volume_m3 = sum(v_ex * area_ha), area_ha = sum(area_ha), .by = harvest_year)
+
+logged |> head(3) |> show_table(0)
+```
+
+## EQ47: Gas conversion {#eq47}
+
+$$EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O} \tag{47}$$
+
+Equation 47 converts methane and nitrous oxide to CO~2~ equivalents. Equations 47 and 48 appear first in this chapter because equations 13 to 21 need the fuel factor they produce.
+
+## EQ48: Fuel factor {#eq48}
+
+$$EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000} \tag{48}$$
+
+Equation 48 converts an emission factor per unit of energy into a factor per kilolitre of fuel. The emission factors were the IPCC defaults for diesel in forestry machinery and in road transport [@ipcc2006, Tables 3.3.1, 3.2.1 and 3.2.2]. The heating value was the IPCC default for diesel, 43.0 TJ per thousand tonnes [@ipcc2006intro, Table 1.2]. The fuel density of 840 kg per kilolitre is a dummy value.
+
+```{r}
+#| label: eq48
+# Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)
+# https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf
+gwp <- c(co2 = 1, ch4 = 28, n2o = 265)
+# Diesel emission factors in kg per TJ, 2006 IPCC Guidelines, volume 2, chapter 3
+# Forestry machinery, Table 3.3.1, page 3.36; road transport, Tables 3.2.1 and 3.2.2, pages 3.16 and 3.21
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf
+ef_forestry <- c(co2 = 74100, ch4 = 4.15, n2o = 28.6)
+ef_transport <- c(co2 = 74100, ch4 = 3.9, n2o = 3.9)
+# Diesel net calorific value, 43.0 TJ per Gg, 2006 IPCC Guidelines, volume 2, chapter 1, Table 1.2, page 1.18
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf
+hv_tj_kg <- 43.0 / 1e6
+density_kg_kl <- 840
+
+ef_fuel <- sum(ef_forestry * hv_tj_kg * density_kg_kl / 1000 * gwp)
+ef_road <- sum(ef_transport * hv_tj_kg * density_kg_kl / 1000 * gwp)
+round(c(ef_fuel = ef_fuel, ef_road = ef_road), 3)
+```
+
+Both factors are in tCO~2~e per kilolitre.
+
+## EQ12: Fuel total {#eq12}
+
+$$C_{FUEL} = E_{HARVEST} + E_{HAULING} + E_{TRANSPORT} + E_{PROCESSING} \tag{12}$$
+
+Version 1.4 divided this sum by 44/12. Verra removed that division on 4 September 2026, because the inputs were already in tCO~2~e [@verra2026corrections]. The corrected form is shown. The four sources come from equations 13 to 21, so the total was computed after equation 21.
+
+## EQ13: Harvesting {#eq13}
+
+$$E_{HARVEST} = FC_{HARVEST} \times EF_{FUEL} \times \sum_{j,i,p} V_{EX,j,i|BSL} \times A_i \tag{13}$$
+
+where $FC_{HARVEST}$ is the fuel used to fell and extract each cubic metre of log (kL m^-3^). The example used the lower end of the published harvester range, which was the conservative choice [@klvac2009].
+
+```{r}
+#| label: eq13
+# Harvester fuel use, 1.28 to 1.73 L per m3, VM0010 v1.4, Table A4, page 90
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+fuel <- logged |> mutate(e_harvest = 1.28 / 1000 * ef_fuel * volume_m3)
+```
+
+## EQ14: Hauling {#eq14}
+
+$$E_{HAULING} = FC_{HAULING} \times EF_{FUEL} \times \sum_{j,i} V_{EX,j,i|BSL} \times A_i \tag{14}$$
+
+where $FC_{HAULING}$ is the fuel used to haul each cubic metre of log to the collection depot. The dummy value was 1 litre per cubic metre.
+
+```{r}
+#| label: eq14
+fuel <- fuel |> mutate(e_hauling = 1 / 1000 * ef_fuel * volume_m3)
+```
+
+## EQ15: Truck trips {#eq15}
+
+$$N_{TRUCKS-TRANSPORT} = \frac{\sum_{j,i} V_{EX,j,i|BSL} \times A_i}{CAP_{TRUCK}} \tag{15}$$
+
+where $CAP_{TRUCK}$ is the load of one truck, set to a dummy value of 30 m^3^.
+
+```{r}
+#| label: eq15
+fuel <- fuel |> mutate(n_trucks = volume_m3 / 30)
+```
+
+## EQ16: Transport distance {#eq16}
+
+$$KM_{TRANSPORT-TOTAL} = KM_{TRANSPORT} \times N_{TRUCKS-TRANSPORT} \times 2 \tag{16}$$
+
+where $KM_{TRANSPORT}$ is the shortest route from the depot to the mill, set to a dummy value of 50 km. The factor of 2 covers the return trip.
+
+```{r}
+#| label: eq16
+fuel <- fuel |> mutate(km_total = 50 * n_trucks * 2)
+```
+
+## EQ17: Transport emissions {#eq17}
+
+$$E_{TRANSPORT} = \frac{KM_{TRANSPORT-TOTAL}}{EFF_{VEHICLE}} \times EF_{FUEL} \tag{17}$$
+
+where $EFF_{VEHICLE}$ is the distance driven per kilolitre of fuel, set to a dummy value of 2,000 km. Equation 17 took the road transport factor, `ef_road`.
+
+```{r}
+#| label: eq17
+fuel <- fuel |> mutate(e_transport = km_total / 2000 * ef_road)
+```
+
+## EQ18: Mill electricity {#eq18}
+
+$$Q_{PROCESSING} = \sum_{j,i} V_{EX,j,i|BSL} \times A_i \times E_{DEMAND} \tag{18}$$
+
+where $E_{DEMAND}$ is the electricity used to process each cubic metre. The methodology lists Indonesia, Brazil and New Zealand. The example used 26 kWh m^-3^, the lower end of the range for New Zealand.
+
+```{r}
+#| label: eq18
+# Sawmill electricity demand, New Zealand, 26 to 41 kWh per m3, VM0010 v1.4, Table A5, page 91
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+fuel <- fuel |> mutate(q_processing = volume_m3 * 26)
+```
+
+## EQ19: Grid emissions {#eq19}
+
+$$E_{PROCESSING} = Q_{PROCESSING} \times EF_{ELECTRICITY} \tag{19}$$
+
+where $EF_{ELECTRICITY}$ is the national grid factor, set to a dummy value of 0.0005 tCO~2~e kWh^-1^.
+
+```{r}
+#| label: eq19
+fuel <- fuel |> mutate(e_processing = q_processing * 0.0005)
+```
+
+## EQ20: Generator size {#eq20}
+
+$$PR_{GENERATOR} = \frac{Q_{PROCESSING}}{T_{GENERATOR}} \tag{20}$$
+
+where $T_{GENERATOR}$ is the running time of the generator, set to a dummy value of 2,000 hours a year. Equations 20 and 21 replace equation 19 where the mill has no grid supply.
+
+```{r}
+#| label: eq20
+generator <- fuel |> transmute(harvest_year, q_processing, pr_kw = q_processing / 2000)
+```
+
+## EQ21: Generator emissions {#eq21}
+
+$$E_{PROCESSING} = FC_{GENERATOR} \times T_{GENERATOR} \times EF_{FUEL} \tag{21}$$
+
+where $FC_{GENERATOR}$ is the fuel used per hour. It was read from Table A3 of the methodology, for the smallest generator that met the power rating.
+
+```{r}
+#| label: tbl-eq21
+#| tbl-cap: "Generator size (kW), fuel use (kL per hour) and emissions (tCO~2~e) in the first year."
+# Diesel generator fuel use at full load, kL per hour, VM0010 v1.4, Table A3, page 89
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+table_a3 <- tibble(size_kw = c(20, 40, 60, 100, 125, 150, 200, 300, 500), fc_full = c(0.006, 0.015, 0.018, 0.028, 0.034, 0.041, 0.055, 0.081, 0.135))
+
+generator <- generator |>
+  left_join(table_a3, by = join_by(closest(pr_kw <= size_kw))) |>
+  mutate(e_generator = fc_full * 2000 * ef_fuel)
+
+generator |> head(1) |> show_table(3)
+```
+
+## Annual total
+
+The example mill was on the grid, so equation 19 supplied the processing term of equation 12. The volume logged was the same every year, so the emissions were too.
+
+```{r}
+#| label: tbl-eq12
+#| tbl-cap: "Fuel emissions by source in the first year (tCO~2~e)."
+fuel <- fuel |> mutate(c_fuel = e_harvest + e_hauling + e_transport + e_processing)
+
+fuel |> select(harvest_year, e_harvest, e_hauling, e_transport, e_processing, c_fuel) |> head(1) |> show_table(1)
+```
+
+```{r}
+#| label: save-fuel
+save(schedule, fuel, gwp, file = "data/05-fuel-emissions.rda")
+```

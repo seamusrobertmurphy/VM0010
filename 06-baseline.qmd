@@ -1,0 +1,141 @@
+# Baseline Emissions
+
+{{< include _setup.qmd >}}
+
+This chapter adds up the baseline scenario, in which the forest is logged. Equation 22, from section 8.1.5 of the methodology, gives the regrowth after harvest. Equations 23 to 28, from section 8.1.6, combine the losses and gains in each year.
+
+```{r}
+#| label: load
+load("data/04-wood-products.rda")
+load("data/05-fuel-emissions.rda")
+load("data/03-harvested-carbon.rda")
+```
+
+## EQ22: Forest regrowth {#eq22}
+
+$$C_{RG,i,p|BSL} = RGR_i \times t^* \tag{22}$$
+
+where $RGR_i$ is the regrowth rate after harvest (tC ha^-1^ yr^-1^) and $t^*$ is the number of years since the project started. The example used 2.09 t of dry matter per hectare a year. This is the IPCC default for North American temperate mountain forest older than 20 years [@ipcc2019, volume 4, Table 4.9].
+
+```{r}
+#| label: tbl-eq22
+#| tbl-cap: "Regrowth since the project start (tC ha^-1^)."
+# Aboveground net biomass growth in natural forests, 2019 Refinement, volume 4, chapter 4, Table 4.9, page 4.37
+# https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html
+rgr <- 2.09 * cf
+years <- tibble(t = 1:30, c_rg = rgr * t)
+
+years |> head(3) |> show_table()
+```
+
+## Parcel ages
+
+Verra corrected section 8.1 of the methodology in September 2025. Baseline emissions are no longer averaged over the crediting period, and each year carries its own losses [@verra2025correction]. Each parcel was therefore placed in an age class for every project year.
+
+```{r}
+#| label: ages
+ages <- schedule |>
+  expand_grid(t = 1:30) |>
+  filter(harvest_year <= t) |>
+  mutate(age = t - harvest_year + 1) |>
+  left_join(pools, by = "stratum_i")
+```
+
+## EQ23: Year one {#eq23}
+
+$$\Delta C_{NET|BSL(1)} = \sum_{i,p} A_{1,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \Delta C_{WP0,i,p|BSL} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right) \tag{23}$$
+
+In its first year, a logged parcel loses a tenth of its slash and all of its short-lived wood carbon. It also loses a twentieth of the carbon in products retired later.
+
+```{r}
+#| label: eq23
+net_1 <- ages |>
+  filter(age == 1) |>
+  summarise(net_1 = sum(area_ha * (c_dwslash / 10 + c_wp0 + c_wp100 / 20)), .by = t)
+```
+
+## EQ24: Years 2-10 {#eq24}
+
+$$\Delta C_{NET|BSL(2-10)} = \sum_{i,p} A_{2-10,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right) \tag{24}$$
+
+```{r}
+#| label: eq24
+net_2_10 <- ages |>
+  filter(between(age, 2, 10)) |>
+  summarise(net_2_10 = sum(area_ha * (c_dwslash / 10 + c_wp100 / 20)), .by = t)
+```
+
+## EQ25: Years 11-20 {#eq25}
+
+$$\Delta C_{NET|BSL(11-20)} = \sum_{i,p} A_{11-20,i,p} \times \frac{\Delta C_{WP100,i,p|BSL}}{20} \tag{25}$$
+
+The methodology treats slash as fully decayed after 10 years, so only wood products remain.
+
+```{r}
+#| label: eq25
+net_11_20 <- ages |>
+  filter(between(age, 11, 20)) |>
+  summarise(net_11_20 = sum(area_ha * c_wp100 / 20), .by = t)
+```
+
+## EQ26: Regrowth gain {#eq26}
+
+$$\Delta C_{NET|BSL(1+)} = \sum_{i,p} A_{t^*,i,p} \times \Delta C_{RG,i|BSL} \tag{26}$$
+
+where $A_{t^*,i,p}$ is the total area harvested up to year $t^*$. Version 1.4 multiplies that whole area by $t^*$ years of regrowth, including parcels logged that year. The table sets this, `net_rg`, beside a single year of regrowth, `one_year`, which was the form used in version 1.3. The printed version 1.4 form was carried forward, because it gave the smaller baseline loss.
+
+```{r}
+#| label: tbl-eq26
+#| tbl-cap: "Regrowth gain under versions 1.4 and 1.3 of the methodology (tC a year)."
+regrowth <- ages |>
+  summarise(area_cum = sum(area_ha), .by = t) |>
+  left_join(years, by = "t") |>
+  mutate(net_rg = area_cum * c_rg, one_year = area_cum * rgr)
+
+regrowth |> filter(t %in% c(1, 5, 10, 20, 30)) |> show_table()
+```
+
+## EQ27: Baseline change {#eq27}
+
+$$\Delta C_{NET|BSL,t^*} = \sum_{p=1}^{P} \left[-\Delta C_{NET,p|BSL(1)} - \Delta C_{NET,p|BSL(2-10)} - \Delta C_{NET,p|BSL(11-20)} + \Delta C_{NET,p|BSL(1+)}\right] \tag{27}$$
+
+A negative result is a net loss of carbon from the forest.
+
+```{r}
+#| label: eq27
+baseline <- net_1 |>
+  left_join(net_2_10, by = "t") |>
+  left_join(net_11_20, by = "t") |>
+  left_join(select(regrowth, t, net_rg), by = "t") |>
+  mutate(across(everything(), \(x) coalesce(x, 0)), c_net_bsl = -net_1 - net_2_10 - net_11_20 + net_rg)
+```
+
+## EQ28: Baseline CO~2~e {#eq28}
+
+$$GHG_{NET|BSL,t^*} = \Delta C_{NET|BSL,t^*} \times \frac{44}{12} \tag{28}$$
+
+```{r}
+#| label: tbl-eq28
+#| tbl-cap: "Baseline losses and gains by project year, in tC except the last column, which is in tCO~2~e."
+baseline <- baseline |> mutate(ghg_bsl = c_net_bsl * 44 / 12)
+
+baseline |> filter(t %in% c(1:3, 5, 10:12, 20, 30)) |> show_table(0)
+```
+
+```{r}
+#| label: fig-baseline
+#| fig-cap: "Net change in baseline carbon by project year. Values below zero are losses."
+#| fig-width: 7
+#| fig-height: 3.5
+ggplot(baseline, aes(t, ghg_bsl)) +
+  geom_col(fill = "#4C7A5D") +
+  geom_hline(yintercept = 0) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(x = "Project year", y = expression("Net change (t" * CO[2] * "e a year)")) +
+  theme_minimal(base_size = 12)
+```
+
+```{r}
+#| label: save-baseline
+save(baseline, ages, file = "data/06-baseline.rda")
+```

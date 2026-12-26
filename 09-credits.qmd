@@ -1,0 +1,79 @@
+# Carbon Credits
+
+{{< include _setup.qmd >}}
+
+This chapter turns reductions and removals into Verified Carbon Units. Equations 43 to 46 come from section 8.6 of the methodology. They hold back a share of each year's result in a buffer account shared by all projects, against the risk that stored carbon is later lost.
+
+```{r}
+#| label: load
+load("data/08-reductions.rda")
+```
+
+## EQ43: Removals buffer {#eq43}
+
+$$Bu_{CR,t^*} = \left[MAX(0, \Delta C_{NET|PRJ}) - MAX(0, \Delta C_{NET|BSL,t^*})\right] \times NPR_{\%} \tag{43}$$
+
+where $NPR_{\%}$ is the project's non-permanence risk rating, set to a dummy value of 15 per cent.
+
+```{r}
+#| label: eq43
+npr <- 0.15
+
+credits <- credits |> mutate(bu_cr = (pmax(0, c_net_prj) - pmax(0, ghg_bsl)) * npr)
+```
+
+## EQ44: Reductions buffer {#eq44}
+
+$$Bu_{ER,t^*} = \left[MIN(0, \Delta C_{NET|PRJ}) - MIN(0, \Delta C_{NET|BSL,t^*})\right] \times NPR_{\%} \tag{44}$$
+
+```{r}
+#| label: eq44
+credits <- credits |> mutate(bu_er = (pmin(0, c_net_prj) - pmin(0, ghg_bsl)) * npr)
+```
+
+## EQ45: Removal credits {#eq45}
+
+$$VCU_{CR,t^*} = CR_{t^*} - Bu_{CR,t^*} \tag{45}$$
+
+```{r}
+#| label: eq45
+credits <- credits |> mutate(vcu_cr = cr - bu_cr)
+```
+
+## EQ46: Reduction credits {#eq46}
+
+$$VCU_{ER,t^*} = ER_{t^*} - Bu_{ER,t^*} \tag{46}$$
+
+```{r}
+#| label: tbl-eq46
+#| tbl-cap: "Reductions, removals, buffer credits and Verified Carbon Units by project year (tCO~2~e)."
+credits <- credits |> mutate(vcu_er = er - bu_er)
+
+credits |>
+  filter(t %in% c(1:5, 10:12, 20, 30)) |>
+  select(t, er, bu_er, vcu_er, cr, bu_cr, vcu_cr) |>
+  show_table(0)
+```
+
+```{r}
+#| label: fig-credits
+#| fig-cap: "Verified Carbon Units in the first 11 project years of the worked example."
+#| fig-width: 7
+#| fig-height: 3.5
+credits |>
+  filter(t <= 11) |>
+  select(t, Reductions = vcu_er, Removals = vcu_cr) |>
+  pivot_longer(-t) |>
+  ggplot(aes(t, value, fill = name)) +
+  geom_col() +
+  geom_hline(yintercept = 0) +
+  scale_fill_manual(values = c(Reductions = "#4C7A5D", Removals = "#D9A441")) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(x = "Project year", y = expression("Credits (t" * CO[2] * "e a year)"), fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+```
+
+In year 1 the example earned `r format(round(credits$vcu_er[1]), big.mark = ",")` reduction credits and `r format(round(credits$vcu_cr[1]), big.mark = ",")` removal credits. The figure stops at year 11, because removals fell below zero from year 12, as [chapter 8](08-reductions.qmd#annual-results) explains.
+
+Every credit figure in this book came from dummy inputs and describes no real project.

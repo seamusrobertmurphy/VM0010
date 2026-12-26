@@ -1,0 +1,94 @@
+# Wood Products
+
+{{< include _setup.qmd >}}
+
+This chapter follows the extracted timber into wood products. Equations 8 to 11, from section 8.1.3 of the methodology, give the carbon emitted at harvest and the carbon emitted as products are retired.
+
+```{r}
+#| label: load
+load("data/03-harvested-carbon.rda")
+```
+
+## Product fractions
+
+The methodology takes its fractions from @winjum1998. The example used the wood waste fraction for developed countries and the oxidised fractions for temperate forest.
+
+```{r}
+#| label: tbl-fractions
+#| tbl-cap: "Dummy product shares, with the wood waste (ww), short-lived (slf) and oxidised (of) fractions."
+# Wood waste for developed countries, short-lived fractions and temperate oxidised fractions, VM0010 v1.4, section 9.1, page 69
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+products <- tibble(
+  product_k = c("Sawnwood", "Wood-based panels", "Other industrial roundwood", "Paper and paperboard"),
+  share = c(0.60, 0.20, 0.15, 0.05),
+  ww = 0.19,
+  slf = c(0.12, 0.06, 0.18, 0.24),
+  of = c(0.62, 0.86, 0.98, 0.62))
+
+products |> show_table()
+```
+
+## EQ8: Extracted stock {#eq8}
+
+$$C_{EX,i|BSL} = \sum_{j=1}^{J} C_{EX,j,i|BSL} \tag{8}$$
+
+Equation 8 sums the extracted carbon across species. The total was then assigned to the product classes $k$ with the dummy shares above. A project sets these shares from local knowledge of harvests and markets.
+
+```{r}
+#| label: eq8
+hwp <- strata |>
+  summarise(c_ex = sum(c_ex), .by = stratum_i) |>
+  expand_grid(products) |>
+  mutate(c_ex_k = c_ex * share)
+```
+
+## EQ9: Harvest loss {#eq9}
+
+$$\Delta C_{WP0,i|BSL} = \sum_{k} C_{EX,i,k|BSL} \times (WW_k + SLF_k) \tag{9}$$
+
+where $WW_k$ is the fraction lost as wood waste, and $SLF_k$ is the fraction in products that last less than three years. The methodology counts both as emitted in the year of harvest.
+
+```{r}
+#| label: eq9
+hwp <- hwp |> mutate(c_wp0 = c_ex_k * (ww + slf))
+```
+
+## EQ10: Product store {#eq10}
+
+$$C_{WP,i|BSL} = \sum_{k} \left(C_{EX,i,k|BSL} - \Delta C_{WP0,i|BSL}\right) \tag{10}$$
+
+Equation 10 gives the carbon that enters the wood products pool. The loss from equation 9 was subtracted within each product class. Subtracting the stratum total from every class would count the same loss once per class.
+
+```{r}
+#| label: eq10
+hwp <- hwp |> mutate(c_wp = c_ex_k - c_wp0)
+```
+
+## EQ11: Retired products {#eq11}
+
+$$\Delta C_{WP100,i,p|BSL} = \sum_{k} \left(C_{WP,i|BSL} \times OF_k\right) \tag{11}$$
+
+where $OF_k$ is the fraction of product $k$ emitted between 3 and 100 years after harvest. The fractions were applied within each product class and then summed by stratum.
+
+```{r}
+#| label: tbl-eq11
+#| tbl-cap: "Carbon in wood products by class (tC ha^-1^)."
+hwp <- hwp |> mutate(c_wp100 = c_wp * of)
+
+hwp |> select(stratum_i, product_k, c_ex_k, c_wp0, c_wp, c_wp100) |> show_table()
+```
+
+```{r}
+#| label: tbl-pools
+#| tbl-cap: "Wood products and logging slash by stratum (tC ha^-1^)."
+pools <- hwp |>
+  summarise(c_ex = sum(c_ex_k), c_wp0 = sum(c_wp0), c_wp = sum(c_wp), c_wp100 = sum(c_wp100), .by = stratum_i) |>
+  left_join(select(slash, stratum_i, c_dwslash), by = "stratum_i")
+
+pools |> show_table()
+```
+
+```{r}
+#| label: save-products
+save(pools, file = "data/04-wood-products.rda")
+```

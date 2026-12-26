@@ -1,19 +1,49 @@
 project:
-  type: website
+  type: book
   output-dir: docs
 
-website:
+book:
   title: "VM0010"
+  subtitle: "Improved Forest Management, Logged to Protected Forest"
+  author:
+    - name: Seamus Murphy
+      orcid: 0000-0002-1792-0351
   site-url: https://seamusrobertmurphy.github.io/VM0010/
   repo-url: https://github.com/seamusrobertmurphy/VM0010
-  navbar:
-    left:
-      - href: index.qmd
+  repo-actions: [source, issue]
+  open-graph: true
+  search: true
+  page-navigation: true
+  sidebar:
+    style: docked
+    collapse-level: 1
+  page-footer:
+    left: "[Source](https://github.com/seamusrobertmurphy/VM0010)"
+  chapters:
+    - index.qmd
+    - 02-inventory.qmd
+    - 03-harvested-carbon.qmd
+    - 04-wood-products.qmd
+    - 05-fuel-emissions.qmd
+    - 06-baseline.qmd
+    - 07-project.qmd
+    - 08-reductions.qmd
+    - 09-credits.qmd
+  appendices:
+    - appendix.qmd
+    - references.qmd
+
+bibliography: references.bib
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, styles.scss]
+    number-depth: 1
     toc: true
+    toc-location: right
+    toc-depth: 3
+    toc-title: "Contents"
+    code-copy: true
+    highlight-style: github
 
-editor: visual
-
+engine: knitr

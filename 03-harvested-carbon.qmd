@@ -1,0 +1,119 @@
+# Harvested Carbon
+
+{{< include _setup.qmd >}}
+
+This chapter turns timber volume into carbon. Equations 3 and 4, from section 8.1.1 of the methodology, give the carbon harvested and the carbon taken to market. Equations 5 to 7, from section 8.1.2, give the carbon left in the forest as dead wood.
+
+```{r}
+#| label: load
+load("data/02-inventory.rda")
+```
+
+## Harvest plan
+
+The timber harvest plan sets how much of the merchantable volume is cut. It also states how much is cleared for roads, skid trails and log landings. The example assumed that 95 per cent of the volume was felled as timber, and that the other 5 per cent was cleared for roads and landings.
+
+The plan then splits the cleared volume with the fraction $F_{V,INF,HWP}$, the share processed into wood products. The example used 0.8. Where a project has no credible estimate, the methodology assumes that all cleared timber is processed into sawnwood. All three percentages are dummy values.
+
+```{r}
+#| label: tbl-plan
+#| tbl-cap: "Harvest plan volumes for the three largest species in each stratum (m^3^ ha^-1^)."
+f_v_inf_hwp <- 0.8
+
+strata <- stratum_volume |>
+  mutate(
+    v_ex = v_ji * 0.95,
+    v_inf = v_ji * 0.05,
+    v_ex_inf = v_inf * f_v_inf_hwp,
+    v_notex_inf = v_inf * (1 - f_v_inf_hwp))
+
+strata |> slice_max(v_ji, n = 3, by = stratum_i) |> show_table()
+```
+
+## EQ3: Harvested biomass {#eq3}
+
+$$C_{HB,j,i|BSL} = (V_{EX,j,i|BSL} + V_{EX,INF,j,i|BSL}) \times BCEF_R \times CF_j \tag{3}$$
+
+where $V_{EX}$ is the timber extracted and $V_{EX,INF}$ is the timber extracted while building roads and landings. $CF_j$ is the carbon fraction, set to the methodology default of 0.5.
+
+$BCEF_R$ converts the volume removed into the biomass of whole trees (t m^-3^). The example used 1.17, the IPCC default for temperate hardwoods with 100 to 200 m^3^ per hectare [@ipcc2006forest, Table 4.5]. Both strata fell within that range.
+
+```{r}
+#| label: eq3
+# Biomass conversion and expansion factor for removals, temperate hardwoods, 100 to 200 m3 per ha
+# 2006 IPCC Guidelines, volume 4, chapter 4, Table 4.5, page 4.51
+# https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/4_Volume4/V4_04_Ch4_Forest_Land.pdf
+bcef_r <- 1.17
+cf <- 0.5
+
+strata <- strata |> mutate(c_hb = (v_ex + v_ex_inf) * bcef_r * cf)
+```
+
+## EQ4: Extracted carbon {#eq4}
+
+$$C_{EX,j,i|BSL} = (V_{EX,j,i|BSL} + V_{EX,INF,j,i|BSL}) \times D_j \times CF_j \tag{4}$$
+
+where $D_j$ is the wood density of species $j$. Equation 4 counts only the logs that leave the forest, so it is smaller than equation 3.
+
+```{r}
+#| label: tbl-eq4
+#| tbl-cap: "Harvested and extracted carbon for the three largest species in each stratum (tC ha^-1^)."
+strata <- strata |>
+  left_join(distinct(merchantable, species_j, d), by = "species_j") |>
+  mutate(c_ex = (v_ex + v_ex_inf) * d * cf)
+
+strata |>
+  slice_max(v_ji, n = 3, by = stratum_i) |>
+  select(stratum_i, species_j, v_ex, d, c_hb, c_ex) |>
+  show_table()
+```
+
+## EQ5: Logging slash {#eq5}
+
+$$\Delta C_{DWSLASH,i,p|BSL} = \sum_{j=1}^{J} \left[C_{HB,j,i|BSL} - C_{EX,j,i|BSL} + C_{RSD,j,i|BSL} + C_{notHB,inf,j,i|BSL}\right] \tag{5}$$
+
+Slash is the dead wood left on the forest floor. It has three parts, the unextracted remains of harvested trees, neighbouring trees damaged by felling, and trees cleared for roads and left to decay. The last two come from equations 6 and 7, so equation 5 was computed after them.
+
+## EQ6: Damaged trees {#eq6}
+
+$$C_{RSD,j,i|BSL} = C_{EX,j,i|BSL} \times F_{RSD|BSL} \tag{6}$$
+
+where $F_{RSD|BSL}$ is the carbon in damaged trees for each tonne of carbon extracted. The methodology lists five values, all from tropical forests, and none for temperate forest. The example used the lowest, 1.74 for the Republic of Congo [@brown2005], which gives the smallest baseline emissions. A project in Virginia would need a published value for its own forest type.
+
+```{r}
+#| label: eq6
+# Residual stand damage factor, Republic of Congo, VM0010 v1.4, section 9.1, page 56
+# https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
+f_rsd <- 1.74
+
+strata <- strata |> mutate(c_rsd = c_ex * f_rsd)
+```
+
+## EQ7: Cleared trees {#eq7}
+
+$$C_{notHB,inf,j,i|BSL} = V_{notEX,inf,j,i|BSL} \times BCEF_R \times CF_j \tag{7}$$
+
+where $V_{notEX,inf}$ is the timber cleared for roads and landings and left on site.
+
+```{r}
+#| label: eq7
+strata <- strata |> mutate(c_nothb_inf = v_notex_inf * bcef_r * cf)
+```
+
+With equations 6 and 7 in place, equation 5 was computed for each stratum.
+
+```{r}
+#| label: tbl-eq5
+#| tbl-cap: "Logging slash in each stratum and its parts (tC ha^-1^)."
+slash <- strata |>
+  summarise(
+    c_hb = sum(c_hb), c_ex = sum(c_ex), c_rsd = sum(c_rsd), c_nothb_inf = sum(c_nothb_inf),
+    c_dwslash = sum(c_hb - c_ex + c_rsd + c_nothb_inf), .by = stratum_i)
+
+slash |> show_table(1)
+```
+
+```{r}
+#| label: save-harvest
+save(strata, slash, bcef_r, cf, file = "data/03-harvested-carbon.rda")
+```

@@ -1,0 +1,126 @@
+# Forest Inventory
+
+{{< include _setup.qmd >}}
+
+VM0010 starts from a forest inventory, measured in sample plots within each stratum. This chapter builds the example inventory and applies equations 1 and 2, from section 8.1.1 of the methodology. Every later chapter uses the results.
+
+## Tree data
+
+The trees are real and the plots are invented. The stem diameters and species came from the Smithsonian forest plot at Front Royal, Virginia, which the R package `allodb` supplies as `scbi_stem1` [@gonzalezakre2022]. The trees were split into two strata by genus. Oaks and hickories formed stratum 1, and all other species formed stratum 2. Stems under 10 cm in diameter were left out.
+
+```{r}
+#| label: tbl-stems
+#| tbl-cap: "Stems of 10 cm or more in the Virginia dataset, for the eight most common genera."
+# Tree stems from the Smithsonian forest plot at Front Royal, Virginia, dataset scbi_stem1 in the R package allodb
+# https://github.com/ropensci/allodb
+data(scbi_stem1, package = "allodb")
+
+stems <- scbi_stem1 |>
+  as_tibble() |>
+  filter(dbh >= 10) |>
+  mutate(stratum_i = if_else(genus %in% c("Quercus", "Carya"), 1L, 2L))
+
+stems |> count(stratum_i, genus, sort = TRUE) |> head(8) |> show_table()
+```
+
+The dataset gives no plot numbers. Trees were therefore drawn at random, with replacement, into 50 dummy plots per stratum. Each plot covered 0.1 ha and held 30 trees, which is a dummy density of 300 trees per hectare.
+
+```{r}
+#| label: plots
+set.seed(333)
+n_plots <- 50
+a_sp <- 0.1
+
+inventory <- expand_grid(stratum_i = 1:2, plot_sp = 1:n_plots, tree_l = 1:30) |>
+  group_by(stratum_i) |>
+  group_modify(\(plot, key) {
+    pool <- stems |> filter(stratum_i == key$stratum_i) |> select(genus, species, family = Family, dbh)
+    bind_cols(plot, slice_sample(pool, n = nrow(plot), replace = TRUE))
+  }) |>
+  ungroup() |>
+  mutate(stratum_i = factor(stratum_i), species_j = paste(genus, species))
+```
+
+## Tree volume
+
+Equation 1 needs the merchantable volume of each tree, which a project takes from local volume tables. The example treated each stem as a cylinder 15 m tall, reduced by a form factor of 0.6. Both numbers are dummy values.
+
+Wood density came from the Global Wood Density Database, through the R package `BIOMASS` [@rejoumechain2017]. Where the database held no value for a species, the package returned the mean for its genus, or for the whole dataset.
+
+```{r}
+#| label: tbl-inventory
+#| tbl-cap: "The first five trees of the example inventory. Volume is in m^3^ and wood density, d, in t m^-3^."
+# Global Wood Density Database, supplied with the R package BIOMASS
+# https://doi.org/10.5061/dryad.234
+species <- distinct(inventory, genus, species, family)
+density <- BIOMASS::getWoodDensity(species$genus, species$species, family = species$family, verbose = FALSE)
+
+inventory <- inventory |>
+  left_join(select(density, genus, species, d = meanWD), by = c("genus", "species")) |>
+  mutate(volume = pi / 4 * (dbh / 100)^2 * 15 * 0.6)
+
+inventory |> select(stratum_i, plot_sp, tree_l, species_j, dbh, d, volume) |> head(5) |> show_table()
+```
+
+```{r}
+#| label: fig-diameters
+#| fig-cap: "Trees per hectare by diameter class in the example inventory. The dashed line marks the cutting limit of 40 cm."
+#| fig-width: 7
+#| fig-height: 3.5
+inventory |>
+  mutate(class = floor(dbh / 10) * 10 + 5, stratum = paste("Stratum", stratum_i)) |>
+  count(stratum, class) |>
+  ggplot(aes(class, n / (n_plots * a_sp))) +
+  geom_col(fill = "#4C7A5D", width = 9) +
+  geom_vline(xintercept = 40, linetype = "dashed") +
+  facet_wrap(~stratum) +
+  labs(x = "Diameter at breast height (cm)", y = "Trees per hectare") +
+  theme_minimal(base_size = 12)
+```
+
+## EQ1: Plot volume {#eq1}
+
+$$V_{j,i,sp} = \sum_{l=1}^{L} V_{l,j,i,sp} \tag{1}$$
+
+where $V_{l,j,i,sp}$ is the merchantable volume of tree $l$ of species $j$, in plot $sp$ of stratum $i$ (m^3^). Only trees at or above the minimum diameter in the timber harvest plan are merchantable. The example used a dummy limit of 40 cm.
+
+```{r}
+#| label: tbl-eq1
+#| tbl-cap: "Merchantable volume by species in the first plots of stratum 1 (m^3^)."
+dbh_min <- 40
+merchantable <- inventory |> filter(dbh >= dbh_min)
+
+plot_volume <- merchantable |>
+  summarise(v_ji_sp = sum(volume), .by = c(stratum_i, plot_sp, species_j))
+
+plot_volume |> head(6) |> show_table()
+```
+
+## EQ2: Stratum volume {#eq2}
+
+$$V_{j,i|BSL} = \frac{1}{SP} \times \sum_{sp=1}^{SP} \frac{V_{j,i,sp}}{A_{sp}} \tag{2}$$
+
+where $A_{sp}$ is the plot area (ha) and $SP$ is the number of plots in the stratum. The sum was divided by all 50 plots, including those where the species was absent.
+
+```{r}
+#| label: tbl-eq2
+#| tbl-cap: "Mean merchantable volume of the five largest species in each stratum (m^3^ ha^-1^)."
+stratum_volume <- plot_volume |>
+  summarise(v_ji = sum(v_ji_sp / a_sp) / n_plots, .by = c(stratum_i, species_j))
+
+stratum_volume |> slice_max(v_ji, n = 5, by = stratum_i) |> show_table(1)
+```
+
+```{r}
+#| label: tbl-stratum-volume
+#| tbl-cap: "Mean merchantable volume of each stratum, all species together (m^3^ ha^-1^)."
+stratum_volume |> summarise(v_i = sum(v_ji), .by = stratum_i) |> show_table(1)
+```
+
+These volumes set the timber harvest plan in [chapter 3](03-harvested-carbon.qmd).
+
+```{r}
+#| label: save-inventory
+#| code-summary: "Save for the next chapter"
+save(inventory, merchantable, stratum_volume, n_plots, a_sp, file = "data/02-inventory.rda")
+```
