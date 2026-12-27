@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Forest inventory, Timber volume, Sample plots">
 
-<title>2&nbsp; Forest Inventory – VM0010</title>
+<title>VM0010: Forest Inventory – VM0010</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -79,14 +82,11 @@ div.csl-indent {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./03-harvested-carbon.html" rel="next">
-<link href="./index.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -96,13 +96,13 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b6f7b7aba29469065f71d2209a3941cd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -124,8 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -157,109 +155,167 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="2&nbsp; Forest Inventory – VM0010">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0010/02-inventory_files/figure-html/fig-diameters-1.png">
+<meta property="og:title" content="VM0010: Forest Inventory – VM0010">
+<meta property="og:description" content="A workflow for turning forest plot measurements into merchantable timber volume, following equations 1 and 2 in section 8.1.1 of VM0010 (V1.4).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0010/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0010">
-<meta property="og:image:height" content="672">
-<meta property="og:image:width" content="1344">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">VM0010</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./02-inventory.html"> 
+<span class="menu-text">Inventory</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./03-harvested-carbon.html"> 
+<span class="menu-text">Harvest</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./04-wood-products.html"> 
+<span class="menu-text">Products</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./05-fuel-emissions.html"> 
+<span class="menu-text">Fuel</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./06-baseline.html"> 
+<span class="menu-text">Baseline</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./07-project.html"> 
+<span class="menu-text">Project</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./08-reductions.html"> 
+<span class="menu-text">Reductions</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./09-credits.html"> 
+<span class="menu-text">Credits</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-inventory.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Forest Inventory</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-inventory.html">Inventory</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">VM0010</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/seamusrobertmurphy/VM0010" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-inventory.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Forest Inventory</span></span></a>
+ <span class="menu-text">Inventory</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-harvested-carbon.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Harvested Carbon</span></span></a>
+ <span class="menu-text">Harvest</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-wood-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wood Products</span></span></a>
+ <span class="menu-text">Products</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-fuel-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fuel Emissions</span></span></a>
+ <span class="menu-text">Fuel</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-baseline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Baseline Emissions</span></span></a>
+ <span class="menu-text">Baseline</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Project</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-reductions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Net Reductions</span></span></a>
+ <span class="menu-text">Reductions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-credits.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Credits</span></span></a>
+ <span class="menu-text">Credits</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -267,14 +323,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -285,43 +341,161 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
+    <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#tree-data" id="toc-tree-data" class="nav-link active" data-scroll-target="#tree-data">Tree data</a></li>
-  <li><a href="#tree-volume" id="toc-tree-volume" class="nav-link" data-scroll-target="#tree-volume">Tree volume</a></li>
-  <li><a href="#eq1" id="toc-eq1" class="nav-link" data-scroll-target="#eq1">EQ1: Plot volume</a></li>
-  <li><a href="#eq2" id="toc-eq2" class="nav-link" data-scroll-target="#eq2">EQ2: Stratum volume</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a>
+  <ul>
+  <li><a href="#tree-stems" id="toc-tree-stems" class="nav-link" data-scroll-target="#tree-stems">Tree Stems</a></li>
+  <li><a href="#sample-plots" id="toc-sample-plots" class="nav-link" data-scroll-target="#sample-plots">Sample Plots</a></li>
+  <li><a href="#tree-volume" id="toc-tree-volume" class="nav-link" data-scroll-target="#tree-volume">Tree Volume</a></li>
+  </ul></li>
+  <li><a href="#merchantable-volume" id="toc-merchantable-volume" class="nav-link" data-scroll-target="#merchantable-volume">3. Merchantable Volume</a>
+  <ul>
+  <li><a href="#eq1" id="toc-eq1" class="nav-link" data-scroll-target="#eq1">EQ1: Plot Volume</a></li>
+  <li><a href="#eq2" id="toc-eq2" class="nav-link" data-scroll-target="#eq2">EQ2: Stratum Volume</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">4. Results</a>
+  <ul>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/02-inventory.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Forest Inventory</span></h1>
+<h1 class="title">VM0010: Forest Inventory</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for turning forest plot measurements into merchantable timber volume, following equations 1 and 2 in section 8.1.1 of <a href="https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf">VM0010 (V1.4)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Forest inventory, Timber volume, Sample plots</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>VM0010 starts from a forest inventory, measured in sample plots within each stratum. This chapter builds the example inventory and applies equations 1 and 2, from section 8.1.1 of the methodology. Every later chapter uses the results.</p>
-<section id="tree-data" class="level2">
-<h2 class="anchored" data-anchor-id="tree-data">Tree data</h2>
-<p>The trees are real and the plots are invented. The stem diameters and species came from the Smithsonian forest plot at Front Royal, Virginia, which the R package <code>allodb</code> supplies as <code>scbi_stem1</code> <span class="citation" data-cites="gonzalezakre2022">(<a href="references.html#ref-gonzalezakre2022" role="doc-biblioref">Gonzalez-Akre et al. 2022</a>)</span>. The trees were split into two strata by genus. Oaks and hickories formed stratum 1, and all other species formed stratum 2. Stems under 10 cm in diameter were left out.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>VM0010 credits forests that would have been logged and are protected instead. Everything starts from a forest inventory, because the timber standing in the forest limits how much could have been cut. The inventory is measured in sample plots within each stratum, meaning each part of the forest with similar trees.</p>
+<p>This chapter builds the example inventory and works through equations 1 and 2. It adds up the merchantable volume of the trees in each plot, then averages the plots to give a volume per hectare for each species and stratum. The <a href="./03-harvested-carbon.html">Harvest</a> chapter turns that volume into a harvest plan.</p>
+<p>The trees are real and the plots are invented. Stem diameters and species came from the Smithsonian forest plot at Front Royal, Virginia. Plots, tree density, height and form were dummy values, so no result describes a real project.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Input parameters for the forest inventory.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Stem diameters and species</td>
+<td style="text-align: right;">By tree</td>
+<td style="text-align: left;">cm</td>
+<td style="text-align: left;">Smithsonian forest plot, Virginia</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strata, <span class="math inline">\(M\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">strata</td>
+<td style="text-align: left;">Grouped by genus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sample plots, <span class="math inline">\(SP\)</span></td>
+<td style="text-align: right;">50 per stratum</td>
+<td style="text-align: left;">plots</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plot area, <span class="math inline">\(A_{sp}\)</span></td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: left;">ha</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trees per plot</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">trees</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Smallest merchantable diameter</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">cm</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tree height and form factor</td>
+<td style="text-align: right;">15 and 0.6</td>
+<td style="text-align: left;">m, fraction</td>
+<td style="text-align: left;">Dummy values</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wood density, <span class="math inline">\(D_j\)</span></td>
+<td style="text-align: right;">By species</td>
+<td style="text-align: left;">t m<sup>-3</sup></td>
+<td style="text-align: left;">Global Wood Density Database</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="tree-stems" class="level4">
+<h4 class="anchored" data-anchor-id="tree-stems">Tree Stems</h4>
+<p>The R package <code>allodb</code> supplies the stems as the dataset <code>scbi_stem1</code> <span class="citation" data-cites="gonzalezakre2022">(<a href="#ref-gonzalezakre2022" role="doc-biblioref">Gonzalez-Akre et al. 2022</a>)</span>. Oaks and hickories formed stratum 1, and all other species formed stratum 2. Stems under 10 cm in diameter were left out.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tree stems from the Smithsonian forest plot at Front Royal, Virginia, dataset scbi_stem1 in the R package allodb</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://github.com/ropensci/allodb</span></span>
@@ -330,22 +504,22 @@ window.Quarto = {
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>stems <span class="ot">&lt;-</span> scbi_stem1 <span class="sc">|&gt;</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dbh <span class="sc">&gt;=</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">stratum_i =</span> <span class="fu">if_else</span>(genus <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Quercus"</span>, <span class="st">"Carya"</span>), <span class="dv">1</span>L, <span class="dv">2</span>L))</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>stems <span class="sc">|&gt;</span> <span class="fu">count</span>(stratum_i, genus, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">8</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">stratum_i =</span> <span class="fu">if_else</span>(genus <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Quercus"</span>, <span class="st">"Carya"</span>), <span class="dv">1</span>L, <span class="dv">2</span>L))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-stems" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.1: Stems of 10 cm or more in the Virginia dataset, for the eight most common genera.
+Table&nbsp;2: Stems of 10 cm or more in the Virginia dataset, for the eight most common genera
 </figcaption>
 <div aria-describedby="tbl-stems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">stratum_i</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">genus</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: right;">Stratum</th>
+<th style="text-align: left;">Genus</th>
+<th style="text-align: right;">Stems</th>
 </tr>
 </thead>
 <tbody>
@@ -396,7 +570,10 @@ Table&nbsp;2.1: Stems of 10 cm or more in the Virginia dataset, for the eight mo
 </figure>
 </div>
 </div>
-<p>The dataset gives no plot numbers. Trees were therefore drawn at random, with replacement, into 50 dummy plots per stratum. Each plot covered 0.1 ha and held 30 trees, which is a dummy density of 300 trees per hectare.</p>
+</section>
+<section id="sample-plots" class="level4">
+<h4 class="anchored" data-anchor-id="sample-plots">Sample Plots</h4>
+<p>The dataset gives no plot numbers. Trees were therefore drawn at random, with replacement, into 50 dummy plots per stratum. A real project measures its own plots. It may use older inventory data up to ten years old, or older still where new field samples confirm the volumes.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">333</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n_plots <span class="ot">&lt;-</span> <span class="dv">50</span></span>
@@ -412,10 +589,9 @@ Table&nbsp;2.1: Stems of 10 cm or more in the Virginia dataset, for the eight mo
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">stratum_i =</span> <span class="fu">factor</span>(stratum_i), <span class="at">species_j =</span> <span class="fu">paste</span>(genus, species))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="tree-volume" class="level2">
-<h2 class="anchored" data-anchor-id="tree-volume">Tree volume</h2>
-<p>Equation 1 needs the merchantable volume of each tree, which a project takes from local volume tables. The example treated each stem as a cylinder 15 m tall, reduced by a form factor of 0.6. Both numbers are dummy values.</p>
-<p>Wood density came from the Global Wood Density Database, through the R package <code>BIOMASS</code> <span class="citation" data-cites="rejoumechain2017">(<a href="references.html#ref-rejoumechain2017" role="doc-biblioref">Réjou-Méchain et al. 2017</a>)</span>. Where the database held no value for a species, the package returned the mean for its genus, or for the whole dataset.</p>
+<section id="tree-volume" class="level4">
+<h4 class="anchored" data-anchor-id="tree-volume">Tree Volume</h4>
+<p>A project takes the volume of each tree from local volume tables or equations. The example treated each stem as a cylinder 15 m tall, reduced by a form factor of 0.6. Wood density came from the Global Wood Density Database, through the R package <code>BIOMASS</code> <span class="citation" data-cites="rejoumechain2017">(<a href="#ref-rejoumechain2017" role="doc-biblioref">Réjou-Méchain et al. 2017</a>)</span>. Where the database held no value for a species, the package returned the mean for its genus, or for the whole dataset.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Global Wood Density Database, supplied with the R package BIOMASS</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://doi.org/10.5061/dryad.234</span></span>
@@ -424,26 +600,35 @@ Table&nbsp;2.1: Stems of 10 cm or more in the Virginia dataset, for the eight mo
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>inventory <span class="ot">&lt;-</span> inventory <span class="sc">|&gt;</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(density, genus, species, <span class="at">d =</span> meanWD), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"genus"</span>, <span class="st">"species"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">volume =</span> pi <span class="sc">/</span> <span class="dv">4</span> <span class="sc">*</span> (dbh <span class="sc">/</span> <span class="dv">100</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="dv">15</span> <span class="sc">*</span> <span class="fl">0.6</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>inventory <span class="sc">|&gt;</span> <span class="fu">select</span>(stratum_i, plot_sp, tree_l, species_j, dbh, d, volume) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">5</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">volume =</span> pi <span class="sc">/</span> <span class="dv">4</span> <span class="sc">*</span> (dbh <span class="sc">/</span> <span class="dv">100</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="dv">15</span> <span class="sc">*</span> <span class="fl">0.6</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-inventory" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inventory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.2: The first five trees of the example inventory. Volume is in m<sup>3</sup> and wood density, d, in t m<sup>-3</sup>.
+Table&nbsp;3: First five trees of the example inventory
 </figcaption>
 <div aria-describedby="tbl-inventory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 26%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">stratum_i</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">plot_sp</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">tree_l</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">species_j</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">dbh</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">d</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">volume</th>
+<th style="text-align: left;">Stratum</th>
+<th style="text-align: right;">Plot</th>
+<th style="text-align: right;">Tree</th>
+<th style="text-align: left;">Species</th>
+<th style="text-align: right;">Diameter (cm)</th>
+<th style="text-align: right;">Wood density (t m<sup>-3</sup>)</th>
+<th style="text-align: right;">Volume (m<sup>3</sup>)</th>
 </tr>
 </thead>
 <tbody>
@@ -500,55 +685,49 @@ Table&nbsp;2.2: The first five trees of the example inventory. Volume is in m<su
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>inventory <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">class =</span> <span class="fu">floor</span>(dbh <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">*</span> <span class="dv">10</span> <span class="sc">+</span> <span class="dv">5</span>, <span class="at">stratum =</span> <span class="fu">paste</span>(<span class="st">"Stratum"</span>, stratum_i)) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(stratum, class) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(class, n <span class="sc">/</span> (n_plots <span class="sc">*</span> a_sp))) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#4C7A5D"</span>, <span class="at">width =</span> <span class="dv">9</span>) <span class="sc">+</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">40</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>stratum) <span class="sc">+</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Diameter at breast height (cm)"</span>, <span class="at">y =</span> <span class="st">"Trees per hectare"</span>) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-diameters" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="02-inventory_files/figure-html/fig-diameters-1.png" class="img-fluid figure-img" width="672">
+<img src="02-inventory_files/figure-html/fig-diameters-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.1: Trees per hectare by diameter class in the example inventory. The dashed line marks the cutting limit of 40 cm.
+Figure&nbsp;1: Trees per hectare by diameter class. The dashed line marks the cutting limit of 40 cm.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="eq1" class="level2">
-<h2 class="anchored" data-anchor-id="eq1">EQ1: Plot volume</h2>
+</section>
+<section id="merchantable-volume" class="level2">
+<h2 class="anchored" data-anchor-id="merchantable-volume">3. Merchantable Volume</h2>
+<section id="eq1" class="level4">
+<h4 class="anchored" data-anchor-id="eq1">EQ1: Plot Volume</h4>
 <p><span class="math display">\[V_{j,i,sp} = \sum_{l=1}^{L} V_{l,j,i,sp} \tag{1}\]</span></p>
-<p>where <span class="math inline">\(V_{l,j,i,sp}\)</span> is the merchantable volume of tree <span class="math inline">\(l\)</span> of species <span class="math inline">\(j\)</span>, in plot <span class="math inline">\(sp\)</span> of stratum <span class="math inline">\(i\)</span> (m<sup>3</sup>). Only trees at or above the minimum diameter in the timber harvest plan are merchantable. The example used a dummy limit of 40 cm.</p>
+<p>where <span class="math inline">\(V_{j,i,sp}\)</span> is the merchantable volume of species <span class="math inline">\(j\)</span> in plot <span class="math inline">\(sp\)</span> of stratum <span class="math inline">\(i\)</span> (m<sup>3</sup>), and <span class="math inline">\(V_{l,j,i,sp}\)</span> is the volume of tree <span class="math inline">\(l\)</span> (m<sup>3</sup>). Only trees at or above the minimum diameter in the timber harvest plan are merchantable.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>dbh_min <span class="ot">&lt;-</span> <span class="dv">40</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>merchantable <span class="ot">&lt;-</span> inventory <span class="sc">|&gt;</span> <span class="fu">filter</span>(dbh <span class="sc">&gt;=</span> dbh_min)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>plot_volume <span class="ot">&lt;-</span> merchantable <span class="sc">|&gt;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">v_ji_sp =</span> <span class="fu">sum</span>(volume), <span class="at">.by =</span> <span class="fu">c</span>(stratum_i, plot_sp, species_j))</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>plot_volume <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">6</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dbh_min <span class="ot">&lt;-</span> <span class="dv">40</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>merchantable <span class="ot">&lt;-</span> inventory <span class="sc">|&gt;</span> <span class="fu">filter</span>(dbh <span class="sc">&gt;=</span> dbh_min)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>plot_volume <span class="ot">&lt;-</span> merchantable <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">v_ji_sp =</span> <span class="fu">sum</span>(volume), <span class="at">.by =</span> <span class="fu">c</span>(stratum_i, plot_sp, species_j))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.3: Merchantable volume by species in the first plots of stratum 1 (m<sup>3</sup>).
+Table&nbsp;4: Merchantable volume by species in the first plots of stratum 1
 </figcaption>
 <div aria-describedby="tbl-eq1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">stratum_i</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">plot_sp</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">species_j</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">v_ji_sp</th>
+<th style="text-align: left;">Stratum</th>
+<th style="text-align: right;">Plot</th>
+<th style="text-align: left;">Species</th>
+<th style="text-align: right;">Volume (m<sup>3</sup>)</th>
 </tr>
 </thead>
 <tbody>
@@ -596,28 +775,28 @@ Table&nbsp;2.3: Merchantable volume by species in the first plots of stratum 1 (
 </div>
 </div>
 </section>
-<section id="eq2" class="level2">
-<h2 class="anchored" data-anchor-id="eq2">EQ2: Stratum volume</h2>
+<section id="eq2" class="level4">
+<h4 class="anchored" data-anchor-id="eq2">EQ2: Stratum Volume</h4>
 <p><span class="math display">\[V_{j,i|BSL} = \frac{1}{SP} \times \sum_{sp=1}^{SP} \frac{V_{j,i,sp}}{A_{sp}} \tag{2}\]</span></p>
-<p>where <span class="math inline">\(A_{sp}\)</span> is the plot area (ha) and <span class="math inline">\(SP\)</span> is the number of plots in the stratum. The sum was divided by all 50 plots, including those where the species was absent.</p>
+<p>where <span class="math inline">\(V_{j,i|BSL}\)</span> is the mean merchantable volume of species <span class="math inline">\(j\)</span> in stratum <span class="math inline">\(i\)</span> (m<sup>3</sup> ha<sup>-1</sup>), <span class="math inline">\(A_{sp}\)</span> is the plot area (ha) and <span class="math inline">\(SP\)</span> is the number of plots. The subscript <span class="math inline">\(BSL\)</span> marks the baseline scenario, in which the forest is logged. The sum was divided by all 50 plots, including those where the species was absent.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>stratum_volume <span class="ot">&lt;-</span> plot_volume <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">v_ji =</span> <span class="fu">sum</span>(v_ji_sp <span class="sc">/</span> a_sp) <span class="sc">/</span> n_plots, <span class="at">.by =</span> <span class="fu">c</span>(stratum_i, species_j))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>stratum_volume <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(v_ji, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">by =</span> stratum_i) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>stratum_volume <span class="ot">&lt;-</span> plot_volume <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">v_ji =</span> <span class="fu">sum</span>(v_ji_sp <span class="sc">/</span> a_sp) <span class="sc">/</span> n_plots, <span class="at">.by =</span> <span class="fu">c</span>(stratum_i, species_j))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.4: Mean merchantable volume of the five largest species in each stratum (m<sup>3</sup> ha<sup>-1</sup>).
+Table&nbsp;5: Mean merchantable volume of the five largest species in each stratum
 </figcaption>
 <div aria-describedby="tbl-eq2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">stratum_i</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">species_j</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">v_ji</th>
+<th style="text-align: left;">Stratum</th>
+<th style="text-align: left;">Species</th>
+<th style="text-align: right;">Volume (m<sup>3</sup> ha<sup>-1</sup>)</th>
 </tr>
 </thead>
 <tbody>
@@ -678,29 +857,35 @@ Table&nbsp;2.4: Mean merchantable volume of the five largest species in each str
 </figure>
 </div>
 </div>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">4. Results</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>stratum_volume <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">v_i =</span> <span class="fu">sum</span>(v_ji), <span class="at">.by =</span> stratum_i) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="tbl-stratum-volume" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stratum-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2.5: Mean merchantable volume of each stratum, all species together (m<sup>3</sup> ha<sup>-1</sup>).
+Table&nbsp;6: Mean merchantable volume of each stratum, all species together
 </figcaption>
 <div aria-describedby="tbl-stratum-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">stratum_i</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">v_i</th>
+<th style="text-align: left;">Stratum</th>
+<th style="text-align: right;">Species</th>
+<th style="text-align: right;">Volume (m<sup>3</sup> ha<sup>-1</sup>)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1</td>
+<td style="text-align: right;">7</td>
 <td style="text-align: right;">135.7</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
+<td style="text-align: right;">7</td>
 <td style="text-align: right;">163.0</td>
 </tr>
 </tbody>
@@ -710,23 +895,70 @@ Table&nbsp;2.5: Mean merchantable volume of each stratum, all species together (
 </figure>
 </div>
 </div>
-<p>These volumes set the timber harvest plan in <a href="./03-harvested-carbon.html">chapter 3</a>.</p>
+<p>The oak and hickory stratum held 135.7 m<sup>3</sup> of merchantable timber per hectare, and the other stratum held 163.0. These volumes set the harvest plan in the next chapter.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(inventory, merchantable, stratum_volume, n_plots, a_sp, <span class="at">file =</span> <span class="st">"data/02-inventory.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(inventory, merchantable, stratum_volume, n_plots, a_sp, <span class="at">file =</span> <span class="st">"data/02-inventory.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] rappdirs_0.3.4      generics_0.1.4      class_7.3-23       
+ [4] KernSmooth_2.23-26  digest_0.6.39       magrittr_2.0.4     
+ [7] evaluate_1.0.5      grid_4.4.1          RColorBrewer_1.1-3 
+[10] fastmap_1.2.0       jsonlite_2.0.0      e1071_1.7-17       
+[13] DBI_1.3.0           purrr_1.2.1         scales_1.4.0       
+[16] codetools_0.2-20    textshaping_1.0.5   cli_3.6.5          
+[19] rlang_1.1.7         units_1.0-1         withr_3.0.2        
+[22] yaml_2.3.12         BIOMASS_2.2.7       otel_0.2.0         
+[25] tools_4.4.1         minpack.lm_1.2-4    vctrs_0.7.2        
+[28] R6_2.6.1            proxy_0.4-29        lifecycle_1.0.5    
+[31] classInt_0.4-11     htmlwidgets_1.6.4   ragg_1.5.1         
+[34] pkgconfig_2.0.3     terra_1.9-1         pillar_1.11.1      
+[37] gtable_0.3.6        data.table_1.18.2.1 glue_1.8.0         
+[40] Rcpp_1.1.1          sf_1.1-0            systemfonts_1.3.2  
+[43] xfun_0.57           tibble_3.3.1        tidyselect_1.2.1   
+[46] knitr_1.51          farver_2.1.2        htmltools_0.5.9    
+[49] rmarkdown_2.30      labeling_0.4.3      compiler_4.4.1     
+[52] S7_0.2.1           </code></pre>
+</div>
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-gonzalezakre2022" class="csl-entry" role="listitem">
 Gonzalez-Akre, Erika, Camille Piponiot, Mauro Lepore, Valentine Herrmann, James A. Lutz, Jennifer L. Baltzer, Christopher W. Dick, et al. 2022. <span>“Allodb: An <span>R</span> Package for Biomass Estimation at Globally Distributed Extratropical Forest Plots.”</span> <em>Methods in Ecology and Evolution</em> 13 (2): 330–38. <a href="https://doi.org/10.1111/2041-210X.13756">https://doi.org/10.1111/2041-210X.13756</a>.
 </div>
 <div id="ref-rejoumechain2017" class="csl-entry" role="listitem">
 Réjou-Méchain, Maxime, Ariane Tanguy, Camille Piponiot, Jérôme Chave, and Bruno Hérault. 2017. <span>“<span>BIOMASS</span>: An <span>R</span> Package for Estimating Above-Ground Biomass and Its Uncertainty in Tropical Forests.”</span> <em>Methods in Ecology and Evolution</em> 8 (9): 1163–67. <a href="https://doi.org/10.1111/2041-210X.12753">https://doi.org/10.1111/2041-210X.12753</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1126,18 +1358,6 @@ Réjou-Méchain, Maxime, Ariane Tanguy, Camille Piponiot, Jérôme Chave, and Br
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="Overview">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./03-harvested-carbon.html" class="pagination-link" aria-label="Harvested Carbon">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Harvested Carbon</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1146,7 +1366,7 @@ Réjou-Méchain, Maxime, Ariane Tanguy, Camille Piponiot, Jérôme Chave, and Br
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/02-inventory.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

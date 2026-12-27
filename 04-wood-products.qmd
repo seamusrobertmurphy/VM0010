@@ -1,21 +1,36 @@
-# Wood Products
+---
+title: "VM0010: Wood Products"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for tracking extracted timber into wood products and estimating the carbon they release, following equations 8 to 11 in section 8.1.3 of [VM0010 (V1.4)](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf).
+keywords:
+  - Harvested wood products
+  - Wood waste
+  - Decay
+---
 
 {{< include _setup.qmd >}}
 
-This chapter follows the extracted timber into wood products. Equations 8 to 11, from section 8.1.3 of the methodology, give the carbon emitted at harvest and the carbon emitted as products are retired.
+## 1. Introduction
+
+Logs do not release all their carbon when they leave the forest. Some is lost as waste at the mill, some is held in products for a few years, and some stays in buildings and furniture for more than a century. VM0010 must count this stored carbon in the baseline, because ignoring it would overstate the emissions avoided.
+
+This chapter works through equations 8 to 11. It splits the extracted carbon among product classes, then removes the share released at harvest. It then finds the share released between 3 and 100 years later. Carbon still held after 100 years is treated as permanent.
+
+## 2. Input Data
+
+The methodology takes its fractions from @winjum1998. The example used the wood waste fraction for developed countries and the oxidised fractions for temperate forest. The shares of timber going to each product are dummy values. A project sets them from local knowledge of harvests and markets.
 
 ```{r}
 #| label: load
 load("data/03-harvested-carbon.rda")
 ```
 
-## Product fractions
-
-The methodology takes its fractions from @winjum1998. The example used the wood waste fraction for developed countries and the oxidised fractions for temperate forest.
-
 ```{r}
-#| label: tbl-fractions
-#| tbl-cap: "Dummy product shares, with the wood waste (ww), short-lived (slf) and oxidised (of) fractions."
+#| label: fractions
 # Wood waste for developed countries, short-lived fractions and temperate oxidised fractions, VM0010 v1.4, section 9.1, page 69
 # https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf
 products <- tibble(
@@ -24,15 +39,23 @@ products <- tibble(
   ww = 0.19,
   slf = c(0.12, 0.06, 0.18, 0.24),
   of = c(0.62, 0.86, 0.98, 0.62))
-
-products |> show_table()
 ```
 
-## EQ8: Extracted stock {#eq8}
+```{r}
+#| label: tbl-inputs
+#| tbl-cap: "Share of timber and carbon fractions for each product class"
+#| echo: false
+products |>
+  show_table(2, c("Product", "Share of timber", "Wood waste", "Short-lived", "Oxidised in 3 to 100 years"))
+```
+
+## 3. Carbon in Products
+
+#### EQ8: Extracted Carbon Stock {#eq8}
 
 $$C_{EX,i|BSL} = \sum_{j=1}^{J} C_{EX,j,i|BSL} \tag{8}$$
 
-Equation 8 sums the extracted carbon across species. The total was then assigned to the product classes $k$ with the dummy shares above. A project sets these shares from local knowledge of harvests and markets.
+where $C_{EX,i|BSL}$ is the extracted carbon of all species in stratum $i$ (tC ha^-1^). The total was then divided among the product classes $k$ with the dummy shares.
 
 ```{r}
 #| label: eq8
@@ -42,53 +65,95 @@ hwp <- strata |>
   mutate(c_ex_k = c_ex * share)
 ```
 
-## EQ9: Harvest loss {#eq9}
+#### EQ9: Harvest Loss {#eq9}
 
 $$\Delta C_{WP0,i|BSL} = \sum_{k} C_{EX,i,k|BSL} \times (WW_k + SLF_k) \tag{9}$$
 
-where $WW_k$ is the fraction lost as wood waste, and $SLF_k$ is the fraction in products that last less than three years. The methodology counts both as emitted in the year of harvest.
+where $\Delta C_{WP0,i|BSL}$ is the carbon released in the year of harvest (tC ha^-1^). $C_{EX,i,k|BSL}$ is the extracted carbon in product class $k$ (tC ha^-1^). $WW_k$ is the fraction lost as wood waste, and $SLF_k$ is the fraction in products that last less than three years.
 
 ```{r}
 #| label: eq9
 hwp <- hwp |> mutate(c_wp0 = c_ex_k * (ww + slf))
 ```
 
-## EQ10: Product store {#eq10}
+#### EQ10: Products Pool {#eq10}
 
 $$C_{WP,i|BSL} = \sum_{k} \left(C_{EX,i,k|BSL} - \Delta C_{WP0,i|BSL}\right) \tag{10}$$
 
-Equation 10 gives the carbon that enters the wood products pool. The loss from equation 9 was subtracted within each product class. Subtracting the stratum total from every class would count the same loss once per class.
+where $C_{WP,i|BSL}$ is the carbon that enters the wood products pool (tC ha^-1^). The loss from equation 9 was subtracted within each product class. Subtracting the stratum total from every class would count the same loss once per class.
 
 ```{r}
 #| label: eq10
 hwp <- hwp |> mutate(c_wp = c_ex_k - c_wp0)
 ```
 
-## EQ11: Retired products {#eq11}
+#### EQ11: Later Release {#eq11}
 
 $$\Delta C_{WP100,i,p|BSL} = \sum_{k} \left(C_{WP,i|BSL} \times OF_k\right) \tag{11}$$
 
-where $OF_k$ is the fraction of product $k$ emitted between 3 and 100 years after harvest. The fractions were applied within each product class and then summed by stratum.
+where $\Delta C_{WP100,i,p|BSL}$ is the carbon released between 3 and 100 years after harvest (tC ha^-1^), and $OF_k$ is the fraction of product $k$ released in that time. The fractions were applied within each product class and then summed by stratum.
+
+```{r}
+#| label: eq11
+hwp <- hwp |> mutate(c_wp100 = c_wp * of)
+```
 
 ```{r}
 #| label: tbl-eq11
-#| tbl-cap: "Carbon in wood products by class (tC ha^-1^)."
-hwp <- hwp |> mutate(c_wp100 = c_wp * of)
+#| tbl-cap: "Carbon in wood products by class (tC ha^-1^)"
+#| echo: false
+hwp |> select(stratum_i, product_k, c_ex_k, c_wp0, c_wp, c_wp100) |>
+  show_table(2, c("Stratum", "Product", "Extracted", "Lost at harvest", "Entering products", "Released later"))
+```
 
-hwp |> select(stratum_i, product_k, c_ex_k, c_wp0, c_wp, c_wp100) |> show_table()
+## 4. Results
+
+```{r}
+#| label: pools
+pools <- hwp |>
+  summarise(c_ex = sum(c_ex_k), c_wp0 = sum(c_wp0), c_wp = sum(c_wp), c_wp100 = sum(c_wp100), .by = stratum_i) |>
+  left_join(select(slash, stratum_i, c_dwslash), by = "stratum_i")
 ```
 
 ```{r}
 #| label: tbl-pools
-#| tbl-cap: "Wood products and logging slash by stratum (tC ha^-1^)."
-pools <- hwp |>
-  summarise(c_ex = sum(c_ex_k), c_wp0 = sum(c_wp0), c_wp = sum(c_wp), c_wp100 = sum(c_wp100), .by = stratum_i) |>
-  left_join(select(slash, stratum_i, c_dwslash), by = "stratum_i")
-
-pools |> show_table()
+#| tbl-cap: "Wood products and logging slash by stratum (tC ha^-1^)"
+#| echo: false
+pools |>
+  show_table(2, c("Stratum", "Extracted", "Lost at harvest", "Entering products", "Released later", "Logging slash"))
 ```
+
+```{r}
+#| label: fig-products
+#| fig-cap: "Fate of the extracted carbon in each stratum."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+pools |>
+  transmute(
+    stratum = paste("Stratum", stratum_i),
+    `Lost at harvest` = c_wp0,
+    `Released in 3 to 100 years` = c_wp100,
+    `Held permanently` = c_wp - c_wp100) |>
+  pivot_longer(-stratum) |>
+  ggplot(aes(stratum, value, fill = name)) +
+  geom_col(width = 0.5) +
+  scale_fill_manual(values = c("Lost at harvest" = red, "Released in 3 to 100 years" = gold, "Held permanently" = green)) +
+  labs(x = NULL, y = "Carbon (tC per ha)", fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/04-wood-products.png", width = 6, height = 4, dpi = 110)
+```
+
+Of the carbon extracted, `r num(100 * sum(pools$c_wp0) / sum(pools$c_ex))` per cent was released in the year of harvest and `r num(100 * sum(pools$c_wp100) / sum(pools$c_ex))` per cent later. The remaining `r num(100 * sum(pools$c_wp - pools$c_wp100) / sum(pools$c_ex))` per cent was treated as stored for good, and is not counted as an emission.
 
 ```{r}
 #| label: save-products
 save(pools, file = "data/04-wood-products.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

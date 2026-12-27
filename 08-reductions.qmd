@@ -1,8 +1,36 @@
-# Net Reductions
+---
+title: "VM0010: Net Reductions"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for estimating leakage, emission reductions, removals and uncertainty, following sections 8.3 to 8.5 and equations 40 to 42 of [VM0010 (V1.4)](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf).
+keywords:
+  - Market leakage
+  - Emission reductions
+  - Uncertainty
+---
 
 {{< include _setup.qmd >}}
 
-This chapter compares the baseline and project scenarios. It covers leakage, from section 8.3 of the methodology, then emission reductions and removals in equations 40 and 41, and uncertainty in equation 42.
+## 1. Introduction
+
+This chapter compares the baseline with the project. The difference is the climate benefit, but not all of it can be claimed. Some logging moves to other forests when one forest is protected, and all of the estimates carry sampling error.
+
+The chapter first sets the leakage factor in section 8.3 of the methodology. It then works through equation 42 for uncertainty, equation 40 for emission reductions and equation 41 for carbon removals. Reductions are emissions avoided by not logging. Removals are carbon taken up as the protected forest grows.
+
+## 2. Input Data
+
+| Parameter | Value | Unit | Source |
+|:--|--:|:--|:--|
+| Merchantable share elsewhere, $PML_{FT}$ | 0.35 | fraction | Dummy value |
+| Confidence level for uncertainty | 95 | per cent | VM0010 v1.4, section 8.5 |
+| Uncertainty allowed without deduction | 0.15 | fraction | VM0010 v1.4, section 8.5 |
+
+: Input parameters for the net reductions calculation. {#tbl-inputs}
+
+The yearly baseline, project and fuel results came from earlier chapters.
 
 ```{r}
 #| label: load
@@ -13,13 +41,15 @@ load("data/06-baseline.rda")
 load("data/07-project.rda")
 ```
 
-## Activity leakage
+## 3. Leakage
+
+#### Activity Shifting
 
 Leakage from activity shifting must be zero. The project proponent shows this with harvest records and management plans for all other land under their control.
 
-## Market leakage
+#### Market Leakage
 
-Box 2 of the methodology sets the leakage factor $LF_{ME}$. It compares the merchantable share of biomass in each project stratum, $PMP_i$, with the share in the forests where logging would move, $PML_{FT}$.
+When one forest stops supplying timber, other forests may be cut to meet demand. Box 2 of the methodology sets a leakage factor, $LF_{ME}$, for this effect. It compares the merchantable share of biomass in each project stratum, $PMP_i$, with the share in the forests where logging would move, $PML_{FT}$.
 
 | Merchantable share where logging would move | $LF_{ME}$ |
 |:--|--:|
@@ -29,11 +59,10 @@ Box 2 of the methodology sets the leakage factor $LF_{ME}$. It compares the merc
 
 : Leakage factors, VM0010 v1.4, Box 2, page 49. {#tbl-leakage-factors}
 
-The project shares came from the example inventory. The share elsewhere, 0.35, is a dummy value. The final factor was weighted by stratum area.
+A lower share elsewhere means that more trees must be cut to supply the same timber, so the factor is higher. The final factor was weighted by stratum area.
 
 ```{r}
-#| label: tbl-leakage
-#| tbl-cap: "Stratum area (ha), merchantable shares of biomass and leakage factor."
+#| label: leakage
 # Biomass equations for trees outside the tropics, R package allodb
 # https://doi.org/10.1111/2041-210X.13756
 shares <- inventory |>
@@ -51,33 +80,30 @@ leakage <- schedule |>
     lf_me = case_when(difference < -0.15 ~ 0.7, difference > 0.15 ~ 0.2, .default = 0.4))
 
 lf_me <- weighted.mean(leakage$lf_me, leakage$area_ha)
-
-leakage |> show_table()
 ```
 
-## EQ40: Emission reductions {#eq40}
+```{r}
+#| label: tbl-leakage
+#| tbl-cap: "Leakage factor of each stratum"
+#| echo: false
+leakage |>
+  show_table(2, c("Stratum", "Area (ha)", "Share in project", "Share elsewhere", "Difference", "Leakage factor"))
+```
 
-$$ER_{t^*} = \left[C_{FUEL} - MIN(0, \Delta C_{NET|BSL,t^*}) + MIN(0, \Delta C_{NET|PRJ})\right] \times (1 - LF_{ME}) \times (1 - U_{total|LtPF}) \tag{40}$$
+The weighted factor was `r num(lf_me, 2)`, so `r num(100 * lf_me)` per cent of the emission reductions were lost to leakage.
 
-Verra corrected the brackets of equations 40 and 41 on 4 September 2026, and the corrected forms are shown [@verra2026corrections]. Both equations need the uncertainty from equation 42, so they were computed after it.
+## 4. Uncertainty
 
-Credits were computed year by year, so the project term took the annual change from [equation 38](07-project.qmd#eq38). Entering the running total from [equation 39](07-project.qmd#eq39) every year would credit the same growth more than once.
-
-## EQ41: Carbon removals {#eq41}
-
-$$CR_{t^*} = \left[MAX(0, \Delta C_{NET|PRJ}) - MAX(0, \Delta C_{NET|BSL,t^*})\right] \times (1 - U_{total|LtPF}) \tag{41}$$
-
-## EQ42: Total uncertainty {#eq42}
+#### EQ42: Total Uncertainty {#eq42}
 
 $$U_{total|LtPF} = \sqrt{U_{|PRJ}^2 + U_{|BSL}^2} \tag{42}$$
 
-where $U_{|PRJ}$ and $U_{|BSL}$ are the uncertainties of the project and baseline scenarios, each at the 95 per cent confidence level. No deduction applies at or below 0.15.
+where $U_{|PRJ}$ and $U_{|BSL}$ are the uncertainties of the project and baseline scenarios, each a fraction of the mean at the 95 per cent confidence level. No deduction applies at or below 0.15.
 
 The example took both from the spread between sample plots. The baseline term used the harvested biomass in each plot, and the project term used the growth in each plot. A project must also include the uncertainty of its areas, expansion factors and regrowth rates.
 
 ```{r}
-#| label: tbl-eq42
-#| tbl-cap: "Uncertainty of each scenario, as a fraction of the mean, from the sample plots."
+#| label: eq42
 plot_values <- expand_grid(stratum_i = factor(1:2), plot_sp = 1:n_plots) |>
   left_join(summarise(merchantable, baseline = sum(volume) * bcef_r * cf / a_sp, .by = c(stratum_i, plot_sp)), by = c("stratum_i", "plot_sp")) |>
   left_join(
@@ -95,17 +121,38 @@ uncertainty <- plot_values |>
 
 u_total <- sqrt(sum(uncertainty$u^2))
 u_deduction <- if_else(u_total > 0.15, u_total, 0)
-
-bind_rows(uncertainty, tibble(scenario = "total", u = u_total)) |> show_table(3)
 ```
 
-The total was below 0.15, so no deduction was made.
+```{r}
+#| label: tbl-eq42
+#| tbl-cap: "Uncertainty of each scenario from the sample plots, as a fraction of the mean"
+#| echo: false
+bind_rows(uncertainty, tibble(scenario = "total", u = u_total)) |> mutate(scenario = tools::toTitleCase(scenario)) |>
+  show_table(3, c("Scenario", "Uncertainty"))
+```
 
-## Annual results
+The total was `r num(u_total, 3)`, which is below 0.15, so no deduction was made.
+
+## 5. Results
+
+#### EQ40: Emission Reductions {#eq40}
+
+$$ER_{t^*} = \left[C_{FUEL} - MIN(0, \Delta C_{NET|BSL,t^*}) + MIN(0, \Delta C_{NET|PRJ})\right] \times (1 - LF_{ME}) \times (1 - U_{total|LtPF}) \tag{40}$$
+
+where $ER_{t^*}$ is the emission reduction in year $t^*$ (tCO~2~e), $C_{FUEL}$ is the fuel emission avoided, $LF_{ME}$ is the leakage factor and $U_{total|LtPF}$ is the uncertainty deduction. The two $MIN$ terms keep only the years in which each scenario loses carbon.
+
+Verra corrected the brackets of equations 40 and 41 on 4 September 2026, and the corrected forms are shown [@verra2026corrections].
+
+#### EQ41: Carbon Removals {#eq41}
+
+$$CR_{t^*} = \left[MAX(0, \Delta C_{NET|PRJ}) - MAX(0, \Delta C_{NET|BSL,t^*})\right] \times (1 - U_{total|LtPF}) \tag{41}$$
+
+where $CR_{t^*}$ is the carbon removal in year $t^*$ (tCO~2~e). The two $MAX$ terms keep only the years in which each scenario gains carbon.
+
+Credits were computed year by year, so the project term took the annual change from [equation 38](07-project.qmd#eq38). Entering the running total from [equation 39](07-project.qmd#eq39) every year would credit the same growth more than once.
 
 ```{r}
-#| label: tbl-eq40
-#| tbl-cap: "Emission reductions (er) and removals (cr) by project year (tCO~2~e)."
+#| label: eq40-41
 credits <- baseline |>
   select(t, ghg_bsl) |>
   left_join(select(project, t, c_net_prj), by = "t") |>
@@ -113,8 +160,34 @@ credits <- baseline |>
   mutate(
     er = (c_fuel - pmin(0, ghg_bsl) + pmin(0, c_net_prj)) * (1 - lf_me) * (1 - u_deduction),
     cr = (pmax(0, c_net_prj) - pmax(0, ghg_bsl)) * (1 - u_deduction))
+```
 
-credits |> filter(t %in% c(1:5, 8:10, 20, 30)) |> show_table(0)
+```{r}
+#| label: tbl-eq40
+#| tbl-cap: "Emission reductions and removals by project year, dummy data (tCO~2~e)"
+#| echo: false
+credits |> filter(t %in% c(1:5, 8:10, 20, 30)) |>
+  show_table(0, c("Year", "Baseline change", "Project change", "Fuel avoided", "Emission reductions", "Removals"))
+```
+
+```{r}
+#| label: fig-reductions
+#| fig-cap: "Emission reductions and removals in the first ten project years."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+credits |>
+  filter(t <= 10) |>
+  select(t, `Emission reductions` = er, Removals = cr) |>
+  pivot_longer(-t) |>
+  ggplot(aes(factor(t), value, fill = name)) +
+  geom_col(position = "dodge", width = 0.7) +
+  geom_hline(yintercept = 0) +
+  scale_fill_manual(values = c(`Emission reductions` = green, Removals = gold)) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(x = "Project year", y = expression("t" * CO[2] * "e a year"), fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/08-reductions.png", width = 6, height = 4, dpi = 110)
 ```
 
 In year 4 the storm outweighed forest growth, so there were no removals. From year 8, the printed form of [equation 26](06-baseline.qmd#eq26) turned the baseline into a net gain of carbon. From then on, emission reductions came only from fuel. Equation 41 subtracts the gain, so removals shrank in year 8 and fell below zero from year 9.
@@ -122,4 +195,11 @@ In year 4 the storm outweighed forest growth, so there were no removals. From ye
 ```{r}
 #| label: save-credits
 save(credits, file = "data/08-reductions.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

@@ -1,0 +1,119 @@
+---
+title: "VM0010: Equations"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  An index of the 48 numbered equations of VM0010, with the rules that carry no equations and the corrections Verra has issued to version 1.4.
+keywords:
+  - Equation index
+  - Applicability
+  - Corrections
+---
+
+## 1. Applicability
+
+The baseline scenario must be planned selective logging, and the allowable harvest must be estimated from a forest inventory. The boundaries of the forest must be clearly defined and documented.
+
+The methodology does not apply in any of these cases.
+
+1. The project area includes planted forests.
+2. The project scenario includes commercial timber harvest, or activities that degrade the forest.
+3. The baseline scenario includes conversion to managed plantations.
+4. The project is in wetlands or peatlands.
+5. The project is in a location where VM0045 is applicable.
+
+The legal right to harvest must exist before the project starts, and a government body must have issued it. The project must also show intent to harvest. It can do this with a government-approved timber management plan. It can also show that the site resembles forests harvested in the country within the past two years, within commercial reach of transport and a mill or port.
+
+#### Project Boundary
+
+The geographic boundary is fixed for the whole crediting period. A monitoring period lasts between one and ten years.
+
+| Carbon pool | Included |
+|:--|:--|
+| Aboveground trees | Yes |
+| Logging slash | Yes, in the baseline |
+| Harvested wood products | Yes |
+| Aboveground non-tree vegetation | No |
+| Belowground biomass | No |
+| Naturally occurring dead wood | No |
+| Litter | No |
+| Soil organic carbon | No |
+
+: Carbon pools, VM0010 v1.4, Table 1, page 11. {#tbl-pools-included}
+
+Methane from burning biomass is counted. Emissions from fossil fuels are optional, and are counted only where they test as significant.
+
+#### Baseline Choice
+
+The project models its baseline in one of two ways. A historical baseline applies where the harvesting agent has at least five years of management records. The records must also show that its practices met legal requirements and gave above average financial returns. All other projects use a common practice baseline, built from legal requirements and from reference areas already under harvest.
+
+Both paths use the same equations. They differ in where the data come from. Both rest on a timber harvest plan, which sets the species, volumes, areas and years of harvest.
+
+#### Additionality
+
+The project must show that it would not have happened without carbon finance. It does this with the most recent version of Verra's tool VT0001.
+
+#### Monitoring
+
+At each verification, the project measures tree diameters and the area of each stratum. It also records burnt areas, signs of illegal logging and the merchantable share of biomass. Trees are remeasured in permanent plots every five years, or preferably every three.
+
+## 2. Verra Corrections
+
+Verra has issued two sets of corrections to version 1.4, and this guide applies both. In September 2025 it removed the averaging of baseline emissions over the crediting period [@verra2025correction]. This changed the [Baseline](06-baseline.qmd) chapter. In September 2026 it removed a division by 44/12 from [equation 12](05-fuel-emissions.qmd#eq12) and corrected the brackets in [equations 40 and 41](08-reductions.qmd#eq40) [@verra2026corrections].
+
+## 3. VM0010 Equations
+
+| Equation | Quantity | Methodology section | Chapter |
+|--:|:--|:--|:--|
+| [1](02-inventory.qmd#eq1) | Plot Volume | 8.1.1 | [Forest Inventory](02-inventory.qmd) |
+| [2](02-inventory.qmd#eq2) | Stratum Volume | 8.1.1 | [Forest Inventory](02-inventory.qmd) |
+| [3](03-harvested-carbon.qmd#eq3) | Harvested Biomass | 8.1.1 | [Harvested Carbon](03-harvested-carbon.qmd) |
+| [4](03-harvested-carbon.qmd#eq4) | Extracted Carbon | 8.1.1 | [Harvested Carbon](03-harvested-carbon.qmd) |
+| [5](03-harvested-carbon.qmd#eq5) | Total Slash | 8.1.2 | [Harvested Carbon](03-harvested-carbon.qmd) |
+| [6](03-harvested-carbon.qmd#eq6) | Damaged Trees | 8.1.2 | [Harvested Carbon](03-harvested-carbon.qmd) |
+| [7](03-harvested-carbon.qmd#eq7) | Cleared Trees | 8.1.2 | [Harvested Carbon](03-harvested-carbon.qmd) |
+| [8](04-wood-products.qmd#eq8) | Extracted Carbon Stock | 8.1.3 | [Wood Products](04-wood-products.qmd) |
+| [9](04-wood-products.qmd#eq9) | Harvest Loss | 8.1.3 | [Wood Products](04-wood-products.qmd) |
+| [10](04-wood-products.qmd#eq10) | Products Pool | 8.1.3 | [Wood Products](04-wood-products.qmd) |
+| [11](04-wood-products.qmd#eq11) | Later Release | 8.1.3 | [Wood Products](04-wood-products.qmd) |
+| [12](05-fuel-emissions.qmd#eq12) | Total Fuel Emissions | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [13](05-fuel-emissions.qmd#eq13) | Harvesting | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [14](05-fuel-emissions.qmd#eq14) | Hauling | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [15](05-fuel-emissions.qmd#eq15) | Truck Trips | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [16](05-fuel-emissions.qmd#eq16) | Transport Distance | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [17](05-fuel-emissions.qmd#eq17) | Transport Emissions | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [18](05-fuel-emissions.qmd#eq18) | Mill Electricity | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [19](05-fuel-emissions.qmd#eq19) | Grid Electricity | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [20](05-fuel-emissions.qmd#eq20) | Generator Size | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [21](05-fuel-emissions.qmd#eq21) | Generator Emissions | 8.1.4 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [22](06-baseline.qmd#eq22) | Regrowth per Hectare | 8.1.5 | [Baseline Emissions](06-baseline.qmd) |
+| [23](06-baseline.qmd#eq23) | First Year | 8.1.6 | [Baseline Emissions](06-baseline.qmd) |
+| [24](06-baseline.qmd#eq24) | Years 2-10 | 8.1.6 | [Baseline Emissions](06-baseline.qmd) |
+| [25](06-baseline.qmd#eq25) | Years 11-20 | 8.1.6 | [Baseline Emissions](06-baseline.qmd) |
+| [26](06-baseline.qmd#eq26) | Regrowth Gain | 8.1.6 | [Baseline Emissions](06-baseline.qmd) |
+| [27](06-baseline.qmd#eq27) | Baseline Carbon Change | 8.1.6 | [Baseline Emissions](06-baseline.qmd) |
+| [28](06-baseline.qmd#eq28) | Baseline Emissions | 8.1.6 | [Baseline Emissions](06-baseline.qmd) |
+| [29](07-project.qmd#eq29) | Species Carbon | 8.2 | [Project Emissions](07-project.qmd) |
+| [30](07-project.qmd#eq30) | Plot Carbon | 8.2 | [Project Emissions](07-project.qmd) |
+| [31](07-project.qmd#eq31) | Stratum Mean | 8.2 | [Project Emissions](07-project.qmd) |
+| [32](07-project.qmd#eq32) | Annual Growth | 8.2 | [Project Emissions](07-project.qmd) |
+| [33](07-project.qmd#eq33) | Fire Emissions | 8.2 | [Project Emissions](07-project.qmd) |
+| [34](07-project.qmd#eq34) | Biomass Exposed | 8.2 | [Project Emissions](07-project.qmd) |
+| [35](07-project.qmd#eq35) | Other Disturbance | 8.2 | [Project Emissions](07-project.qmd) |
+| [36](07-project.qmd#eq36) | No Illegal Logging | 8.2 | [Project Emissions](07-project.qmd) |
+| [37](07-project.qmd#eq37) | Illegal Logging Losses | 8.2 | [Project Emissions](07-project.qmd) |
+| [38](07-project.qmd#eq38) | Annual Project Change | 8.2 | [Project Emissions](07-project.qmd) |
+| [39](07-project.qmd#eq39) | Total Project Change | 8.2 | [Project Emissions](07-project.qmd) |
+| [40](08-reductions.qmd#eq40) | Emission Reductions | 8.4 | [Net Reductions](08-reductions.qmd) |
+| [41](08-reductions.qmd#eq41) | Carbon Removals | 8.4 | [Net Reductions](08-reductions.qmd) |
+| [42](08-reductions.qmd#eq42) | Total Uncertainty | 8.5 | [Net Reductions](08-reductions.qmd) |
+| [43](09-credits.qmd#eq43) | Removals Buffer | 8.6 | [Carbon Credits](09-credits.qmd) |
+| [44](09-credits.qmd#eq44) | Reductions Buffer | 8.6 | [Carbon Credits](09-credits.qmd) |
+| [45](09-credits.qmd#eq45) | Removal Credits | 8.6 | [Carbon Credits](09-credits.qmd) |
+| [46](09-credits.qmd#eq46) | Reduction Credits | 8.6 | [Carbon Credits](09-credits.qmd) |
+| [47](05-fuel-emissions.qmd#eq47) | Gas Conversion | Appendix 1 | [Fuel Emissions](05-fuel-emissions.qmd) |
+| [48](05-fuel-emissions.qmd#eq48) | Fuel Factor | Appendix 2 | [Fuel Emissions](05-fuel-emissions.qmd) |
+
+: The 48 numbered equations of VM0010 v1.4 and where each is worked. {#tbl-index}

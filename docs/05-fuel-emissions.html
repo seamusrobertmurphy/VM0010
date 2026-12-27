@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Fossil fuel, Log transport, Sawmill electricity">
 
-<title>5&nbsp; Fuel Emissions – VM0010</title>
+<title>VM0010: Fuel Emissions – VM0010</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -79,14 +82,11 @@ div.csl-indent {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./06-baseline.html" rel="next">
-<link href="./04-wood-products.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -96,13 +96,13 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b6f7b7aba29469065f71d2209a3941cd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -124,8 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -157,106 +155,167 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="5&nbsp; Fuel Emissions – VM0010">
-<meta property="og:description" content="">
+<meta property="og:title" content="VM0010: Fuel Emissions – VM0010">
+<meta property="og:description" content="A workflow for estimating emissions from logging, log transport and milling, following equations 12 to 21 in section 8.1.4 and equations 47 and 48 in the appendices of VM0010 (V1.4).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0010/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0010">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">VM0010</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./02-inventory.html"> 
+<span class="menu-text">Inventory</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./03-harvested-carbon.html"> 
+<span class="menu-text">Harvest</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./04-wood-products.html"> 
+<span class="menu-text">Products</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./05-fuel-emissions.html"> 
+<span class="menu-text">Fuel</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./06-baseline.html"> 
+<span class="menu-text">Baseline</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./07-project.html"> 
+<span class="menu-text">Project</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./08-reductions.html"> 
+<span class="menu-text">Reductions</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./09-credits.html"> 
+<span class="menu-text">Credits</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-fuel-emissions.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fuel Emissions</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-fuel-emissions.html">Fuel</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">VM0010</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/seamusrobertmurphy/VM0010" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Forest Inventory</span></span></a>
+ <span class="menu-text">Inventory</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-harvested-carbon.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Harvested Carbon</span></span></a>
+ <span class="menu-text">Harvest</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-wood-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wood Products</span></span></a>
+ <span class="menu-text">Products</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-fuel-emissions.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fuel Emissions</span></span></a>
+ <span class="menu-text">Fuel</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-baseline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Baseline Emissions</span></span></a>
+ <span class="menu-text">Baseline</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Project</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-reductions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Net Reductions</span></span></a>
+ <span class="menu-text">Reductions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-credits.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Credits</span></span></a>
+ <span class="menu-text">Credits</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -264,14 +323,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -282,78 +341,218 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
+    <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#harvest-schedule" id="toc-harvest-schedule" class="nav-link active" data-scroll-target="#harvest-schedule">Harvest schedule</a></li>
-  <li><a href="#eq47" id="toc-eq47" class="nav-link" data-scroll-target="#eq47">EQ47: Gas conversion</a></li>
-  <li><a href="#eq48" id="toc-eq48" class="nav-link" data-scroll-target="#eq48">EQ48: Fuel factor</a></li>
-  <li><a href="#eq12" id="toc-eq12" class="nav-link" data-scroll-target="#eq12">EQ12: Fuel total</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a>
+  <ul>
+  <li><a href="#harvest-schedule" id="toc-harvest-schedule" class="nav-link" data-scroll-target="#harvest-schedule">Harvest Schedule</a></li>
+  </ul></li>
+  <li><a href="#emission-factors" id="toc-emission-factors" class="nav-link" data-scroll-target="#emission-factors">3. Emission Factors</a>
+  <ul>
+  <li><a href="#eq47" id="toc-eq47" class="nav-link" data-scroll-target="#eq47">EQ47: Gas Conversion</a></li>
+  <li><a href="#eq48" id="toc-eq48" class="nav-link" data-scroll-target="#eq48">EQ48: Fuel Factor</a></li>
+  </ul></li>
+  <li><a href="#logging-and-transport" id="toc-logging-and-transport" class="nav-link" data-scroll-target="#logging-and-transport">4. Logging and Transport</a>
+  <ul>
   <li><a href="#eq13" id="toc-eq13" class="nav-link" data-scroll-target="#eq13">EQ13: Harvesting</a></li>
   <li><a href="#eq14" id="toc-eq14" class="nav-link" data-scroll-target="#eq14">EQ14: Hauling</a></li>
-  <li><a href="#eq15" id="toc-eq15" class="nav-link" data-scroll-target="#eq15">EQ15: Truck trips</a></li>
-  <li><a href="#eq16" id="toc-eq16" class="nav-link" data-scroll-target="#eq16">EQ16: Transport distance</a></li>
-  <li><a href="#eq17" id="toc-eq17" class="nav-link" data-scroll-target="#eq17">EQ17: Transport emissions</a></li>
-  <li><a href="#eq18" id="toc-eq18" class="nav-link" data-scroll-target="#eq18">EQ18: Mill electricity</a></li>
-  <li><a href="#eq19" id="toc-eq19" class="nav-link" data-scroll-target="#eq19">EQ19: Grid emissions</a></li>
-  <li><a href="#eq20" id="toc-eq20" class="nav-link" data-scroll-target="#eq20">EQ20: Generator size</a></li>
-  <li><a href="#eq21" id="toc-eq21" class="nav-link" data-scroll-target="#eq21">EQ21: Generator emissions</a></li>
-  <li><a href="#annual-total" id="toc-annual-total" class="nav-link" data-scroll-target="#annual-total">Annual total</a></li>
+  <li><a href="#eq15" id="toc-eq15" class="nav-link" data-scroll-target="#eq15">EQ15: Truck Trips</a></li>
+  <li><a href="#eq16" id="toc-eq16" class="nav-link" data-scroll-target="#eq16">EQ16: Transport Distance</a></li>
+  <li><a href="#eq17" id="toc-eq17" class="nav-link" data-scroll-target="#eq17">EQ17: Transport Emissions</a></li>
+  </ul></li>
+  <li><a href="#timber-processing" id="toc-timber-processing" class="nav-link" data-scroll-target="#timber-processing">5. Timber Processing</a>
+  <ul>
+  <li><a href="#eq18" id="toc-eq18" class="nav-link" data-scroll-target="#eq18">EQ18: Mill Electricity</a></li>
+  <li><a href="#eq19" id="toc-eq19" class="nav-link" data-scroll-target="#eq19">EQ19: Grid Electricity</a></li>
+  <li><a href="#eq20" id="toc-eq20" class="nav-link" data-scroll-target="#eq20">EQ20: Generator Size</a></li>
+  <li><a href="#eq21" id="toc-eq21" class="nav-link" data-scroll-target="#eq21">EQ21: Generator Emissions</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">6. Results</a>
+  <ul>
+  <li><a href="#eq12" id="toc-eq12" class="nav-link" data-scroll-target="#eq12">EQ12: Total Fuel Emissions</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/05-fuel-emissions.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fuel Emissions</span></h1>
+<h1 class="title">VM0010: Fuel Emissions</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for estimating emissions from logging, log transport and milling, following equations 12 to 21 in section 8.1.4 and equations 47 and 48 in the appendices of <a href="https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf">VM0010 (V1.4)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Fossil fuel, Log transport, Sawmill electricity</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>This chapter estimates the emissions from machinery, trucks and sawmills in the baseline scenario. Equations 12 to 21 come from section 8.1.4 of the methodology, and equations 47 and 48 from its appendices. Accounting for fuel is optional, and leaving it out is conservative.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>Logging uses fuel to fell and extract trees, haul logs to a depot and truck them to a mill. The mill then uses electricity. A protected forest avoids all of these emissions. Counting them is optional under VM0010, and leaving them out is conservative because it lowers the credits.</p>
+<p>This chapter works through equations 12 to 21. It first uses equations 47 and 48 to build a single emission factor per kilolitre of diesel, because the later equations need it. It then estimates each of the four sources and adds them together.</p>
+<p>The logging schedule and most operating values are dummy values. The emission factors came from the IPCC.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Input parameters for the fuel emissions calculation.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Diesel factor, machinery, CO<sub>2</sub></td>
+<td style="text-align: right;">74,100</td>
+<td style="text-align: left;">kg TJ<sup>-1</sup></td>
+<td style="text-align: left;">IPCC 2006, volume 2, Table 3.3.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diesel factor, road, CO<sub>2</sub></td>
+<td style="text-align: right;">74,100</td>
+<td style="text-align: left;">kg TJ<sup>-1</sup></td>
+<td style="text-align: left;">IPCC 2006, volume 2, Table 3.2.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diesel heating value, <span class="math inline">\(HV\)</span></td>
+<td style="text-align: right;">43.0</td>
+<td style="text-align: left;">TJ per thousand t</td>
+<td style="text-align: left;">IPCC 2006, volume 2, Table 1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diesel density, <span class="math inline">\(\rho\)</span></td>
+<td style="text-align: right;">840</td>
+<td style="text-align: left;">kg kL<sup>-1</sup></td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel to harvest, <span class="math inline">\(FC_{HARVEST}\)</span></td>
+<td style="text-align: right;">1.28</td>
+<td style="text-align: left;">L m<sup>-3</sup></td>
+<td style="text-align: left;">VM0010 v1.4, Table A4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel to haul, <span class="math inline">\(FC_{HAULING}\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">L m<sup>-3</sup></td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Truck load, <span class="math inline">\(CAP_{TRUCK}\)</span></td>
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">m<sup>3</sup></td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distance to mill, <span class="math inline">\(KM_{TRANSPORT}\)</span></td>
+<td style="text-align: right;">50</td>
+<td style="text-align: left;">km</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Truck fuel efficiency, <span class="math inline">\(EFF_{VEHICLE}\)</span></td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: left;">km kL<sup>-1</sup></td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mill electricity, <span class="math inline">\(E_{DEMAND}\)</span></td>
+<td style="text-align: right;">26</td>
+<td style="text-align: left;">kWh m<sup>-3</sup></td>
+<td style="text-align: left;">VM0010 v1.4, Table A5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Grid factor, <span class="math inline">\(EF_{ELECTRICITY}\)</span></td>
+<td style="text-align: right;">0.0005</td>
+<td style="text-align: left;">tCO<sub>2</sub>e kWh<sup>-1</sup></td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/03-harvested-carbon.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<section id="harvest-schedule" class="level2">
-<h2 class="anchored" data-anchor-id="harvest-schedule">Harvest schedule</h2>
-<p>Equations 13 to 28 need the area logged in each stratum and land parcel, and the year of harvest. The dummy schedule logged one parcel a year for 30 years. Each parcel held 60 ha of stratum 1 and 40 ha of stratum 2.</p>
+<section id="harvest-schedule" class="level4">
+<h4 class="anchored" data-anchor-id="harvest-schedule">Harvest Schedule</h4>
+<p>The dummy schedule logged one parcel a year for 30 years. Each parcel held 60 ha of stratum 1 and 40 ha of stratum 2.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>schedule <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(<span class="at">parcel_p =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">stratum_i =</span> <span class="fu">factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">area_ha =</span> <span class="fu">if_else</span>(stratum_i <span class="sc">==</span> <span class="st">"1"</span>, <span class="dv">60</span>, <span class="dv">40</span>), <span class="at">harvest_year =</span> parcel_p)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>logged <span class="ot">&lt;-</span> schedule <span class="sc">|&gt;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">summarise</span>(strata, <span class="at">v_ex =</span> <span class="fu">sum</span>(v_ex), <span class="at">.by =</span> stratum_i), <span class="at">by =</span> <span class="st">"stratum_i"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">volume_m3 =</span> <span class="fu">sum</span>(v_ex <span class="sc">*</span> area_ha), <span class="at">area_ha =</span> <span class="fu">sum</span>(area_ha), <span class="at">.by =</span> harvest_year)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>logged <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">3</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">volume_m3 =</span> <span class="fu">sum</span>(v_ex <span class="sc">*</span> area_ha), <span class="at">area_ha =</span> <span class="fu">sum</span>(area_ha), <span class="at">.by =</span> harvest_year)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-schedule" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-schedule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.1: Volume (m<sup>3</sup>) and area (ha) logged in the first three years.
+Table&nbsp;2: Volume and area logged in the first three years, dummy data
 </figcaption>
 <div aria-describedby="tbl-schedule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">harvest_year</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">volume_m3</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">area_ha</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Volume (m<sup>3</sup>)</th>
+<th style="text-align: right;">Area (ha)</th>
 </tr>
 </thead>
 <tbody>
@@ -380,15 +579,19 @@ Table&nbsp;5.1: Volume (m<sup>3</sup>) and area (ha) logged in the first three y
 </div>
 </div>
 </section>
-<section id="eq47" class="level2">
-<h2 class="anchored" data-anchor-id="eq47">EQ47: Gas conversion</h2>
-<p><span class="math display">\[EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O} \tag{47}\]</span></p>
-<p>Equation 47 converts methane and nitrous oxide to CO<sub>2</sub> equivalents. Equations 47 and 48 appear first in this chapter because equations 13 to 21 need the fuel factor they produce.</p>
 </section>
-<section id="eq48" class="level2">
-<h2 class="anchored" data-anchor-id="eq48">EQ48: Fuel factor</h2>
+<section id="emission-factors" class="level2">
+<h2 class="anchored" data-anchor-id="emission-factors">3. Emission Factors</h2>
+<section id="eq47" class="level4">
+<h4 class="anchored" data-anchor-id="eq47">EQ47: Gas Conversion</h4>
+<p><span class="math display">\[EF = EF_{CH4} \times GWP_{CH4} + EF_{N2O} \times GWP_{N2O} \tag{47}\]</span></p>
+<p>where <span class="math inline">\(EF_{CH4}\)</span> and <span class="math inline">\(EF_{N2O}\)</span> are the emission factors of methane and nitrous oxide, and <span class="math inline">\(GWP\)</span> is the warming potential of each gas. Equation 47 turns both gases into carbon dioxide equivalents.</p>
+</section>
+<section id="eq48" class="level4">
+<h4 class="anchored" data-anchor-id="eq48">EQ48: Fuel Factor</h4>
 <p><span class="math display">\[EF_{FUEL-GHG} = \frac{EF_{IPCC-FUEL} \times HV_{FUEL} \times \rho_{FUEL}}{1000} \tag{48}\]</span></p>
-<p>Equation 48 converts an emission factor per unit of energy into a factor per kilolitre of fuel. The emission factors were the IPCC defaults for diesel in forestry machinery and in road transport <span class="citation" data-cites="ipcc2006">(<a href="references.html#ref-ipcc2006" role="doc-biblioref">IPCC 2006b</a>, Tables 3.3.1, 3.2.1 and 3.2.2)</span>. The heating value was the IPCC default for diesel, 43.0 TJ per thousand tonnes <span class="citation" data-cites="ipcc2006intro">(<a href="references.html#ref-ipcc2006intro" role="doc-biblioref">IPCC 2006a</a>, Table 1.2)</span>. The fuel density of 840 kg per kilolitre is a dummy value.</p>
+<p>where <span class="math inline">\(EF_{FUEL-GHG}\)</span> is the emission factor per kilolitre of fuel (tCO<sub>2</sub>e kL<sup>-1</sup>) and <span class="math inline">\(EF_{IPCC-FUEL}\)</span> is the IPCC factor per unit of energy (kg TJ<sup>-1</sup>). <span class="math inline">\(HV_{FUEL}\)</span> is the heating value of the fuel and <span class="math inline">\(\rho_{FUEL}\)</span> is its density (kg kL<sup>-1</sup>). Dividing by 1,000 turns kilograms into tonnes.</p>
+<p>The factors were the IPCC defaults for diesel in forestry machinery and in road transport <span class="citation" data-cites="ipcc2006">(<a href="#ref-ipcc2006" role="doc-biblioref">IPCC 2006b</a>, Tables 3.3.1, 3.2.1 and 3.2.2)</span>. The heating value was the IPCC default for diesel <span class="citation" data-cites="ipcc2006intro">(<a href="#ref-ipcc2006intro" role="doc-biblioref">IPCC 2006a</a>, Table 1.2)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Global warming potentials, VCS Standard v4.4, Table 2 (IPCC Fifth Assessment Report)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2022/12/VCS-Standard-v4.4-FINAL.pdf</span></span>
@@ -411,85 +614,86 @@ Table&nbsp;5.1: Volume (m<sup>3</sup>) and area (ha) logged in the first three y
   2.954   2.718 </code></pre>
 </div>
 </div>
-<p>Both factors are in tCO<sub>2</sub>e per kilolitre.</p>
+<p>Machinery came to 2.954 tCO<sub>2</sub>e per kilolitre, and road transport to 2.718. Machinery is higher because off-road diesel engines release more nitrous oxide.</p>
 </section>
-<section id="eq12" class="level2">
-<h2 class="anchored" data-anchor-id="eq12">EQ12: Fuel total</h2>
-<p><span class="math display">\[C_{FUEL} = E_{HARVEST} + E_{HAULING} + E_{TRANSPORT} + E_{PROCESSING} \tag{12}\]</span></p>
-<p>Version 1.4 divided this sum by 44/12. Verra removed that division on 4 September 2026, because the inputs were already in tCO<sub>2</sub>e <span class="citation" data-cites="verra2026corrections">(<a href="references.html#ref-verra2026corrections" role="doc-biblioref">Verra 2026</a>)</span>. The corrected form is shown. The four sources come from equations 13 to 21, so the total was computed after equation 21.</p>
 </section>
-<section id="eq13" class="level2">
-<h2 class="anchored" data-anchor-id="eq13">EQ13: Harvesting</h2>
+<section id="logging-and-transport" class="level2">
+<h2 class="anchored" data-anchor-id="logging-and-transport">4. Logging and Transport</h2>
+<section id="eq13" class="level4">
+<h4 class="anchored" data-anchor-id="eq13">EQ13: Harvesting</h4>
 <p><span class="math display">\[E_{HARVEST} = FC_{HARVEST} \times EF_{FUEL} \times \sum_{j,i,p} V_{EX,j,i|BSL} \times A_i \tag{13}\]</span></p>
-<p>where <span class="math inline">\(FC_{HARVEST}\)</span> is the fuel used to fell and extract each cubic metre of log (kL m<sup>-3</sup>). The example used the lower end of the published harvester range, which was the conservative choice <span class="citation" data-cites="klvac2009">(<a href="references.html#ref-klvac2009" role="doc-biblioref">Klvac and Skoupy 2009</a>)</span>.</p>
+<p>where <span class="math inline">\(E_{HARVEST}\)</span> is the emission from felling and extraction (tCO<sub>2</sub>e) and <span class="math inline">\(FC_{HARVEST}\)</span> is the fuel used per cubic metre of log (kL m<sup>-3</sup>). <span class="math inline">\(EF_{FUEL}\)</span> is the fuel factor and <span class="math inline">\(A_i\)</span> is the area logged in stratum <span class="math inline">\(i\)</span> (ha). The example used the lower end of the published harvester range, which was the conservative choice <span class="citation" data-cites="klvac2009">(<a href="#ref-klvac2009" role="doc-biblioref">Klvac and Skoupy 2009</a>)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Harvester fuel use, 1.28 to 1.73 L per m3, VM0010 v1.4, Table A4, page 90</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> logged <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">e_harvest =</span> <span class="fl">1.28</span> <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> ef_fuel <span class="sc">*</span> volume_m3)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq14" class="level2">
-<h2 class="anchored" data-anchor-id="eq14">EQ14: Hauling</h2>
+<section id="eq14" class="level4">
+<h4 class="anchored" data-anchor-id="eq14">EQ14: Hauling</h4>
 <p><span class="math display">\[E_{HAULING} = FC_{HAULING} \times EF_{FUEL} \times \sum_{j,i} V_{EX,j,i|BSL} \times A_i \tag{14}\]</span></p>
-<p>where <span class="math inline">\(FC_{HAULING}\)</span> is the fuel used to haul each cubic metre of log to the collection depot. The dummy value was 1 litre per cubic metre.</p>
+<p>where <span class="math inline">\(E_{HAULING}\)</span> is the emission from moving logs to the collection depot (tCO<sub>2</sub>e), and <span class="math inline">\(FC_{HAULING}\)</span> is the fuel used per cubic metre (kL m<sup>-3</sup>).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">e_hauling =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">*</span> ef_fuel <span class="sc">*</span> volume_m3)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq15" class="level2">
-<h2 class="anchored" data-anchor-id="eq15">EQ15: Truck trips</h2>
+<section id="eq15" class="level4">
+<h4 class="anchored" data-anchor-id="eq15">EQ15: Truck Trips</h4>
 <p><span class="math display">\[N_{TRUCKS-TRANSPORT} = \frac{\sum_{j,i} V_{EX,j,i|BSL} \times A_i}{CAP_{TRUCK}} \tag{15}\]</span></p>
-<p>where <span class="math inline">\(CAP_{TRUCK}\)</span> is the load of one truck, set to a dummy value of 30 m<sup>3</sup>.</p>
+<p>where <span class="math inline">\(N_{TRUCKS-TRANSPORT}\)</span> is the number of truckloads and <span class="math inline">\(CAP_{TRUCK}\)</span> is the load of one truck (m<sup>3</sup>).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">n_trucks =</span> volume_m3 <span class="sc">/</span> <span class="dv">30</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq16" class="level2">
-<h2 class="anchored" data-anchor-id="eq16">EQ16: Transport distance</h2>
+<section id="eq16" class="level4">
+<h4 class="anchored" data-anchor-id="eq16">EQ16: Transport Distance</h4>
 <p><span class="math display">\[KM_{TRANSPORT-TOTAL} = KM_{TRANSPORT} \times N_{TRUCKS-TRANSPORT} \times 2 \tag{16}\]</span></p>
-<p>where <span class="math inline">\(KM_{TRANSPORT}\)</span> is the shortest route from the depot to the mill, set to a dummy value of 50 km. The factor of 2 covers the return trip.</p>
+<p>where <span class="math inline">\(KM_{TRANSPORT-TOTAL}\)</span> is the distance driven (km) and <span class="math inline">\(KM_{TRANSPORT}\)</span> is the shortest route from the depot to the mill (km). The factor of 2 covers the return trip.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">km_total =</span> <span class="dv">50</span> <span class="sc">*</span> n_trucks <span class="sc">*</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq17" class="level2">
-<h2 class="anchored" data-anchor-id="eq17">EQ17: Transport emissions</h2>
+<section id="eq17" class="level4">
+<h4 class="anchored" data-anchor-id="eq17">EQ17: Transport Emissions</h4>
 <p><span class="math display">\[E_{TRANSPORT} = \frac{KM_{TRANSPORT-TOTAL}}{EFF_{VEHICLE}} \times EF_{FUEL} \tag{17}\]</span></p>
-<p>where <span class="math inline">\(EFF_{VEHICLE}\)</span> is the distance driven per kilolitre of fuel, set to a dummy value of 2,000 km. Equation 17 took the road transport factor, <code>ef_road</code>.</p>
+<p>where <span class="math inline">\(E_{TRANSPORT}\)</span> is the emission from trucks (tCO<sub>2</sub>e) and <span class="math inline">\(EFF_{VEHICLE}\)</span> is the distance driven per kilolitre (km kL<sup>-1</sup>). This equation took the road transport factor, <code>ef_road</code>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">e_transport =</span> km_total <span class="sc">/</span> <span class="dv">2000</span> <span class="sc">*</span> ef_road)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq18" class="level2">
-<h2 class="anchored" data-anchor-id="eq18">EQ18: Mill electricity</h2>
+</section>
+<section id="timber-processing" class="level2">
+<h2 class="anchored" data-anchor-id="timber-processing">5. Timber Processing</h2>
+<section id="eq18" class="level4">
+<h4 class="anchored" data-anchor-id="eq18">EQ18: Mill Electricity</h4>
 <p><span class="math display">\[Q_{PROCESSING} = \sum_{j,i} V_{EX,j,i|BSL} \times A_i \times E_{DEMAND} \tag{18}\]</span></p>
-<p>where <span class="math inline">\(E_{DEMAND}\)</span> is the electricity used to process each cubic metre. The methodology lists Indonesia, Brazil and New Zealand. The example used 26 kWh m<sup>-3</sup>, the lower end of the range for New Zealand.</p>
+<p>where <span class="math inline">\(Q_{PROCESSING}\)</span> is the electricity used by the mill (kWh) and <span class="math inline">\(E_{DEMAND}\)</span> is the electricity used per cubic metre (kWh m<sup>-3</sup>). The methodology lists values for Indonesia, Brazil and New Zealand. The example used the lower end of the range for New Zealand.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sawmill electricity demand, New Zealand, 26 to 41 kWh per m3, VM0010 v1.4, Table A5, page 91</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">q_processing =</span> volume_m3 <span class="sc">*</span> <span class="dv">26</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq19" class="level2">
-<h2 class="anchored" data-anchor-id="eq19">EQ19: Grid emissions</h2>
+<section id="eq19" class="level4">
+<h4 class="anchored" data-anchor-id="eq19">EQ19: Grid Electricity</h4>
 <p><span class="math display">\[E_{PROCESSING} = Q_{PROCESSING} \times EF_{ELECTRICITY} \tag{19}\]</span></p>
-<p>where <span class="math inline">\(EF_{ELECTRICITY}\)</span> is the national grid factor, set to a dummy value of 0.0005 tCO<sub>2</sub>e kWh<sup>-1</sup>.</p>
+<p>where <span class="math inline">\(E_{PROCESSING}\)</span> is the emission from milling (tCO<sub>2</sub>e) and <span class="math inline">\(EF_{ELECTRICITY}\)</span> is the national grid factor (tCO<sub>2</sub>e kWh<sup>-1</sup>).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">e_processing =</span> q_processing <span class="sc">*</span> <span class="fl">0.0005</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq20" class="level2">
-<h2 class="anchored" data-anchor-id="eq20">EQ20: Generator size</h2>
+<section id="eq20" class="level4">
+<h4 class="anchored" data-anchor-id="eq20">EQ20: Generator Size</h4>
 <p><span class="math display">\[PR_{GENERATOR} = \frac{Q_{PROCESSING}}{T_{GENERATOR}} \tag{20}\]</span></p>
-<p>where <span class="math inline">\(T_{GENERATOR}\)</span> is the running time of the generator, set to a dummy value of 2,000 hours a year. Equations 20 and 21 replace equation 19 where the mill has no grid supply.</p>
+<p>where <span class="math inline">\(PR_{GENERATOR}\)</span> is the power rating of the generator (kW) and <span class="math inline">\(T_{GENERATOR}\)</span> is its running time, set to a dummy value of 2,000 hours a year. Equations 20 and 21 replace equation 19 where the mill has no grid supply.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>generator <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">transmute</span>(harvest_year, q_processing, <span class="at">pr_kw =</span> q_processing <span class="sc">/</span> <span class="dv">2000</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq21" class="level2">
-<h2 class="anchored" data-anchor-id="eq21">EQ21: Generator emissions</h2>
+<section id="eq21" class="level4">
+<h4 class="anchored" data-anchor-id="eq21">EQ21: Generator Emissions</h4>
 <p><span class="math display">\[E_{PROCESSING} = FC_{GENERATOR} \times T_{GENERATOR} \times EF_{FUEL} \tag{21}\]</span></p>
-<p>where <span class="math inline">\(FC_{GENERATOR}\)</span> is the fuel used per hour. It was read from Table A3 of the methodology, for the smallest generator that met the power rating.</p>
+<p>where <span class="math inline">\(FC_{GENERATOR}\)</span> is the fuel used per hour (kL h<sup>-1</sup>). It was read from Table A3 of the methodology, for the smallest generator that met the power rating.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Diesel generator fuel use at full load, kL per hour, VM0010 v1.4, Table A3, page 89</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf</span></span>
@@ -497,25 +701,33 @@ Table&nbsp;5.1: Volume (m<sup>3</sup>) and area (ha) logged in the first three y
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>generator <span class="ot">&lt;-</span> generator <span class="sc">|&gt;</span></span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(table_a3, <span class="at">by =</span> <span class="fu">join_by</span>(<span class="fu">closest</span>(pr_kw <span class="sc">&lt;=</span> size_kw))) <span class="sc">|&gt;</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">e_generator =</span> fc_full <span class="sc">*</span> <span class="dv">2000</span> <span class="sc">*</span> ef_fuel)</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>generator <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">e_generator =</span> fc_full <span class="sc">*</span> <span class="dv">2000</span> <span class="sc">*</span> ef_fuel)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq21" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq21-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.2: Generator size (kW), fuel use (kL per hour) and emissions (tCO<sub>2</sub>e) in the first year.
+Table&nbsp;3: Generator that could power the mill in the first year
 </figcaption>
 <div aria-describedby="tbl-eq21-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">harvest_year</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">q_processing</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">pr_kw</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">size_kw</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">fc_full</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_generator</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Electricity (kWh)</th>
+<th style="text-align: right;">Power needed (kW)</th>
+<th style="text-align: right;">Generator size (kW)</th>
+<th style="text-align: right;">Fuel (kL h<sup>-1</sup>)</th>
+<th style="text-align: right;">Emissions (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
@@ -535,34 +747,37 @@ Table&nbsp;5.2: Generator size (kW), fuel use (kL per hour) and emissions (tCO<s
 </div>
 </div>
 </section>
-<section id="annual-total" class="level2">
-<h2 class="anchored" data-anchor-id="annual-total">Annual total</h2>
-<p>The example mill was on the grid, so equation 19 supplied the processing term of equation 12. The volume logged was the same every year, so the emissions were too.</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">6. Results</h2>
+<section id="eq12" class="level4">
+<h4 class="anchored" data-anchor-id="eq12">EQ12: Total Fuel Emissions</h4>
+<p><span class="math display">\[C_{FUEL} = E_{HARVEST} + E_{HAULING} + E_{TRANSPORT} + E_{PROCESSING} \tag{12}\]</span></p>
+<p>where <span class="math inline">\(C_{FUEL}\)</span> is the total emission from fuel and electricity (tCO<sub>2</sub>e). Version 1.4 divided this sum by 44/12. Verra removed that division on 4 September 2026, because the inputs were already in tCO<sub>2</sub>e <span class="citation" data-cites="verra2026corrections">(<a href="#ref-verra2026corrections" role="doc-biblioref">Verra 2026</a>)</span>. The corrected form is shown.</p>
+<p>The example mill was on the grid, so equation 19 supplied the processing term. The same volume was logged every year, so the emissions were the same too.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">c_fuel =</span> e_harvest <span class="sc">+</span> e_hauling <span class="sc">+</span> e_transport <span class="sc">+</span> e_processing)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>fuel <span class="sc">|&gt;</span> <span class="fu">select</span>(harvest_year, e_harvest, e_hauling, e_transport, e_processing, c_fuel) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fuel <span class="ot">&lt;-</span> fuel <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">c_fuel =</span> e_harvest <span class="sc">+</span> e_hauling <span class="sc">+</span> e_transport <span class="sc">+</span> e_processing)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq12" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.3: Fuel emissions by source in the first year (tCO<sub>2</sub>e).
+Table&nbsp;4: Fuel emissions by source in each year (tCO<sub>2</sub>e)
 </figcaption>
 <div aria-describedby="tbl-eq12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">harvest_year</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_harvest</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_hauling</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_transport</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">e_processing</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_fuel</th>
+<th style="text-align: right;">Harvesting</th>
+<th style="text-align: right;">Hauling</th>
+<th style="text-align: right;">Transport</th>
+<th style="text-align: right;">Processing</th>
+<th style="text-align: right;">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">1</td>
 <td style="text-align: right;">52.7</td>
 <td style="text-align: right;">41.2</td>
 <td style="text-align: right;">63.1</td>
@@ -577,11 +792,69 @@ Table&nbsp;5.3: Fuel emissions by source in the first year (tCO<sub>2</sub>e).
 </div>
 </div>
 <div class="cell">
+<div class="cell-output-display">
+<div id="fig-fuel" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fuel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-fuel-emissions_files/figure-html/fig-fuel-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fuel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Yearly fuel emissions by source.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Avoided fuel use came to 338.1 tCO<sub>2</sub>e a year.</p>
+<div class="cell">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(schedule, fuel, gwp, <span class="at">file =</span> <span class="st">"data/05-fuel-emissions.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+ [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+[13] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       pillar_1.11.1     
+[17] RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57          S7_0.2.1          
+[21] otel_0.2.0         cli_3.6.5          withr_3.0.2        magrittr_2.0.4    
+[25] digest_0.6.39      grid_4.4.1         lifecycle_1.0.5    vctrs_0.7.2       
+[29] evaluate_1.0.5     glue_1.8.0         farver_2.1.2       ragg_1.5.1        
+[33] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   
+[37] htmltools_0.5.9   </code></pre>
+</div>
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-ipcc2006intro" class="csl-entry" role="listitem">
 IPCC. 2006a. <span>“Introduction.”</span> In <em>2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy</em>. IGES, Japan. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf">https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf</a>.
 </div>
@@ -594,10 +867,7 @@ Klvac, Radomir, and Alois Skoupy. 2009. <span>“Characteristic Fuel Consumption
 <div id="ref-verra2026corrections" class="csl-entry" role="listitem">
 Verra. 2026. <span>“Corrections and Clarifications to <span>VM0010</span> Improved Forest Management: Conversion from Logged to Protected Forest, V1.3 and V1.4.”</span> Verra. <a href="https://verra.org/wp-content/uploads/2026/09/VM0010_v1.3-1.4_Corrections_and_Clarifications_09042026.pdf">https://verra.org/wp-content/uploads/2026/09/VM0010_v1.3-1.4_Corrections_and_Clarifications_09042026.pdf</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -997,18 +1267,6 @@ Verra. 2026. <span>“Corrections and Clarifications to <span>VM0010</span> Impr
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./04-wood-products.html" class="pagination-link" aria-label="Wood Products">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wood Products</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./06-baseline.html" class="pagination-link" aria-label="Baseline Emissions">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Baseline Emissions</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1017,7 +1275,7 @@ Verra. 2026. <span>“Corrections and Clarifications to <span>VM0010</span> Impr
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/05-fuel-emissions.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

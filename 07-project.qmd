@@ -1,8 +1,43 @@
-# Project Emissions
+---
+title: "VM0010: Project Emissions"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for estimating forest growth and losses from fire, storms and illegal logging in the protected forest, following equations 29 to 39 in section 8.2 of [VM0010 (V1.4)](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf).
+keywords:
+  - Forest growth
+  - Natural disturbance
+  - Illegal logging
+---
 
 {{< include _setup.qmd >}}
 
-This chapter covers the project scenario, in which the forest is protected. Equations 29 to 39, from section 8.2 of the methodology, add forest growth and subtract losses from fire, storms and illegal logging. Growth is counted only for trees that would have been harvested in the baseline scenario.
+## 1. Introduction
+
+In the project scenario the forest is protected and keeps growing. VM0010 counts that growth, but only for trees that the baseline would have cut, and only from the year each parcel would have been logged. Losses from fire, storms and illegal logging are subtracted.
+
+This chapter works through equations 29 to 39. It estimates tree carbon at two measurements and turns the difference into yearly growth. It then estimates each kind of loss, and ends with the net change in the project scenario.
+
+Trees at or above the cutting limit were remeasured after five years, with a dummy growth of 0.3 cm a year in diameter. The fire, the storm and the illegal logging survey are also dummy events.
+
+## 2. Input Data
+
+| Parameter | Value | Unit | Source |
+|:--|--:|:--|:--|
+| Diameter growth | 0.3 | cm a year | Dummy value |
+| Years between measurements, $T$ | 5 | years | Dummy value |
+| Area burnt in year 3, $A_{burn}$ | 10 | ha | Dummy value |
+| Combustion factor, $COMF_i$ | 0.45 | fraction | IPCC 2019, volume 4, Table 2.6 |
+| Methane factor, $G_{g,i}$ | 4.7 | g kg^-1^ | IPCC 2019, volume 4, Table 2.5 |
+| Warming potential, methane | 28 | tCO~2~e per t | VCS Standard |
+| Area felled by storm in year 4, $A_{dist}$ | 5 | ha | Dummy value |
+| Zone open to illegal loggers, $A_{DIST-IL}$ | 20 | ha | Dummy value |
+| Share of that zone surveyed | 3 | per cent | Dummy value |
+| Carbon in stumps found | 2 | tCO~2~e | Dummy value |
+
+: Input parameters for the project scenario. {#tbl-inputs}
 
 ```{r}
 #| label: load
@@ -13,15 +48,18 @@ load("data/05-fuel-emissions.rda")
 load("data/06-baseline.rda")
 ```
 
-## EQ29: Plot carbon {#eq29}
+## 3. Forest Growth
+
+#### EQ29: Species Carbon {#eq29}
 
 $$C_{AB,j,i,t,sp|PRJ} = \sum_{l=1}^{L_{j,i,sp,t}} f_j(X,Y...) \times CF_j \tag{29}$$
 
-where $f_j(X,Y...)$ is an equation that converts tree measurements to aboveground biomass (t). The example used `allodb`, which combines published equations for each species, weighted by how well they match the site and tree size [@gonzalezakre2022]. The trees were those at or above the cutting limit. Each was assumed to grow 0.3 cm a year in diameter for five years, which is a dummy rate.
+where $C_{AB,j,i,t,sp|PRJ}$ is the carbon in trees of species $j$ in plot $sp$ of stratum $i$ at time $t$ (tC). $f_j(X,Y...)$ is an equation that converts tree measurements to aboveground biomass (t), and $CF_j$ is the carbon fraction. The subscript $PRJ$ marks the project scenario.
+
+The example used `allodb`, which combines published equations for each species, weighted by how well they match the site and tree size [@gonzalezakre2022].
 
 ```{r}
-#| label: tbl-eq29
-#| tbl-cap: "Aboveground carbon by species in the first plots of stratum 1, at the first (t1) and second (t2) measurement (tC)."
+#| label: eq29
 # Biomass equations for trees outside the tropics, R package allodb
 # https://doi.org/10.1111/2041-210X.13756
 site <- c(-78.1454, 38.8935)
@@ -33,68 +71,81 @@ monitoring <- merchantable |>
 
 plot_species <- monitoring |>
   summarise(c_ab = sum(agb_t * cf), .by = c(event, stratum_i, plot_sp, species_j))
-
-plot_species |> pivot_wider(names_from = event, values_from = c_ab) |> head(6) |> show_table()
 ```
 
-## EQ30: Plot total {#eq30}
+```{r}
+#| label: tbl-eq29
+#| tbl-cap: "Aboveground carbon by species in the first plots of stratum 1 (tC)"
+#| echo: false
+plot_species |> pivot_wider(names_from = event, values_from = c_ab) |> head(6) |>
+  show_table(2, c("Stratum", "Plot", "Species", "First measurement", "Second measurement"))
+```
+
+#### EQ30: Plot Carbon {#eq30}
 
 $$C_{AB,i,t,sp|PRJ} = \sum_{j=1}^{J} C_{AB,j,i,t,sp|PRJ} \tag{30}$$
+
+Equation 30 adds the species in each plot (tC).
 
 ```{r}
 #| label: eq30
 plot_total <- plot_species |> summarise(c_ab = sum(c_ab), .by = c(event, stratum_i, plot_sp))
 ```
 
-## EQ31: Stratum mean {#eq31}
+#### EQ31: Stratum Mean {#eq31}
 
 $$C_{AB,i,t|PRJ} = \frac{1}{SP} \times \sum_{sp=1}^{SP} \frac{C_{AB,i,t,sp|PRJ}}{A_{sp}} \tag{31}$$
 
-The sum was divided by all 50 plots, including any without a tree above the cutting limit.
+where $C_{AB,i,t|PRJ}$ is the mean aboveground carbon in stratum $i$ (tC ha^-1^), $A_{sp}$ is the plot area (ha) and $SP$ is the number of plots. The sum was divided by all 50 plots, including any without a tree above the cutting limit.
 
 ```{r}
-#| label: tbl-eq31
-#| tbl-cap: "Mean aboveground carbon at each measurement (tC ha^-1^)."
+#| label: eq31
 stratum_mean <- plot_total |>
   summarise(c_ab_ha = sum(c_ab / a_sp) / n_plots, .by = c(event, stratum_i)) |>
   pivot_wider(names_from = event, values_from = c_ab_ha)
-
-stratum_mean |> show_table()
 ```
 
-## EQ32: Annual growth {#eq32}
+```{r}
+#| label: tbl-eq31
+#| tbl-cap: "Mean aboveground carbon at each measurement (tC ha^-1^)"
+#| echo: false
+mutate(stratum_mean, growth = (t2 - t1) / 5) |>
+  show_table(2, c("Stratum", "First measurement", "Second measurement", "Growth per year"))
+```
+
+#### EQ32: Annual Growth {#eq32}
 
 $$\Delta C_{AB,t|PRJ} = \sum_{i,p} \left(A_{t^*,i,p} \times \frac{C_{AB,i,t2|PRJ} - C_{AB,i,t1|PRJ}}{T}\right) \times \frac{44}{12} \tag{32}$$
 
-where $T$ is the number of years between measurements. The growth rate was multiplied by the area that the baseline would have harvested by each year.
+where $\Delta C_{AB,t|PRJ}$ is the yearly growth (tCO~2~e), $T$ is the number of years between measurements, and $A_{t^*,i,p}$ is the area that the baseline would have harvested by year $t^*$ (ha).
 
 ```{r}
-#| label: tbl-eq32
-#| tbl-cap: "Forest growth in the project scenario (tCO~2~e a year)."
+#| label: eq32
 growth <- ages |>
   left_join(mutate(stratum_mean, growth_ha = (t2 - t1) / 5), by = "stratum_i") |>
   summarise(c_ab_prj = sum(area_ha * growth_ha) * 44 / 12, .by = t)
-
-growth |> head(3) |> show_table(1)
 ```
 
-## EQ33: Fire emissions {#eq33}
+## 4. Natural Disturbance
 
-$$\Delta C_{DIST-FR,t|PRJ} = \sum_{i=1}^{M} A_{burn,i,t} \times B_{i,t|PRJ} \times COMF_i \times G_{g,i} \times 10^{-3} \times GWP_{CH4} \tag{33}$$
+A fire or storm is assumed to strike in the baseline as well. The project therefore counts only the loss of trees that the baseline would already have removed.
 
-where $COMF_i$ is the share of biomass burnt and $G_{g,i}$ is the methane released per kilogram burnt (g). The example used the IPCC defaults for temperate forest, 0.45 and 4.7 [@ipcc2019, volume 4, Tables 2.6 and 2.5]. The methodology prints a warming potential of 21 for methane. The VCS Standard has since required the value of 28 applied here.
-
-The biomass term $B_{i,t|PRJ}$ comes from equation 34, so the fire was computed below it.
-
-## EQ34: Biomass exposed {#eq34}
+#### EQ34: Biomass Exposed {#eq34}
 
 $$B_{i,t|PRJ} = \sum_{j} V_{EX,j,i|BSL} \times BCEF_R \tag{34}$$
 
-This is the biomass that stands in the project scenario but would have been harvested in the baseline. The dummy fire burnt 10 ha of stratum 1 in year 3.
+where $B_{i,t|PRJ}$ is the biomass that stands in the project scenario but would have been harvested in the baseline (t ha^-1^), and $BCEF_R$ is the expansion factor from [equation 3](03-harvested-carbon.qmd#eq3).
+
+#### EQ33: Fire Emissions {#eq33}
+
+$$\Delta C_{DIST-FR,t|PRJ} = \sum_{i=1}^{M} A_{burn,i,t} \times B_{i,t|PRJ} \times COMF_i \times G_{g,i} \times 10^{-3} \times GWP_{CH4} \tag{33}$$
+
+where $\Delta C_{DIST-FR,t|PRJ}$ is the emission from fire (tCO~2~e), $A_{burn,i,t}$ is the area burnt (ha), $COMF_i$ is the share of biomass burnt and $G_{g,i}$ is the methane released (g kg^-1^). The factors were the IPCC defaults for temperate forest [@ipcc2019, volume 4, Tables 2.6 and 2.5].
+
+The methodology prints a warming potential of 21 for methane. The VCS Standard has since required the value of 28 applied here.
 
 ```{r}
-#| label: tbl-eq34
-#| tbl-cap: "Area burnt (ha), biomass exposed (t ha^-1^) and fire emissions (tCO~2~e)."
+#| label: eq33-34
 biomass <- strata |>
   summarise(b_prj = sum(v_ex * bcef_r), c_ab_bsl = sum(c_hb), .by = stratum_i)
 
@@ -104,37 +155,52 @@ biomass <- strata |>
 fire <- tibble(t = 3, stratum_i = factor(1, levels = 1:2), a_burn = 10) |>
   left_join(biomass, by = "stratum_i") |>
   mutate(c_fire = a_burn * b_prj * 0.45 * 4.7 * 1e-3 * gwp[["ch4"]])
-
-fire |> select(t, stratum_i, a_burn, b_prj, c_fire) |> show_table(1)
 ```
 
-## EQ35: Other disturbance {#eq35}
+```{r}
+#| label: tbl-eq33
+#| tbl-cap: "Fire emissions in year 3, dummy data"
+#| echo: false
+fire |> select(t, stratum_i, a_burn, b_prj, c_fire) |>
+  show_table(1, c("Year", "Stratum", "Area burnt (ha)", "Biomass exposed (t ha^-1^)", "Emissions (tCO~2~e)"))
+```
+
+#### EQ35: Other Disturbance {#eq35}
 
 $$\Delta C_{DIST,t|PRJ} = \sum_{i=1}^{M} \left(A_{dist,i,t} \times \sum_{j=1}^{J} C_{AB,i,j|BSL}\right) \times \frac{44}{12} \tag{35}$$
 
-Wind, pests and disease are assumed to kill the whole stand in the year they strike. The harvested biomass stock from equation 3 stood in for $C_{AB,i,j|BSL}$. The dummy storm felled 5 ha of stratum 2 in year 4.
+where $\Delta C_{DIST,t|PRJ}$ is the loss to wind, pests or disease (tCO~2~e), and $A_{dist,i,t}$ is the area disturbed (ha). Such events are assumed to kill the whole stand in the year they strike. The harvested biomass stock from equation 3 stood in for $C_{AB,i,j|BSL}$.
 
 ```{r}
-#| label: tbl-eq35
-#| tbl-cap: "Area felled by the storm (ha), carbon stock (tC ha^-1^) and loss (tCO~2~e)."
+#| label: eq35
 storm <- tibble(t = 4, stratum_i = factor(2, levels = 1:2), a_dist = 5) |>
   left_join(biomass, by = "stratum_i") |>
   mutate(c_storm = a_dist * c_ab_bsl * 44 / 12)
-
-storm |> select(t, stratum_i, a_dist, c_ab_bsl, c_storm) |> show_table(1)
 ```
 
-## EQ36: No logging {#eq36}
+```{r}
+#| label: tbl-eq35
+#| tbl-cap: "Storm losses in year 4, dummy data"
+#| echo: false
+storm |> select(t, stratum_i, a_dist, c_ab_bsl, c_storm) |>
+  show_table(1, c("Year", "Stratum", "Area felled (ha)", "Carbon stock (tC ha^-1^)", "Loss (tCO~2~e)"))
+```
+
+## 5. Illegal Logging
+
+A project interviews the communities around the forest every two years to learn whether illegal logging is likely. Equation 36 applies where it is not. Where it is, stumps are surveyed in the zone that loggers can reach, and equation 37 applies.
+
+#### EQ36: No Illegal Logging {#eq36}
 
 $$\Delta C_{DIST-IL,t|PRJ} = 0 \tag{36}$$
 
-Where interviews with surrounding communities, or limited field sampling, find no illegal logging, the loss is zero.
-
-## EQ37: Illegal logging {#eq37}
+#### EQ37: Illegal Logging Losses {#eq37}
 
 $$\Delta C_{DIST-IL,t|PRJ} = \sum_{i=1}^{M} \left(A_{DIST-IL,i} \times \frac{C_{DIST-IL,i,t|PRJ}}{AP_i}\right) \times \left(1 + \frac{V_{EX,INF,j,i|BSL}}{V_{EX,j,i|BSL}}\right) + C_{FUEL} \times \frac{C_{DIST-IL,t|PRJ}}{\sum_{i=1}^{I} C_{EX,i|BSL} \times \frac{44}{12} \times A_i} \tag{37}$$
 
-The first term scales the carbon found in sampled stumps up to the area that loggers can reach. The second adds fuel emissions in proportion. The dummy survey covered 3 per cent of a 20 ha access zone in stratum 1 and found stumps worth 2 tCO~2~e. Sampling runs every five years, so the result was divided by five.
+where $\Delta C_{DIST-IL,t|PRJ}$ is the loss to illegal logging (tCO~2~e) and $A_{DIST-IL,i}$ is the zone that loggers can reach (ha). $C_{DIST-IL,i,t|PRJ}$ is the carbon found in sampled stumps (tCO~2~e) and $AP_i$ is the area surveyed (ha).
+
+The first term scales the sampled carbon up to the whole zone, with an allowance for clearing. The second adds fuel emissions in proportion. Sampling runs every five years, so the result was divided by five.
 
 ```{r}
 #| label: eq37
@@ -152,11 +218,15 @@ c_illegal <- (sum(il$c_il * (1 + il$inf_ratio)) + fuel$c_fuel[1] * sum(il$c_il) 
 round(c_illegal, 2)
 ```
 
-The loss is in tCO~2~e a year.
+The example lost `r num(c_illegal, 1)` tCO~2~e a year to illegal logging.
 
-## EQ38: Project change {#eq38}
+## 6. Results
+
+#### EQ38: Annual Project Change {#eq38}
 
 $$\Delta C_{NET,t|PRJ} = \Delta C_{AB,t|PRJ} - \left(\Delta C_{DIST-FR,t|PRJ} + \Delta C_{DIST,t|PRJ} + \Delta C_{DIST-IL,t|PRJ}\right) \tag{38}$$
+
+where $\Delta C_{NET,t|PRJ}$ is the net change in the project scenario in year $t$ (tCO~2~e). It is growth minus the three losses.
 
 ```{r}
 #| label: eq38
@@ -169,19 +239,50 @@ project <- growth |>
     c_net_prj = c_ab_prj - (c_fire + c_storm + c_illegal))
 ```
 
-## EQ39: Project total {#eq39}
+#### EQ39: Total Project Change {#eq39}
 
 $$\Delta C_{NET|PRJ} = \sum_{t=1}^{t^*} \Delta C_{NET,t|PRJ} \tag{39}$$
 
+Equation 39 adds the yearly changes since the start (tCO~2~e).
+
+```{r}
+#| label: eq39
+project <- project |> mutate(c_net_prj_total = cumsum(c_net_prj))
+```
+
 ```{r}
 #| label: tbl-eq39
-#| tbl-cap: "Growth, losses and net change in the project scenario (tCO~2~e)."
-project <- project |> mutate(c_net_prj_total = cumsum(c_net_prj))
-
-project |> filter(t %in% c(1:5, 10, 20, 30)) |> show_table(1)
+#| tbl-cap: "Growth, losses and net change in the project scenario, dummy data (tCO~2~e)"
+#| echo: false
+project |> filter(t %in% c(1:5, 10, 20, 30)) |>
+  show_table(0, c("Year", "Growth", "Fire", "Storm", "Illegal logging", "Net change", "Total since the start"))
 ```
+
+```{r}
+#| label: fig-project
+#| fig-cap: "Net change in the project scenario by year. The storm in year 4 outweighed growth."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+ggplot(project, aes(t, c_net_prj)) +
+  geom_col(fill = green) +
+  geom_hline(yintercept = 0) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(x = "Project year", y = expression("Net change (t" * CO[2] * "e a year)")) +
+  theme_guide()
+ggsave("assets/outputs/07-project.png", width = 6, height = 4, dpi = 110)
+```
+
+Growth rose each year, because one more parcel would have been logged in the baseline. The storm turned year 4 into a net loss of `r num(-project$c_net_prj[4])` tCO~2~e. Fire and illegal logging were small beside growth.
 
 ```{r}
 #| label: save-project
 save(project, plot_total, file = "data/07-project.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

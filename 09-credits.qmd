@@ -1,19 +1,49 @@
-# Carbon Credits
+---
+title: "VM0010: Carbon Credits"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for setting the buffer contribution and issuing Verified Carbon Units, following equations 43 to 46 in section 8.6 of [VM0010 (V1.4)](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf).
+keywords:
+  - Buffer pool
+  - Non-permanence risk
+  - Verified Carbon Units
+---
 
 {{< include _setup.qmd >}}
 
-This chapter turns reductions and removals into Verified Carbon Units. Equations 43 to 46 come from section 8.6 of the methodology. They hold back a share of each year's result in a buffer account shared by all projects, against the risk that stored carbon is later lost.
+## 1. Introduction
+
+Carbon stored in a forest can be lost again to fire, storms or logging. Verra therefore holds back a share of each project's credits in a buffer account shared by all projects. The rest are issued as Verified Carbon Units, each worth one tonne of carbon dioxide.
+
+This chapter works through equations 43 to 46. It sets the buffer for removals and for reductions, then subtracts each from the results of the [Reductions](08-reductions.qmd) chapter. The two kinds of credit are kept apart throughout.
+
+## 2. Input Data
+
+| Parameter | Value | Unit | Source |
+|:--|--:|:--|:--|
+| Non-permanence risk rating, $NPR_{\%}$ | 15 | per cent | Dummy value |
+
+: Input parameter for the credit calculation. {#tbl-inputs}
+
+A project takes its rating from Verra's Non-Permanence Risk Tool, which scores internal, external and natural risks.
 
 ```{r}
 #| label: load
 load("data/08-reductions.rda")
 ```
 
-## EQ43: Removals buffer {#eq43}
+## 3. Buffer Contribution
+
+The buffer is a share of the change in carbon stocks. Fuel emissions are left out, because avoided fuel use cannot be reversed.
+
+#### EQ43: Removals Buffer {#eq43}
 
 $$Bu_{CR,t^*} = \left[MAX(0, \Delta C_{NET|PRJ}) - MAX(0, \Delta C_{NET|BSL,t^*})\right] \times NPR_{\%} \tag{43}$$
 
-where $NPR_{\%}$ is the project's non-permanence risk rating, set to a dummy value of 15 per cent.
+where $Bu_{CR,t^*}$ is the number of removal credits held back in year $t^*$ (tCO~2~e), and $NPR_{\%}$ is the risk rating.
 
 ```{r}
 #| label: eq43
@@ -22,58 +52,76 @@ npr <- 0.15
 credits <- credits |> mutate(bu_cr = (pmax(0, c_net_prj) - pmax(0, ghg_bsl)) * npr)
 ```
 
-## EQ44: Reductions buffer {#eq44}
+#### EQ44: Reductions Buffer {#eq44}
 
 $$Bu_{ER,t^*} = \left[MIN(0, \Delta C_{NET|PRJ}) - MIN(0, \Delta C_{NET|BSL,t^*})\right] \times NPR_{\%} \tag{44}$$
+
+where $Bu_{ER,t^*}$ is the number of reduction credits held back (tCO~2~e).
 
 ```{r}
 #| label: eq44
 credits <- credits |> mutate(bu_er = (pmin(0, c_net_prj) - pmin(0, ghg_bsl)) * npr)
 ```
 
-## EQ45: Removal credits {#eq45}
+## 4. Results
+
+#### EQ45: Removal Credits {#eq45}
 
 $$VCU_{CR,t^*} = CR_{t^*} - Bu_{CR,t^*} \tag{45}$$
+
+where $VCU_{CR,t^*}$ is the number of credits issued for removals in year $t^*$.
 
 ```{r}
 #| label: eq45
 credits <- credits |> mutate(vcu_cr = cr - bu_cr)
 ```
 
-## EQ46: Reduction credits {#eq46}
+#### EQ46: Reduction Credits {#eq46}
 
 $$VCU_{ER,t^*} = ER_{t^*} - Bu_{ER,t^*} \tag{46}$$
 
+where $VCU_{ER,t^*}$ is the number of credits issued for emission reductions in year $t^*$.
+
+```{r}
+#| label: eq46
+credits <- credits |> mutate(vcu_er = er - bu_er)
+```
+
 ```{r}
 #| label: tbl-eq46
-#| tbl-cap: "Reductions, removals, buffer credits and Verified Carbon Units by project year (tCO~2~e)."
-credits <- credits |> mutate(vcu_er = er - bu_er)
-
-credits |>
-  filter(t %in% c(1:5, 8:10, 20, 30)) |>
-  select(t, er, bu_er, vcu_er, cr, bu_cr, vcu_cr) |>
-  show_table(0)
+#| tbl-cap: "Results, buffer and credits by project year, dummy data (tCO~2~e)"
+#| echo: false
+credits |> filter(t %in% c(1:5, 8:10, 20, 30)) |> select(t, er, bu_er, vcu_er, cr, bu_cr, vcu_cr) |>
+  show_table(0, c("Year", "Reductions", "Reductions buffer", "Reduction credits", "Removals", "Removals buffer", "Removal credits"))
 ```
 
 ```{r}
 #| label: fig-credits
-#| fig-cap: "Verified Carbon Units in the first eight project years of the worked example."
-#| fig-width: 7
-#| fig-height: 3.5
+#| fig-cap: "Verified Carbon Units in the first eight project years."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
 credits |>
   filter(t <= 8) |>
   select(t, Reductions = vcu_er, Removals = vcu_cr) |>
   pivot_longer(-t) |>
-  ggplot(aes(t, value, fill = name)) +
+  ggplot(aes(factor(t), value, fill = name)) +
   geom_col() +
   geom_hline(yintercept = 0) +
-  scale_fill_manual(values = c(Reductions = "#4C7A5D", Removals = "#D9A441")) +
+  scale_fill_manual(values = c(Reductions = green, Removals = gold)) +
   scale_y_continuous(labels = scales::comma) +
   labs(x = "Project year", y = expression("Credits (t" * CO[2] * "e a year)"), fill = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme_guide()
+ggsave("assets/outputs/09-credits.png", width = 6, height = 4, dpi = 110)
 ```
 
-In year 1 the example earned `r format(round(credits$vcu_er[1]), big.mark = ",")` reduction credits and `r format(round(credits$vcu_cr[1]), big.mark = ",")` removal credits. The figure stops at year 8, because removals fell below zero from year 9, as [chapter 8](08-reductions.qmd#annual-results) explains.
+In year 1 the example earned `r num(credits$vcu_er[1])` reduction credits and `r num(credits$vcu_cr[1])` removal credits. The figure stops at year 8, because removals fell below zero from year 9, as the [Reductions](08-reductions.qmd) chapter explains.
 
-Every credit figure in this book came from dummy inputs and describes no real project.
+Every input to these credits except the tree data and published factors was a dummy value, so the result describes no real project.
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
+```

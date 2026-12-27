@@ -1,23 +1,51 @@
-# Harvested Carbon
+---
+title: "VM0010: Harvested Carbon"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A workflow for estimating the carbon in harvested timber, extracted logs and logging slash, following equations 3 to 7 in sections 8.1.1 and 8.1.2 of [VM0010 (V1.4)](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf).
+keywords:
+  - Timber harvest plan
+  - Logging slash
+  - Expansion factors
+---
 
 {{< include _setup.qmd >}}
 
-This chapter turns timber volume into carbon. Equations 3 and 4, from section 8.1.1 of the methodology, give the carbon harvested and the carbon taken to market. Equations 5 to 7, from section 8.1.2, give the carbon left in the forest as dead wood.
+## 1. Introduction
+
+Logging moves carbon out of the living forest in two ways. Some leaves as logs, and the rest stays behind as slash, meaning dead branches, stumps and damaged trees. VM0010 estimates both for the baseline scenario, because they are the emissions that protection avoids.
+
+This chapter works through equations 3 to 7. It applies a harvest plan to the timber volumes, then converts volume to carbon in whole trees and in extracted logs. It then estimates the slash, including neighbouring trees damaged by felling and trees cleared for roads.
+
+The harvest plan is a dummy one. The conversion factors came from the IPCC, and the logging damage factor came from a study of hardwood stands in West Virginia.
+
+## 2. Input Data
+
+| Parameter | Value | Unit | Source |
+|:--|--:|:--|:--|
+| Volume felled as timber | 95 | per cent | Dummy value |
+| Volume cleared for roads and landings | 5 | per cent | Dummy value |
+| Cleared timber made into products, $F_{V,INF,HWP}$ | 0.8 | fraction | Dummy value |
+| Expansion factor, $BCEF_R$ | 1.17 | t m^-3^ | IPCC 2006, volume 4, Table 4.5 |
+| Carbon fraction, $CF_j$ | 0.5 | tC per t | VM0010 v1.4 default |
+| Logging damage factor, $F_{RSD}$ | 0.13 | fraction | Lamson et al. 1985, Table 1 |
+
+: Input parameters for the harvested carbon calculation. {#tbl-inputs}
 
 ```{r}
 #| label: load
 load("data/02-inventory.rda")
 ```
 
-## Harvest plan
+#### Harvest Plan
 
-The timber harvest plan sets how much of the merchantable volume is cut. It also states how much is cleared for roads, skid trails and log landings. The example assumed that 95 per cent of the volume was felled as timber, and that the other 5 per cent was cleared for roads and landings.
-
-The plan then splits the cleared volume with the fraction $F_{V,INF,HWP}$, the share processed into wood products. The example used 0.8. Where a project has no credible estimate, the methodology assumes that all cleared timber is processed into sawnwood. All three percentages are dummy values.
+The timber harvest plan sets how much of the merchantable volume is cut each year, within legal limits. It also states how much is cleared for roads, skid trails and log landings. The plan then splits the cleared volume into timber made into wood products and timber left on site. Where a project has no credible estimate, the methodology assumes that all cleared timber is made into sawnwood.
 
 ```{r}
-#| label: tbl-plan
-#| tbl-cap: "Harvest plan volumes for the three largest species in each stratum (m^3^ ha^-1^)."
+#| label: plan
 f_v_inf_hwp <- 0.8
 
 strata <- stratum_volume |>
@@ -26,17 +54,25 @@ strata <- stratum_volume |>
     v_inf = v_ji * 0.05,
     v_ex_inf = v_inf * f_v_inf_hwp,
     v_notex_inf = v_inf * (1 - f_v_inf_hwp))
-
-strata |> slice_max(v_ji, n = 3, by = stratum_i) |> show_table()
 ```
 
-## EQ3: Harvested biomass {#eq3}
+```{r}
+#| label: tbl-plan
+#| tbl-cap: "Harvest plan volumes for the three largest species in each stratum, dummy data (m^3^ ha^-1^)"
+#| echo: false
+strata |> slice_max(v_ji, n = 3, by = stratum_i) |> select(stratum_i, species_j, v_ji, v_ex, v_ex_inf, v_notex_inf) |>
+  show_table(2, c("Stratum", "Species", "Merchantable", "Felled as timber", "Cleared and used", "Cleared and left"))
+```
+
+## 3. Harvested Timber
+
+#### EQ3: Harvested Biomass {#eq3}
 
 $$C_{HB,j,i|BSL} = (V_{EX,j,i|BSL} + V_{EX,INF,j,i|BSL}) \times BCEF_R \times CF_j \tag{3}$$
 
-where $V_{EX}$ is the timber extracted and $V_{EX,INF}$ is the timber extracted while building roads and landings. $CF_j$ is the carbon fraction, set to the methodology default of 0.5.
+where $C_{HB,j,i|BSL}$ is the carbon in harvested trees of species $j$ in stratum $i$ (tC ha^-1^). $V_{EX}$ is the timber extracted (m^3^ ha^-1^) and $V_{EX,INF}$ is the timber extracted while building roads and landings (m^3^ ha^-1^). $CF_j$ is the carbon fraction.
 
-$BCEF_R$ converts the volume removed into the biomass of whole trees (t m^-3^). The example used 1.17, the IPCC default for temperate hardwoods with 100 to 200 m^3^ per hectare [@ipcc2006forest, Table 4.5]. Both strata fell within that range.
+$BCEF_R$ converts the volume removed into the biomass of whole trees, including branches and tops. The example used the IPCC default for temperate hardwoods with 100 to 200 m^3^ per hectare [@ipcc2006forest, Table 4.5]. Both strata fell within that range.
 
 ```{r}
 #| label: eq3
@@ -49,38 +85,38 @@ cf <- 0.5
 strata <- strata |> mutate(c_hb = (v_ex + v_ex_inf) * bcef_r * cf)
 ```
 
-## EQ4: Extracted carbon {#eq4}
+#### EQ4: Extracted Carbon {#eq4}
 
 $$C_{EX,j,i|BSL} = (V_{EX,j,i|BSL} + V_{EX,INF,j,i|BSL}) \times D_j \times CF_j \tag{4}$$
 
-where $D_j$ is the wood density of species $j$. Equation 4 counts only the logs that leave the forest, so it is smaller than equation 3.
+where $C_{EX,j,i|BSL}$ is the carbon in the logs taken to market (tC ha^-1^) and $D_j$ is the wood density of species $j$ (t m^-3^). Equation 4 counts only the logs that leave the forest, so it is smaller than equation 3.
 
 ```{r}
-#| label: tbl-eq4
-#| tbl-cap: "Harvested and extracted carbon for the three largest species in each stratum (tC ha^-1^)."
+#| label: eq4
 strata <- strata |>
   left_join(distinct(merchantable, species_j, d), by = "species_j") |>
   mutate(c_ex = (v_ex + v_ex_inf) * d * cf)
-
-strata |>
-  slice_max(v_ji, n = 3, by = stratum_i) |>
-  select(stratum_i, species_j, v_ex, d, c_hb, c_ex) |>
-  show_table()
 ```
 
-## EQ5: Logging slash {#eq5}
+```{r}
+#| label: tbl-eq4
+#| tbl-cap: "Harvested and extracted carbon for the three largest species in each stratum"
+#| echo: false
+strata |> slice_max(v_ji, n = 3, by = stratum_i) |> select(stratum_i, species_j, v_ex, d, c_hb, c_ex) |>
+  show_table(2, c("Stratum", "Species", "Timber (m^3^ ha^-1^)", "Wood density (t m^-3^)", "Harvested (tC ha^-1^)", "Extracted (tC ha^-1^)"))
+```
 
-$$\Delta C_{DWSLASH,i,p|BSL} = \sum_{j=1}^{J} \left[C_{HB,j,i|BSL} - C_{EX,j,i|BSL} + C_{RSD,j,i|BSL} + C_{notHB,inf,j,i|BSL}\right] \tag{5}$$
+## 4. Logging Slash
 
-Slash is the dead wood left on the forest floor. It has three parts, the unextracted remains of harvested trees, neighbouring trees damaged by felling, and trees cleared for roads and left to decay. The last two come from equations 6 and 7, so equation 5 was computed after them.
-
-## EQ6: Damaged trees {#eq6}
+#### EQ6: Damaged Trees {#eq6}
 
 $$C_{RSD,j,i|BSL} = C_{EX,j,i|BSL} \times F_{RSD|BSL} \tag{6}$$
 
-where $F_{RSD|BSL}$ is the carbon in damaged trees for each tonne of carbon extracted. The methodology lists five values, all from tropical forests, from 1.74 to 3.10. The example used 0.13, derived from a study of selection cutting in four hardwood stands in West Virginia [@lamson1985, Table 1].
+where $C_{RSD,j,i|BSL}$ is the carbon in neighbouring trees broken or uprooted by felling (tC ha^-1^), and $F_{RSD|BSL}$ is the carbon damaged for each tonne extracted.
 
-For every 640 cubic feet per acre marked for cutting, logging destroyed 53 and left 33 bent or leaning. Dividing the damaged 86 by 640 gives 0.13. The study measured wood volume, so the example assumed that damaged and harvested trees had similar wood density. The ratio leaves out the branches of damaged trees, which makes the baseline emissions smaller.
+The methodology lists five values of $F_{RSD}$, all from tropical forests, from 1.74 to 3.10. The example used 0.13, derived from a study of selection cutting in four hardwood stands in West Virginia [@lamson1985, Table 1]. For every 640 cubic feet per acre marked for cutting, logging destroyed 53 and left 33 bent or leaning. Dividing the damaged 86 by 640 gives 0.13.
+
+The study measured wood volume, so the example assumed that damaged and harvested trees had similar wood density. The ratio leaves out the branches of damaged trees, which makes the baseline emissions smaller.
 
 ```{r}
 #| label: eq6
@@ -92,31 +128,73 @@ f_rsd <- round((53 + 33) / 640, 2)
 strata <- strata |> mutate(c_rsd = c_ex * f_rsd)
 ```
 
-## EQ7: Cleared trees {#eq7}
+#### EQ7: Cleared Trees {#eq7}
 
 $$C_{notHB,inf,j,i|BSL} = V_{notEX,inf,j,i|BSL} \times BCEF_R \times CF_j \tag{7}$$
 
-where $V_{notEX,inf}$ is the timber cleared for roads and landings and left on site.
+where $C_{notHB,inf,j,i|BSL}$ is the carbon in trees cleared for roads and landings and left to decay (tC ha^-1^), and $V_{notEX,inf}$ is their volume (m^3^ ha^-1^).
 
 ```{r}
 #| label: eq7
 strata <- strata |> mutate(c_nothb_inf = v_notex_inf * bcef_r * cf)
 ```
 
-With equations 6 and 7 in place, equation 5 was computed for each stratum.
+#### EQ5: Total Slash {#eq5}
+
+$$\Delta C_{DWSLASH,i,p|BSL} = \sum_{j=1}^{J} \left[C_{HB,j,i|BSL} - C_{EX,j,i|BSL} + C_{RSD,j,i|BSL} + C_{notHB,inf,j,i|BSL}\right] \tag{5}$$
+
+where $\Delta C_{DWSLASH,i,p|BSL}$ is the carbon in slash in stratum $i$ of land parcel $p$ (tC ha^-1^). It adds the unextracted parts of harvested trees, the damaged trees and the cleared trees, across all species.
 
 ```{r}
-#| label: tbl-eq5
-#| tbl-cap: "Logging slash in each stratum and its parts (tC ha^-1^)."
+#| label: eq5
 slash <- strata |>
   summarise(
     c_hb = sum(c_hb), c_ex = sum(c_ex), c_rsd = sum(c_rsd), c_nothb_inf = sum(c_nothb_inf),
     c_dwslash = sum(c_hb - c_ex + c_rsd + c_nothb_inf), .by = stratum_i)
-
-slash |> show_table(1)
 ```
+
+## 5. Results
+
+```{r}
+#| label: tbl-eq5
+#| tbl-cap: "Harvested carbon and logging slash in each stratum (tC ha^-1^)"
+#| echo: false
+slash |>
+  show_table(1, c("Stratum", "Harvested", "Extracted", "Damaged", "Cleared and left", "Total slash"))
+```
+
+```{r}
+#| label: fig-slash
+#| fig-cap: "Carbon moved by logging in each stratum, by where it ends up."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+slash |>
+  transmute(
+    stratum = paste("Stratum", stratum_i),
+    `Extracted logs` = c_ex,
+    `Branches and tops` = c_hb - c_ex,
+    `Damaged trees` = c_rsd,
+    `Cleared trees` = c_nothb_inf) |>
+  pivot_longer(-stratum) |>
+  ggplot(aes(stratum, value, fill = name)) +
+  geom_col(width = 0.5) +
+  scale_fill_manual(values = c("Extracted logs" = green, "Branches and tops" = gold, "Damaged trees" = red, "Cleared trees" = grey)) +
+  labs(x = NULL, y = "Carbon (tC per ha)", fill = NULL) +
+  theme_guide()
+ggsave("assets/outputs/03-harvested-carbon.png", width = 6, height = 4, dpi = 110)
+```
+
+Slash came to `r num(slash$c_dwslash[slash$stratum_i == 1], 1)` tC per hectare in stratum 1 and `r num(slash$c_dwslash[slash$stratum_i == 2], 1)` in stratum 2. Most of it was branches and tops. The methodology lets slash decay evenly over ten years, which the [Baseline](06-baseline.qmd) chapter applies.
 
 ```{r}
 #| label: save-harvest
 save(strata, slash, bcef_r, cf, file = "data/03-harvested-carbon.rda")
+```
+
+#### Runtime Info
+
+```{r}
+#| label: runtime
+sessionInfo()
 ```

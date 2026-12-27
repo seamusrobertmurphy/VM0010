@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Seamus Murphy">
 
-<title>VM0010</title>
+<title>VM0010: Improved Forest Management Guide – VM0010</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -21,37 +20,17 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./02-inventory.html" rel="next">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -61,13 +40,13 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b6f7b7aba29469065f71d2209a3941cd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -89,109 +68,228 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-chapters .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
 
-<meta property="og:title" content="VM0010">
-<meta property="og:description" content="Improved Forest Management, Logged to Protected Forest">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0010/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
+    const options = {
+      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-chapters'] = new List('listing-chapters', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="VM0010: Improved Forest Management Guide – VM0010">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0010/assets/verra-logo.webp">
 <meta property="og:site_name" content="VM0010">
+<meta property="og:image:alt" content="Verra logo">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked nav-fixed slimcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">VM0010</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./02-inventory.html"> 
+<span class="menu-text">Inventory</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./03-harvested-carbon.html"> 
+<span class="menu-text">Harvest</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./04-wood-products.html"> 
+<span class="menu-text">Products</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./05-fuel-emissions.html"> 
+<span class="menu-text">Fuel</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./06-baseline.html"> 
+<span class="menu-text">Baseline</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./07-project.html"> 
+<span class="menu-text">Project</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./08-reductions.html"> 
+<span class="menu-text">Reductions</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./09-credits.html"> 
+<span class="menu-text">Credits</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Home</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">VM0010</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/seamusrobertmurphy/VM0010" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Forest Inventory</span></span></a>
+ <span class="menu-text">Inventory</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-harvested-carbon.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Harvested Carbon</span></span></a>
+ <span class="menu-text">Harvest</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-wood-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wood Products</span></span></a>
+ <span class="menu-text">Products</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-fuel-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fuel Emissions</span></span></a>
+ <span class="menu-text">Fuel</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-baseline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Baseline Emissions</span></span></a>
+ <span class="menu-text">Baseline</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Project</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-reductions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Net Reductions</span></span></a>
+ <span class="menu-text">Reductions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-credits.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Credits</span></span></a>
+ <span class="menu-text">Credits</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -199,14 +297,14 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -216,44 +314,20 @@ div.csl-indent {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
-   
-  <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">1</span> Overview</a>
-  <ul class="collapse">
-  <li><a href="#example-data" id="toc-example-data" class="nav-link" data-scroll-target="#example-data">Example data</a></li>
-  <li><a href="#eligibility" id="toc-eligibility" class="nav-link" data-scroll-target="#eligibility">Eligibility</a></li>
-  <li><a href="#project-boundary" id="toc-project-boundary" class="nav-link" data-scroll-target="#project-boundary">Project boundary</a></li>
-  <li><a href="#baseline-choice" id="toc-baseline-choice" class="nav-link" data-scroll-target="#baseline-choice">Baseline choice</a></li>
-  <li><a href="#additionality" id="toc-additionality" class="nav-link" data-scroll-target="#additionality">Additionality</a></li>
-  <li><a href="#monitoring" id="toc-monitoring" class="nav-link" data-scroll-target="#monitoring">Monitoring</a></li>
-  <li><a href="#verra-corrections" id="toc-verra-corrections" class="nav-link" data-scroll-target="#verra-corrections">Verra corrections</a></li>
-  <li><a href="#equation-index" id="toc-equation-index" class="nav-link" data-scroll-target="#equation-index">Equation index</a></li>
-  </ul></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">VM0010</h1>
-<p class="subtitle lead">Improved Forest Management, Logged to Protected Forest</p>
+<h1 class="title">VM0010: Improved Forest Management Guide</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
-          </div>
-  </div>
     
   
     
@@ -264,427 +338,224 @@ div.csl-indent {
 </header>
 
 
-<section id="overview" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Overview</h1>
-<p>This book works through every equation of VM0010 version 1.4, in R, on an example dataset. <a href="https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf">VM0010</a> is Verra’s methodology for forests that would have been logged and are protected instead. It credits the emissions avoided by not logging, and the carbon the forest stores as it keeps growing.</p>
-<p>Chapters 2 to 9 follow the order of the equations in the methodology. Each chapter saves its results for the next one to load. This page summarises the rules that carry no equations, from sections 4 to 9 of the methodology.</p>
-<section id="example-data" class="level2">
-<h2 class="anchored" data-anchor-id="example-data">Example data</h2>
-<p>The example is a dummy project in a Virginia hardwood forest. The tree diameters and species are real measurements from the Smithsonian forest plot at Front Royal. The plots, strata, harvest schedule, fuel use, fire and storm are invented. Defaults for temperate forest came from the IPCC and from the methodology.</p>
-<p>One default came from outside the methodology, which lists damage to neighbouring trees for tropical forests only. <a href="./03-harvested-carbon.html#eq6">Equation 6</a> used a value from hardwood stands in West Virginia <span class="citation" data-cites="lamson1985">(<a href="references.html#ref-lamson1985" role="doc-biblioref">Lamson, Smith, and Miller 1985</a>)</span>.</p>
-</section>
-<section id="eligibility" class="level2">
-<h2 class="anchored" data-anchor-id="eligibility">Eligibility</h2>
-<p>The baseline scenario must be planned selective logging, and the allowable harvest must be estimated from a forest inventory. The boundaries of the forest must be clearly defined and documented.</p>
-<p>The methodology does not apply in any of these cases.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><img src="assets/verra-logo.webp" class="home-logo img-fluid" alt="Verra logo"></p>
+</div></div><p>Guide to Verra’s <a href="https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf">VM0010 (V1.4)</a> methodology for forests that would have been logged and are protected instead. Every numbered equation is worked in R on a dummy project, built from real tree measurements in a Virginia hardwood forest.</p>
 <ol type="1">
-<li>The project area includes planted forests.</li>
-<li>The project scenario includes commercial timber harvest, or activities that degrade the forest.</li>
-<li>The baseline scenario includes conversion to managed plantations.</li>
-<li>The project is in wetlands or peatlands.</li>
-<li>The project is in a location where VM0045 is applicable.</li>
+<li><p><strong>Timber Volumes.</strong> Merchantable timber is measured in sample plots and a harvest plan is applied.</p></li>
+<li><p><strong>Baseline Scenario.</strong> Carbon is tracked through logging slash, wood products, fuel use and regrowth, as if the forest had been logged.</p></li>
+<li><p><strong>Project Scenario.</strong> Growth of the protected forest is measured, and losses from fire, storms and illegal logging are subtracted.</p></li>
+<li><p><strong>Credit Calculation.</strong> Leakage, uncertainty and the buffer contribution are deducted, which gives the credits issued each year.</p></li>
 </ol>
-<p>The legal right to harvest must exist before the project starts, and a government body must have issued it. The project must also show intent to harvest. It can do this with a government-approved timber management plan. It can also show that the site resembles forests harvested in the country within the past two years, within commercial reach of transport and a mill or port.</p>
-</section>
-<section id="project-boundary" class="level2">
-<h2 class="anchored" data-anchor-id="project-boundary">Project boundary</h2>
-<p>The geographic boundary is fixed for the whole crediting period. A monitoring period lasts between one and ten years.</p>
-<div id="tbl-pools-included" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pools-included-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1.1: Carbon pools, VM0010 v1.4, Table 1, page 11.
-</figcaption>
-<div aria-describedby="tbl-pools-included-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Carbon pool</th>
-<th style="text-align: left;">Included</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Aboveground trees</td>
-<td style="text-align: left;">Yes</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Logging slash</td>
-<td style="text-align: left;">Yes, in the baseline</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Harvested wood products</td>
-<td style="text-align: left;">Yes</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Aboveground non-tree vegetation</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Belowground biomass</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Naturally occurring dead wood</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Litter</td>
-<td style="text-align: left;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Soil organic carbon</td>
-<td style="text-align: left;">No</td>
-</tr>
-</tbody>
-</table>
+<div id="listing-chapters" class="quarto-listing quarto-listing-container-default">
+<div class="list quarto-listing-default">
+<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333590" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1058">
+<div class="thumbnail"><a href="./02-inventory.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/02-inventory.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./02-inventory.html" class="no-external">Forest Inventory</a>
+</h3>
+<div class="delink listing-description"><a href="./02-inventory.html" class="no-external">
+<p>Merchantable timber volume from sample plots, equations 1 and 2.</p>
+</a></div>
 </div>
-</figure>
+<div class="metadata">
+<a href="./02-inventory.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
 </div>
-<p>Methane from burning biomass is counted. Emissions from fossil fuels are optional, and are counted only where they test as significant.</p>
-</section>
-<section id="baseline-choice" class="level2">
-<h2 class="anchored" data-anchor-id="baseline-choice">Baseline choice</h2>
-<p>The project models its baseline in one of two ways. A historical baseline applies where the harvesting agent has at least five years of management records. The records must also show that its practices met legal requirements and gave above average financial returns. All other projects use a common practice baseline, built from legal requirements and from reference areas already under harvest.</p>
-<p>Both paths use the same equations. They differ in where the data come from. Both rest on a timber harvest plan, which sets the species, volumes, areas and years of harvest.</p>
-</section>
-<section id="additionality" class="level2">
-<h2 class="anchored" data-anchor-id="additionality">Additionality</h2>
-<p>The project must show that it would not have happened without carbon finance. It does this with the most recent version of Verra’s tool VT0001.</p>
-</section>
-<section id="monitoring" class="level2">
-<h2 class="anchored" data-anchor-id="monitoring">Monitoring</h2>
-<p>At each verification, the project measures tree diameters and the area of each stratum. It also records burnt areas, signs of illegal logging and the merchantable share of biomass. Trees are remeasured in permanent plots every five years, or preferably every three.</p>
-</section>
-<section id="verra-corrections" class="level2">
-<h2 class="anchored" data-anchor-id="verra-corrections">Verra corrections</h2>
-<p>Verra has issued two sets of corrections to version 1.4, and this book applies both. In September 2025 it removed the averaging of baseline emissions over the crediting period <span class="citation" data-cites="verra2025correction">(<a href="references.html#ref-verra2025correction" role="doc-biblioref">Verra 2025</a>)</span>. This changed <a href="./06-baseline.html">chapter 6</a>. In September 2026 it removed a division by 44/12 from <a href="./05-fuel-emissions.html#eq12">equation 12</a> and corrected the brackets in <a href="./08-reductions.html#eq40">equations 40 and 41</a> <span class="citation" data-cites="verra2026corrections">(<a href="references.html#ref-verra2026corrections" role="doc-biblioref">Verra 2026</a>)</span>.</p>
-</section>
-<section id="equation-index" class="level2">
-<h2 class="anchored" data-anchor-id="equation-index">Equation index</h2>
-<div id="tbl-index" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1.2: The 48 numbered equations of VM0010 v1.4 and where each is worked.
-</figcaption>
-<div aria-describedby="tbl-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: right;">Equation</th>
-<th style="text-align: left;">Quantity</th>
-<th style="text-align: left;">Methodology section</th>
-<th style="text-align: left;">Chapter</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;"><a href="./02-inventory.html#eq1">1</a></td>
-<td style="text-align: left;">Plot volume</td>
-<td style="text-align: left;">8.1.1</td>
-<td style="text-align: left;"><a href="./02-inventory.html">Forest Inventory</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./02-inventory.html#eq2">2</a></td>
-<td style="text-align: left;">Stratum volume</td>
-<td style="text-align: left;">8.1.1</td>
-<td style="text-align: left;"><a href="./02-inventory.html">Forest Inventory</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./03-harvested-carbon.html#eq3">3</a></td>
-<td style="text-align: left;">Harvested biomass</td>
-<td style="text-align: left;">8.1.1</td>
-<td style="text-align: left;"><a href="./03-harvested-carbon.html">Harvested Carbon</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./03-harvested-carbon.html#eq4">4</a></td>
-<td style="text-align: left;">Extracted carbon</td>
-<td style="text-align: left;">8.1.1</td>
-<td style="text-align: left;"><a href="./03-harvested-carbon.html">Harvested Carbon</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./03-harvested-carbon.html#eq5">5</a></td>
-<td style="text-align: left;">Logging slash</td>
-<td style="text-align: left;">8.1.2</td>
-<td style="text-align: left;"><a href="./03-harvested-carbon.html">Harvested Carbon</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./03-harvested-carbon.html#eq6">6</a></td>
-<td style="text-align: left;">Damaged trees</td>
-<td style="text-align: left;">8.1.2</td>
-<td style="text-align: left;"><a href="./03-harvested-carbon.html">Harvested Carbon</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./03-harvested-carbon.html#eq7">7</a></td>
-<td style="text-align: left;">Cleared trees</td>
-<td style="text-align: left;">8.1.2</td>
-<td style="text-align: left;"><a href="./03-harvested-carbon.html">Harvested Carbon</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./04-wood-products.html#eq8">8</a></td>
-<td style="text-align: left;">Extracted stock</td>
-<td style="text-align: left;">8.1.3</td>
-<td style="text-align: left;"><a href="./04-wood-products.html">Wood Products</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./04-wood-products.html#eq9">9</a></td>
-<td style="text-align: left;">Harvest loss</td>
-<td style="text-align: left;">8.1.3</td>
-<td style="text-align: left;"><a href="./04-wood-products.html">Wood Products</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./04-wood-products.html#eq10">10</a></td>
-<td style="text-align: left;">Product store</td>
-<td style="text-align: left;">8.1.3</td>
-<td style="text-align: left;"><a href="./04-wood-products.html">Wood Products</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./04-wood-products.html#eq11">11</a></td>
-<td style="text-align: left;">Retired products</td>
-<td style="text-align: left;">8.1.3</td>
-<td style="text-align: left;"><a href="./04-wood-products.html">Wood Products</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq12">12</a></td>
-<td style="text-align: left;">Fuel total</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq13">13</a></td>
-<td style="text-align: left;">Harvesting</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq14">14</a></td>
-<td style="text-align: left;">Hauling</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq15">15</a></td>
-<td style="text-align: left;">Truck trips</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq16">16</a></td>
-<td style="text-align: left;">Transport distance</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq17">17</a></td>
-<td style="text-align: left;">Transport emissions</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq18">18</a></td>
-<td style="text-align: left;">Mill electricity</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq19">19</a></td>
-<td style="text-align: left;">Grid emissions</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq20">20</a></td>
-<td style="text-align: left;">Generator size</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq21">21</a></td>
-<td style="text-align: left;">Generator emissions</td>
-<td style="text-align: left;">8.1.4</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./06-baseline.html#eq22">22</a></td>
-<td style="text-align: left;">Forest regrowth</td>
-<td style="text-align: left;">8.1.5</td>
-<td style="text-align: left;"><a href="./06-baseline.html">Baseline Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./06-baseline.html#eq23">23</a></td>
-<td style="text-align: left;">Year one</td>
-<td style="text-align: left;">8.1.6</td>
-<td style="text-align: left;"><a href="./06-baseline.html">Baseline Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./06-baseline.html#eq24">24</a></td>
-<td style="text-align: left;">Years 2-10</td>
-<td style="text-align: left;">8.1.6</td>
-<td style="text-align: left;"><a href="./06-baseline.html">Baseline Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./06-baseline.html#eq25">25</a></td>
-<td style="text-align: left;">Years 11-20</td>
-<td style="text-align: left;">8.1.6</td>
-<td style="text-align: left;"><a href="./06-baseline.html">Baseline Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./06-baseline.html#eq26">26</a></td>
-<td style="text-align: left;">Regrowth gain</td>
-<td style="text-align: left;">8.1.6</td>
-<td style="text-align: left;"><a href="./06-baseline.html">Baseline Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./06-baseline.html#eq27">27</a></td>
-<td style="text-align: left;">Baseline change</td>
-<td style="text-align: left;">8.1.6</td>
-<td style="text-align: left;"><a href="./06-baseline.html">Baseline Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./06-baseline.html#eq28">28</a></td>
-<td style="text-align: left;">Baseline CO<sub>2</sub>e</td>
-<td style="text-align: left;">8.1.6</td>
-<td style="text-align: left;"><a href="./06-baseline.html">Baseline Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./07-project.html#eq29">29</a></td>
-<td style="text-align: left;">Plot carbon</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./07-project.html#eq30">30</a></td>
-<td style="text-align: left;">Plot total</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./07-project.html#eq31">31</a></td>
-<td style="text-align: left;">Stratum mean</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./07-project.html#eq32">32</a></td>
-<td style="text-align: left;">Annual growth</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./07-project.html#eq33">33</a></td>
-<td style="text-align: left;">Fire emissions</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./07-project.html#eq34">34</a></td>
-<td style="text-align: left;">Biomass exposed</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./07-project.html#eq35">35</a></td>
-<td style="text-align: left;">Other disturbance</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./07-project.html#eq36">36</a></td>
-<td style="text-align: left;">No logging</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./07-project.html#eq37">37</a></td>
-<td style="text-align: left;">Illegal logging</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./07-project.html#eq38">38</a></td>
-<td style="text-align: left;">Project change</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./07-project.html#eq39">39</a></td>
-<td style="text-align: left;">Project total</td>
-<td style="text-align: left;">8.2</td>
-<td style="text-align: left;"><a href="./07-project.html">Project Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./08-reductions.html#eq40">40</a></td>
-<td style="text-align: left;">Emission reductions</td>
-<td style="text-align: left;">8.4</td>
-<td style="text-align: left;"><a href="./08-reductions.html">Net Reductions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./08-reductions.html#eq41">41</a></td>
-<td style="text-align: left;">Carbon removals</td>
-<td style="text-align: left;">8.4</td>
-<td style="text-align: left;"><a href="./08-reductions.html">Net Reductions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./08-reductions.html#eq42">42</a></td>
-<td style="text-align: left;">Total uncertainty</td>
-<td style="text-align: left;">8.5</td>
-<td style="text-align: left;"><a href="./08-reductions.html">Net Reductions</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./09-credits.html#eq43">43</a></td>
-<td style="text-align: left;">Removals buffer</td>
-<td style="text-align: left;">8.6</td>
-<td style="text-align: left;"><a href="./09-credits.html">Carbon Credits</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./09-credits.html#eq44">44</a></td>
-<td style="text-align: left;">Reductions buffer</td>
-<td style="text-align: left;">8.6</td>
-<td style="text-align: left;"><a href="./09-credits.html">Carbon Credits</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./09-credits.html#eq45">45</a></td>
-<td style="text-align: left;">Removal credits</td>
-<td style="text-align: left;">8.6</td>
-<td style="text-align: left;"><a href="./09-credits.html">Carbon Credits</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./09-credits.html#eq46">46</a></td>
-<td style="text-align: left;">Reduction credits</td>
-<td style="text-align: left;">8.6</td>
-<td style="text-align: left;"><a href="./09-credits.html">Carbon Credits</a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq47">47</a></td>
-<td style="text-align: left;">Gas conversion</td>
-<td style="text-align: left;">Appendix 1</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><a href="./05-fuel-emissions.html#eq48">48</a></td>
-<td style="text-align: left;">Fuel factor</td>
-<td style="text-align: left;">Appendix 2</td>
-<td style="text-align: left;"><a href="./05-fuel-emissions.html">Fuel Emissions</a></td>
-</tr>
-</tbody>
-</table>
+<div class="listing-author">
+Seamus Murphy
 </div>
-</figure>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333590" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1172">
+<div class="thumbnail"><a href="./03-harvested-carbon.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/03-harvested-carbon.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./03-harvested-carbon.html" class="no-external">Harvested Carbon</a>
+</h3>
+<div class="delink listing-description"><a href="./03-harvested-carbon.html" class="no-external">
+<p>Carbon in harvested trees, extracted logs and logging slash, equations 3 to 7.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./03-harvested-carbon.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
+</div>
+<div class="listing-author">
+Seamus Murphy
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333590" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="768">
+<div class="thumbnail"><a href="./04-wood-products.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/04-wood-products.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./04-wood-products.html" class="no-external">Wood Products</a>
+</h3>
+<div class="delink listing-description"><a href="./04-wood-products.html" class="no-external">
+<p>Carbon stored in and released from wood products, equations 8 to 11.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./04-wood-products.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
+</div>
+<div class="listing-author">
+Seamus Murphy
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333600" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1484">
+<div class="thumbnail"><a href="./05-fuel-emissions.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/05-fuel-emissions.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./05-fuel-emissions.html" class="no-external">Fuel Emissions</a>
+</h3>
+<div class="delink listing-description"><a href="./05-fuel-emissions.html" class="no-external">
+<p>Fuel and electricity used in logging, transport and milling, equations 12 to 21, 47 and 48.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./05-fuel-emissions.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
+</div>
+<div class="listing-author">
+Seamus Murphy
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333600" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1021">
+<div class="thumbnail"><a href="./06-baseline.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/06-baseline.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./06-baseline.html" class="no-external">Baseline Emissions</a>
+</h3>
+<div class="delink listing-description"><a href="./06-baseline.html" class="no-external">
+<p>Yearly emissions had the forest been logged, equations 22 to 28.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./06-baseline.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
+</div>
+<div class="listing-author">
+Seamus Murphy
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333600" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1578">
+<div class="thumbnail"><a href="./07-project.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/07-project.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./07-project.html" class="no-external">Project Emissions</a>
+</h3>
+<div class="delink listing-description"><a href="./07-project.html" class="no-external">
+<p>Growth of the protected forest, less fire, storms and illegal logging, equations 29 to 39.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./07-project.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
+</div>
+<div class="listing-author">
+Seamus Murphy
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333600" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1173">
+<div class="thumbnail"><a href="./08-reductions.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/08-reductions.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./08-reductions.html" class="no-external">Net Reductions</a>
+</h3>
+<div class="delink listing-description"><a href="./08-reductions.html" class="no-external">
+<p>Leakage, uncertainty, emission reductions and removals, equations 40 to 42.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./08-reductions.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
+</div>
+<div class="listing-author">
+Seamus Murphy
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="7" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798331333610" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="512">
+<div class="thumbnail"><a href="./09-credits.html" class="no-external">
+
+<img loading="lazy" src="assets/outputs/09-credits.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./09-credits.html" class="no-external">Carbon Credits</a>
+</h3>
+<div class="delink listing-description"><a href="./09-credits.html" class="no-external">
+<p>Buffer contribution and Verified Carbon Units, equations 43 to 46.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./09-credits.html" class="no-external">
+<div class="listing-date">
+Dec 26, 2026
+</div>
+<div class="listing-author">
+Seamus Murphy
+</div>
+</a>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
-<div id="ref-lamson1985" class="csl-entry" role="listitem">
-Lamson, Neil I., H. Clay Smith, and Gary W. Miller. 1985. <span>“Logging Damage Using an Individual-Tree Selection Practice in <span>Appalachian</span> Hardwood Stands.”</span> <em>Northern Journal of Applied Forestry</em> 2 (4): 117–20. <a href="https://doi.org/10.1093/njaf/2.4.117">https://doi.org/10.1093/njaf/2.4.117</a>.
-</div>
-<div id="ref-verra2025correction" class="csl-entry" role="listitem">
-Verra. 2025. <span>“Correction to Versions 1.2–1.4 of <span>VM0010</span> Methodology for Improved Forest Management: Conversion from Logged to Protected Forest.”</span> Verra. <a href="https://verra.org/wp-content/uploads/2026/09/VM0010_v1.2-1.4_Correction_06112026.pdf">https://verra.org/wp-content/uploads/2026/09/VM0010_v1.2-1.4_Correction_06112026.pdf</a>.
-</div>
-<div id="ref-verra2026corrections" class="csl-entry" role="listitem">
-———. 2026. <span>“Corrections and Clarifications to <span>VM0010</span> Improved Forest Management: Conversion from Logged to Protected Forest, V1.3 and V1.4.”</span> Verra. <a href="https://verra.org/wp-content/uploads/2026/09/VM0010_v1.3-1.4_Corrections_and_Clarifications_09042026.pdf">https://verra.org/wp-content/uploads/2026/09/VM0010_v1.3-1.4_Corrections_and_Clarifications_09042026.pdf</a>.
-</div>
-</div>
-</section>
-</section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1086,15 +957,6 @@ Verra. 2025. <span>“Correction to Versions 1.2–1.4 of <span>VM0010</span> Me
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./02-inventory.html" class="pagination-link" aria-label="Forest Inventory">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Forest Inventory</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1103,7 +965,7 @@ Verra. 2025. <span>“Correction to Versions 1.2–1.4 of <span>VM0010</span> Me
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

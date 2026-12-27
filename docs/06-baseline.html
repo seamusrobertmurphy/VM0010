@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Baseline scenario, Decay functions, Forest regrowth">
 
-<title>6&nbsp; Baseline Emissions – VM0010</title>
+<title>VM0010: Baseline Emissions – VM0010</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -79,14 +82,11 @@ div.csl-indent {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./07-project.html" rel="next">
-<link href="./05-fuel-emissions.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -96,13 +96,13 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b6f7b7aba29469065f71d2209a3941cd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4876484ddca65814c9b8406cfa2ec7ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -124,8 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -157,109 +155,167 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="6&nbsp; Baseline Emissions – VM0010">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0010/06-baseline_files/figure-html/fig-baseline-1.png">
+<meta property="og:title" content="VM0010: Baseline Emissions – VM0010">
+<meta property="og:description" content="A workflow for combining slash decay, wood products and regrowth into yearly baseline emissions, following equations 22 to 28 in sections 8.1.5 and 8.1.6 of VM0010 (V1.4).">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0010/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0010">
-<meta property="og:image:height" content="672">
-<meta property="og:image:width" content="1344">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">VM0010</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./02-inventory.html"> 
+<span class="menu-text">Inventory</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./03-harvested-carbon.html"> 
+<span class="menu-text">Harvest</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./04-wood-products.html"> 
+<span class="menu-text">Products</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./05-fuel-emissions.html"> 
+<span class="menu-text">Fuel</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./06-baseline.html"> 
+<span class="menu-text">Baseline</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./07-project.html"> 
+<span class="menu-text">Project</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./08-reductions.html"> 
+<span class="menu-text">Reductions</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./09-credits.html"> 
+<span class="menu-text">Credits</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <div class="dropdown">
+      <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-github"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010">
+            Source Code
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/VM0010/issues">
+            Report a Bug
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/seamusrobertmurphy/">
+            Repo Collection
+            </a>
+          </li>
+      </ul>
+    </div>
+    <a href="https://linkedin.com/in/seamusrobertmurphy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-baseline.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Baseline Emissions</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-baseline.html">Baseline</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">VM0010</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/seamusrobertmurphy/VM0010" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-inventory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Forest Inventory</span></span></a>
+ <span class="menu-text">Inventory</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-harvested-carbon.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Harvested Carbon</span></span></a>
+ <span class="menu-text">Harvest</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-wood-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wood Products</span></span></a>
+ <span class="menu-text">Products</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-fuel-emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fuel Emissions</span></span></a>
+ <span class="menu-text">Fuel</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-baseline.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Baseline Emissions</span></span></a>
+ <span class="menu-text">Baseline</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07-project.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Project Emissions</span></span></a>
+ <span class="menu-text">Project</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-reductions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Net Reductions</span></span></a>
+ <span class="menu-text">Reductions</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-credits.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Carbon Credits</span></span></a>
+ <span class="menu-text">Credits</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Appendices</span></a>
+ <span class="menu-text">Appendix</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -267,14 +323,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Data Audit</span></span></a>
+  <a href="./equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Equations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References</span></a>
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Audit</span></a>
   </div>
 </li>
       </ul>
@@ -285,198 +341,247 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
+    <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#eq22" id="toc-eq22" class="nav-link active" data-scroll-target="#eq22">EQ22: Forest regrowth</a></li>
-  <li><a href="#parcel-ages" id="toc-parcel-ages" class="nav-link" data-scroll-target="#parcel-ages">Parcel ages</a></li>
-  <li><a href="#eq23" id="toc-eq23" class="nav-link" data-scroll-target="#eq23">EQ23: Year one</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#input-data" id="toc-input-data" class="nav-link" data-scroll-target="#input-data">2. Input Data</a>
+  <ul>
+  <li><a href="#parcel-ages" id="toc-parcel-ages" class="nav-link" data-scroll-target="#parcel-ages">Parcel Ages</a></li>
+  </ul></li>
+  <li><a href="#forest-regrowth" id="toc-forest-regrowth" class="nav-link" data-scroll-target="#forest-regrowth">3. Forest Regrowth</a>
+  <ul>
+  <li><a href="#eq22" id="toc-eq22" class="nav-link" data-scroll-target="#eq22">EQ22: Regrowth per Hectare</a></li>
+  <li><a href="#eq26" id="toc-eq26" class="nav-link" data-scroll-target="#eq26">EQ26: Regrowth Gain</a></li>
+  </ul></li>
+  <li><a href="#harvest-losses" id="toc-harvest-losses" class="nav-link" data-scroll-target="#harvest-losses">4. Harvest Losses</a>
+  <ul>
+  <li><a href="#eq23" id="toc-eq23" class="nav-link" data-scroll-target="#eq23">EQ23: First Year</a></li>
   <li><a href="#eq24" id="toc-eq24" class="nav-link" data-scroll-target="#eq24">EQ24: Years 2-10</a></li>
   <li><a href="#eq25" id="toc-eq25" class="nav-link" data-scroll-target="#eq25">EQ25: Years 11-20</a></li>
-  <li><a href="#eq26" id="toc-eq26" class="nav-link" data-scroll-target="#eq26">EQ26: Regrowth gain</a></li>
-  <li><a href="#eq27" id="toc-eq27" class="nav-link" data-scroll-target="#eq27">EQ27: Baseline change</a></li>
-  <li><a href="#eq28" id="toc-eq28" class="nav-link" data-scroll-target="#eq28">EQ28: Baseline CO<sub>2</sub>e</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">5. Results</a>
+  <ul>
+  <li><a href="#eq27" id="toc-eq27" class="nav-link" data-scroll-target="#eq27">EQ27: Baseline Carbon Change</a></li>
+  <li><a href="#eq28" id="toc-eq28" class="nav-link" data-scroll-target="#eq28">EQ28: Baseline Emissions</a></li>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/06-baseline.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Baseline Emissions</span></h1>
+<h1 class="title">VM0010: Baseline Emissions</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A workflow for combining slash decay, wood products and regrowth into yearly baseline emissions, following equations 22 to 28 in sections 8.1.5 and 8.1.6 of <a href="https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf">VM0010 (V1.4)</a>.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Baseline scenario, Decay functions, Forest regrowth</p>
+  </div>
+</div>
 
 </header>
 
 
-<p>This chapter adds up the baseline scenario, in which the forest is logged. Equation 22, from section 8.1.5 of the methodology, gives the regrowth after harvest. Equations 23 to 28, from section 8.1.6, combine the losses and gains in each year.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>The baseline is what would have happened without the project. Here that means the forest is logged, slash rots, wood products are thrown away and the cleared land slowly regrows. Protection earns credit only for emissions that this baseline would have caused.</p>
+<p>This chapter works through equations 22 to 28. It sets the rate of regrowth, then groups each logged parcel by the years since it was cut. It adds the losses for each age group, subtracts regrowth and converts the result to carbon dioxide.</p>
+<p>Slash and wood products release carbon over many years, so each year of the project carries losses from every parcel logged so far. Verra corrected this section in September 2025. Baseline emissions are no longer averaged over the crediting period, and each year carries its own losses <span class="citation" data-cites="verra2025correction">(<a href="#ref-verra2025correction" role="doc-biblioref">Verra 2025</a>)</span>.</p>
+</section>
+<section id="input-data" class="level2">
+<h2 class="anchored" data-anchor-id="input-data">2. Input Data</h2>
+<div id="tbl-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Input parameters for the baseline calculation.
+</figcaption>
+<div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Regrowth of dry matter</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: left;">t ha<sup>-1</sup> a year</td>
+<td style="text-align: left;">IPCC 2019, volume 4, Table 4.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carbon fraction, <span class="math inline">\(CF\)</span></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: left;">tC per t</td>
+<td style="text-align: left;">VM0010 v1.4 default</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Decay time of slash</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">years</td>
+<td style="text-align: left;">VM0010 v1.4, section 8.1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Release time of retired products</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: left;">years</td>
+<td style="text-align: left;">VM0010 v1.4, section 8.1.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Area logged each year</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: left;">ha</td>
+<td style="text-align: left;">Dummy value</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/04-wood-products.rda"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/05-fuel-emissions.rda"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data/03-harvested-carbon.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<section id="eq22" class="level2">
-<h2 class="anchored" data-anchor-id="eq22">EQ22: Forest regrowth</h2>
+<section id="parcel-ages" class="level4">
+<h4 class="anchored" data-anchor-id="parcel-ages">Parcel Ages</h4>
+<p>Each parcel was placed in an age class for every project year. A parcel logged this year has an age of 1.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ages <span class="ot">&lt;-</span> schedule <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expand_grid</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(harvest_year <span class="sc">&lt;=</span> t) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age =</span> t <span class="sc">-</span> harvest_year <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(pools, <span class="at">by =</span> <span class="st">"stratum_i"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="forest-regrowth" class="level2">
+<h2 class="anchored" data-anchor-id="forest-regrowth">3. Forest Regrowth</h2>
+<section id="eq22" class="level4">
+<h4 class="anchored" data-anchor-id="eq22">EQ22: Regrowth per Hectare</h4>
 <p><span class="math display">\[C_{RG,i,p|BSL} = RGR_i \times t^* \tag{22}\]</span></p>
-<p>where <span class="math inline">\(RGR_i\)</span> is the regrowth rate after harvest (tC ha<sup>-1</sup> yr<sup>-1</sup>) and <span class="math inline">\(t^*\)</span> is the number of years since the project started. The example used 2.09 t of dry matter per hectare a year. This is the IPCC default for North American temperate mountain forest older than 20 years <span class="citation" data-cites="ipcc2019">(<a href="references.html#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 4.9)</span>.</p>
+<p>where <span class="math inline">\(C_{RG,i,p|BSL}\)</span> is the carbon taken up by regrowth (tC ha<sup>-1</sup>). <span class="math inline">\(RGR_i\)</span> is the regrowth rate after harvest (tC ha<sup>-1</sup> a year) and <span class="math inline">\(t^*\)</span> is the number of years since the project started. The rate was the IPCC default for North American temperate mountain forest older than 20 years <span class="citation" data-cites="ipcc2019">(<a href="#ref-ipcc2019" role="doc-biblioref">IPCC 2019, vol. 4</a>, Table 4.9)</span>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Aboveground net biomass growth in natural forests, 2019 Refinement, volume 4, chapter 4, Table 4.9, page 4.37</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>rgr <span class="ot">&lt;-</span> <span class="fl">2.09</span> <span class="sc">*</span> cf</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>years <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">c_rg =</span> rgr <span class="sc">*</span> t)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>years <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">3</span>) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="tbl-eq22" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq22-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.1: Regrowth since the project start (tC ha<sup>-1</sup>).
-</figcaption>
-<div aria-describedby="tbl-eq22-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
-<thead>
-<tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_rg</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1.04</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2.09</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3.13</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</figure>
-</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Aboveground net biomass growth in natural forests, 2019 Refinement, volume 4, chapter 4, Table 4.9, page 4.37</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>rgr <span class="ot">&lt;-</span> <span class="fl">2.09</span> <span class="sc">*</span> cf</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>years <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">c_rg =</span> rgr <span class="sc">*</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="parcel-ages" class="level2">
-<h2 class="anchored" data-anchor-id="parcel-ages">Parcel ages</h2>
-<p>Verra corrected section 8.1 of the methodology in September 2025. Baseline emissions are no longer averaged over the crediting period, and each year carries its own losses <span class="citation" data-cites="verra2025correction">(<a href="references.html#ref-verra2025correction" role="doc-biblioref">Verra 2025</a>)</span>. Each parcel was therefore placed in an age class for every project year.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ages <span class="ot">&lt;-</span> schedule <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expand_grid</span>(<span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(harvest_year <span class="sc">&lt;=</span> t) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age =</span> t <span class="sc">-</span> harvest_year <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(pools, <span class="at">by =</span> <span class="st">"stratum_i"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="eq23" class="level2">
-<h2 class="anchored" data-anchor-id="eq23">EQ23: Year one</h2>
-<p><span class="math display">\[\Delta C_{NET|BSL(1)} = \sum_{i,p} A_{1,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \Delta C_{WP0,i,p|BSL} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right) \tag{23}\]</span></p>
-<p>In its first year, a logged parcel loses a tenth of its slash and all of its short-lived wood carbon. It also loses a twentieth of the carbon in products retired later.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>net_1 <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(age <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">net_1 =</span> <span class="fu">sum</span>(area_ha <span class="sc">*</span> (c_dwslash <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span> c_wp0 <span class="sc">+</span> c_wp100 <span class="sc">/</span> <span class="dv">20</span>)), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="eq24" class="level2">
-<h2 class="anchored" data-anchor-id="eq24">EQ24: Years 2-10</h2>
-<p><span class="math display">\[\Delta C_{NET|BSL(2-10)} = \sum_{i,p} A_{2-10,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right) \tag{24}\]</span></p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>net_2_10 <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(age, <span class="dv">2</span>, <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">net_2_10 =</span> <span class="fu">sum</span>(area_ha <span class="sc">*</span> (c_dwslash <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span> c_wp100 <span class="sc">/</span> <span class="dv">20</span>)), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="eq25" class="level2">
-<h2 class="anchored" data-anchor-id="eq25">EQ25: Years 11-20</h2>
-<p><span class="math display">\[\Delta C_{NET|BSL(11-20)} = \sum_{i,p} A_{11-20,i,p} \times \frac{\Delta C_{WP100,i,p|BSL}}{20} \tag{25}\]</span></p>
-<p>The methodology treats slash as fully decayed after 10 years, so only wood products remain.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>net_11_20 <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(age, <span class="dv">11</span>, <span class="dv">20</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">net_11_20 =</span> <span class="fu">sum</span>(area_ha <span class="sc">*</span> c_wp100 <span class="sc">/</span> <span class="dv">20</span>), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="eq26" class="level2">
-<h2 class="anchored" data-anchor-id="eq26">EQ26: Regrowth gain</h2>
+<section id="eq26" class="level4">
+<h4 class="anchored" data-anchor-id="eq26">EQ26: Regrowth Gain</h4>
 <p><span class="math display">\[\Delta C_{NET|BSL(1+)} = \sum_{i,p} A_{t^*,i,p} \times \Delta C_{RG,i|BSL} \tag{26}\]</span></p>
-<p>where <span class="math inline">\(A_{t^*,i,p}\)</span> is the total area harvested up to year <span class="math inline">\(t^*\)</span>. Version 1.4 multiplies that whole area by <span class="math inline">\(t^*\)</span> years of regrowth, including parcels logged that year. The table sets this, <code>net_rg</code>, beside a single year of regrowth, <code>one_year</code>, which was the form used in version 1.3. The printed version 1.4 form was carried forward, because it gave the smaller baseline loss.</p>
+<p>where <span class="math inline">\(\Delta C_{NET|BSL(1+)}\)</span> is the carbon gained by regrowth on all logged land (tC), and <span class="math inline">\(A_{t^*,i,p}\)</span> is the total area harvested up to year <span class="math inline">\(t^*\)</span> (ha).</p>
+<p>Version 1.4 multiplies that whole area by <span class="math inline">\(t^*\)</span> years of regrowth, including parcels logged that year. Version 1.3 used a single year of regrowth. The example carried the printed version 1.4 form forward, because it gave the smaller baseline loss.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>regrowth <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">area_cum =</span> <span class="fu">sum</span>(area_ha), <span class="at">.by =</span> t) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(years, <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">net_rg =</span> area_cum <span class="sc">*</span> c_rg, <span class="at">one_year =</span> area_cum <span class="sc">*</span> rgr)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>regrowth <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>)) <span class="sc">|&gt;</span> <span class="fu">show_table</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>regrowth <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">area_cum =</span> <span class="fu">sum</span>(area_ha), <span class="at">.by =</span> t) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(years, <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">net_rg =</span> area_cum <span class="sc">*</span> c_rg, <span class="at">one_year =</span> area_cum <span class="sc">*</span> rgr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq26" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.2: Regrowth gain under versions 1.4 and 1.3 of the methodology (tC a year).
+Table&nbsp;2: Yearly regrowth gain under two versions of the methodology (tC)
 </figcaption>
 <div aria-describedby="tbl-eq26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">area_cum</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_rg</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">net_rg</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">one_year</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Area logged so far (ha)</th>
+<th style="text-align: right;">Regrowth (tC ha<sup>-1</sup>)</th>
+<th style="text-align: right;">Gain, version 1.4</th>
+<th style="text-align: right;">Gain, version 1.3</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">1.04</td>
-<td style="text-align: right;">104.5</td>
-<td style="text-align: right;">104.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">104</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">500</td>
-<td style="text-align: right;">5.22</td>
-<td style="text-align: right;">2,612.5</td>
-<td style="text-align: right;">522.5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2,612</td>
+<td style="text-align: right;">522</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">1,000</td>
-<td style="text-align: right;">10.45</td>
-<td style="text-align: right;">10,450.0</td>
-<td style="text-align: right;">1,045.0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10,450</td>
+<td style="text-align: right;">1,045</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">2,000</td>
-<td style="text-align: right;">20.90</td>
-<td style="text-align: right;">41,800.0</td>
-<td style="text-align: right;">2,090.0</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">41,800</td>
+<td style="text-align: right;">2,090</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">30</td>
 <td style="text-align: right;">3,000</td>
-<td style="text-align: right;">31.35</td>
-<td style="text-align: right;">94,050.0</td>
-<td style="text-align: right;">3,135.0</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">94,050</td>
+<td style="text-align: right;">3,135</td>
 </tr>
 </tbody>
 </table>
@@ -486,10 +591,46 @@ Table&nbsp;6.2: Regrowth gain under versions 1.4 and 1.3 of the methodology (tC 
 </div>
 </div>
 </section>
-<section id="eq27" class="level2">
-<h2 class="anchored" data-anchor-id="eq27">EQ27: Baseline change</h2>
+</section>
+<section id="harvest-losses" class="level2">
+<h2 class="anchored" data-anchor-id="harvest-losses">4. Harvest Losses</h2>
+<section id="eq23" class="level4">
+<h4 class="anchored" data-anchor-id="eq23">EQ23: First Year</h4>
+<p><span class="math display">\[\Delta C_{NET|BSL(1)} = \sum_{i,p} A_{1,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \Delta C_{WP0,i,p|BSL} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right) \tag{23}\]</span></p>
+<p>where <span class="math inline">\(A_{1,i,p}\)</span> is the area logged this year (ha). In that year, a parcel loses a tenth of its slash and all of the carbon lost at harvest, <span class="math inline">\(\Delta C_{WP0}\)</span>. It also loses a twentieth of the carbon in products retired later, <span class="math inline">\(\Delta C_{WP100}\)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>net_1 <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(age <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">net_1 =</span> <span class="fu">sum</span>(area_ha <span class="sc">*</span> (c_dwslash <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span> c_wp0 <span class="sc">+</span> c_wp100 <span class="sc">/</span> <span class="dv">20</span>)), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="eq24" class="level4">
+<h4 class="anchored" data-anchor-id="eq24">EQ24: Years 2-10</h4>
+<p><span class="math display">\[\Delta C_{NET|BSL(2-10)} = \sum_{i,p} A_{2-10,i,p} \times \left(\frac{\Delta C_{DWSLASH,i,p|BSL}}{10} + \frac{\Delta C_{WP100,i,p|BSL}}{20}\right) \tag{24}\]</span></p>
+<p>where <span class="math inline">\(A_{2-10,i,p}\)</span> is the area logged between 2 and 10 years ago (ha). Slash and retired products keep releasing carbon at the same yearly rate.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>net_2_10 <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(age, <span class="dv">2</span>, <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">net_2_10 =</span> <span class="fu">sum</span>(area_ha <span class="sc">*</span> (c_dwslash <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span> c_wp100 <span class="sc">/</span> <span class="dv">20</span>)), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="eq25" class="level4">
+<h4 class="anchored" data-anchor-id="eq25">EQ25: Years 11-20</h4>
+<p><span class="math display">\[\Delta C_{NET|BSL(11-20)} = \sum_{i,p} A_{11-20,i,p} \times \frac{\Delta C_{WP100,i,p|BSL}}{20} \tag{25}\]</span></p>
+<p>where <span class="math inline">\(A_{11-20,i,p}\)</span> is the area logged between 11 and 20 years ago (ha). Slash is treated as fully decayed after 10 years, so only wood products remain.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>net_11_20 <span class="ot">&lt;-</span> ages <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(age, <span class="dv">11</span>, <span class="dv">20</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">net_11_20 =</span> <span class="fu">sum</span>(area_ha <span class="sc">*</span> c_wp100 <span class="sc">/</span> <span class="dv">20</span>), <span class="at">.by =</span> t)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">5. Results</h2>
+<section id="eq27" class="level4">
+<h4 class="anchored" data-anchor-id="eq27">EQ27: Baseline Carbon Change</h4>
 <p><span class="math display">\[\Delta C_{NET|BSL,t^*} = \sum_{p=1}^{P} \left[-\Delta C_{NET,p|BSL(1)} - \Delta C_{NET,p|BSL(2-10)} - \Delta C_{NET,p|BSL(11-20)} + \Delta C_{NET,p|BSL(1+)}\right] \tag{27}\]</span></p>
-<p>A negative result is a net loss of carbon from the forest.</p>
+<p>where <span class="math inline">\(\Delta C_{NET|BSL,t^*}\)</span> is the net change in baseline carbon in year <span class="math inline">\(t^*\)</span> (tC). A negative result is a net loss.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> net_1 <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(net_2_10, <span class="at">by =</span> <span class="st">"t"</span>) <span class="sc">|&gt;</span></span>
@@ -498,30 +639,40 @@ Table&nbsp;6.2: Regrowth gain under versions 1.4 and 1.3 of the methodology (tC 
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="fu">coalesce</span>(x, <span class="dv">0</span>)), <span class="at">c_net_bsl =</span> <span class="sc">-</span>net_1 <span class="sc">-</span> net_2_10 <span class="sc">-</span> net_11_20 <span class="sc">+</span> net_rg)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="eq28" class="level2">
-<h2 class="anchored" data-anchor-id="eq28">EQ28: Baseline CO<sub>2</sub>e</h2>
+<section id="eq28" class="level4">
+<h4 class="anchored" data-anchor-id="eq28">EQ28: Baseline Emissions</h4>
 <p><span class="math display">\[GHG_{NET|BSL,t^*} = \Delta C_{NET|BSL,t^*} \times \frac{44}{12} \tag{28}\]</span></p>
+<p>where <span class="math inline">\(GHG_{NET|BSL,t^*}\)</span> is the net change in carbon dioxide equivalents (tCO<sub>2</sub>e), and 44/12 converts carbon to carbon dioxide.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> baseline <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">ghg_bsl =</span> c_net_bsl <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>baseline <span class="sc">|&gt;</span> <span class="fu">filter</span>(t <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span><span class="sc">:</span><span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">30</span>)) <span class="sc">|&gt;</span> <span class="fu">show_table</span>(<span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> baseline <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">ghg_bsl =</span> c_net_bsl <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div id="tbl-eq28" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eq28-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.3: Baseline losses and gains by project year, in tC except the last column, which is in tCO<sub>2</sub>e.
+Table&nbsp;3: Baseline losses and gains by project year
 </figcaption>
 <div aria-describedby="tbl-eq28-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 14%">
+<col style="width: 18%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;" data-quarto-table-cell-role="th">t</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">net_1</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">net_2_10</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">net_11_20</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">net_rg</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">c_net_bsl</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">ghg_bsl</th>
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">First year (tC)</th>
+<th style="text-align: right;">Years 2 to 10 (tC)</th>
+<th style="text-align: right;">Years 11 to 20 (tC)</th>
+<th style="text-align: right;">Regrowth (tC)</th>
+<th style="text-align: right;">Net change (tC)</th>
+<th style="text-align: right;">Net change (tCO<sub>2</sub>e)</th>
 </tr>
 </thead>
 <tbody>
@@ -614,41 +765,76 @@ Table&nbsp;6.3: Baseline losses and gains by project year, in tC except the last
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(baseline, <span class="fu">aes</span>(t, ghg_bsl)) <span class="sc">+</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#4C7A5D"</span>) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma) <span class="sc">+</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Project year"</span>, <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Net change (t"</span> <span class="sc">*</span> CO[<span class="dv">2</span>] <span class="sc">*</span> <span class="st">"e a year)"</span>)) <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-baseline" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="06-baseline_files/figure-html/fig-baseline-1.png" class="img-fluid figure-img" width="672">
+<img src="06-baseline_files/figure-html/fig-baseline-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.1: Net change in baseline carbon by project year. Values below zero are losses.
+Figure&nbsp;1: Net change in baseline carbon by project year. Values below zero are losses.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>The baseline lost 6,370 tCO<sub>2</sub>e in year 1, and losses peaked at 7,807 in year 3. From year 8, the regrowth in equation 26 outweighed them and the baseline became a net gain.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(baseline, ages, <span class="at">file =</span> <span class="st">"data/06-baseline.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(baseline, ages, <span class="at">file =</span> <span class="st">"data/06-baseline.rda"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 15.8.3
+
+Matrix products: default
+BLAS:   /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_CA.UTF-8/en_CA.UTF-8/en_CA.UTF-8/C/en_CA.UTF-8/en_CA.UTF-8
+
+time zone: America/Vancouver
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggplot2_4.0.2 tidyr_1.3.2   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       jsonlite_2.0.0     compiler_4.4.1     tidyselect_1.2.1  
+ [5] textshaping_1.0.5  systemfonts_1.3.2  scales_1.4.0       yaml_2.3.12       
+ [9] fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+[13] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       pillar_1.11.1     
+[17] RColorBrewer_1.1-3 rlang_1.1.7        xfun_0.57          S7_0.2.1          
+[21] otel_0.2.0         cli_3.6.5          withr_3.0.2        magrittr_2.0.4    
+[25] digest_0.6.39      grid_4.4.1         lifecycle_1.0.5    vctrs_0.7.2       
+[29] evaluate_1.0.5     glue_1.8.0         farver_2.1.2       ragg_1.5.1        
+[33] rmarkdown_2.30     purrr_1.2.1        tools_4.4.1        pkgconfig_2.0.3   
+[37] htmltools_0.5.9   </code></pre>
+</div>
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-ipcc2019" class="csl-entry" role="listitem">
 IPCC. 2019. <span>“2019 Refinement to the 2006 <span>IPCC</span> Guidelines for National Greenhouse Gas Inventories.”</span> IPCC, Switzerland. <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html">https://www.ipcc-nggip.iges.or.jp/public/2019rf/index.html</a>.
 </div>
 <div id="ref-verra2025correction" class="csl-entry" role="listitem">
 Verra. 2025. <span>“Correction to Versions 1.2–1.4 of <span>VM0010</span> Methodology for Improved Forest Management: Conversion from Logged to Protected Forest.”</span> Verra. <a href="https://verra.org/wp-content/uploads/2026/09/VM0010_v1.2-1.4_Correction_06112026.pdf">https://verra.org/wp-content/uploads/2026/09/VM0010_v1.2-1.4_Correction_06112026.pdf</a>.
 </div>
-</div>
-</section>
-
-</main> <!-- /main -->
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1048,18 +1234,6 @@ Verra. 2025. <span>“Correction to Versions 1.2–1.4 of <span>VM0010</span> Me
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./05-fuel-emissions.html" class="pagination-link" aria-label="Fuel Emissions">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fuel Emissions</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./07-project.html" class="pagination-link" aria-label="Project Emissions">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Project Emissions</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1068,7 +1242,7 @@ Verra. 2025. <span>“Correction to Versions 1.2–1.4 of <span>VM0010</span> Me
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/seamusrobertmurphy/VM0010/blob/main/06-baseline.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/seamusrobertmurphy/VM0010/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

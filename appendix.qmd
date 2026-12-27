@@ -1,38 +1,52 @@
-# Data Audit
+---
+title: "VM0010: Data Audit"
+date: 2026-12-26
+author:
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351
+abstract: >
+  A check of the example tree data, the full R script of the guide and the software used to build it.
+keywords:
+  - Data quality
+  - Reproducibility
+---
 
 {{< include _setup.qmd >}}
 
-This appendix checks the example inventory from [chapter 2](02-inventory.qmd), then records the software used to build the book.
+## 1. Introduction
+
+This page checks the example tree data from the [Inventory](02-inventory.qmd) chapter. It then saves the code of every chapter as one R script, so that the results can be reproduced.
+
+## 2. Input Data
 
 ```{r}
 #| label: load
 load("data/02-inventory.rda")
 ```
 
-## Inventory checks
-
 ```{r}
-#| label: tbl-audit
-#| tbl-cap: "Missing values, distinct values and range of each inventory variable."
-inventory |>
+#| label: audit
+audit <- inventory |>
   summarise(across(everything(), list(
     missing = \(x) as.character(sum(is.na(x))),
     distinct = \(x) as.character(n_distinct(x)),
     minimum = \(x) if (is.numeric(x)) as.character(round(min(x), 2)) else "",
-    maximum = \(x) if (is.numeric(x)) as.character(round(max(x), 2)) else ""), .names = "{.col}__{.fn}")) |>
-  pivot_longer(everything(), names_to = c("variable", ".value"), names_sep = "__") |>
-  show_table()
+    maximum = \(x) if (is.numeric(x)) as.character(round(max(x), 2)) else ""),
+    .names = "{.col}__{.fn}")) |>
+  pivot_longer(everything(), names_to = c("variable", ".value"), names_sep = "__")
 ```
-
-The R package `dataMaid` writes a longer report on the same data. The code below was not run here.
 
 ```{r}
-#| label: datamaid
-#| eval: false
-dataMaid::makeDataReport(inventory, output = "html", codebook = TRUE, replace = TRUE)
+#| label: tbl-audit
+#| tbl-cap: "Missing values, distinct values and range of each tree variable"
+#| echo: false
+audit |>
+  show_table(2, c("Variable", "Missing", "Distinct", "Minimum", "Maximum"))
 ```
 
-## R script
+No variable had missing values.
+
+## 3. R Script
 
 The code of every chapter was also saved as one script, [`VM0010.R`](https://github.com/seamusrobertmurphy/VM0010/blob/main/VM0010.R).
 
@@ -49,9 +63,9 @@ code <- lapply(chapters, \(chapter) {
 writeLines(unlist(code), "VM0010.R")
 ```
 
-## Session details
+#### Runtime Info
 
 ```{r}
-#| label: session
+#| label: runtime
 sessionInfo()
 ```

@@ -1,0 +1,55 @@
+- title: "Forest Inventory"
+  path: ./02-inventory.qmd
+  image: assets/outputs/02-inventory.png
+  description: "Merchantable timber volume from sample plots, equations 1 and 2."
+  author: Seamus Murphy
+  date: 2026-12-26
+
+- title: "Harvested Carbon"
+  path: ./03-harvested-carbon.qmd
+  image: assets/outputs/03-harvested-carbon.png
+  description: "Carbon in harvested trees, extracted logs and logging slash, equations 3 to 7."
+  author: Seamus Murphy
+  date: 2026-12-26
+
+- title: "Wood Products"
+  path: ./04-wood-products.qmd
+  image: assets/outputs/04-wood-products.png
+  description: "Carbon stored in and released from wood products, equations 8 to 11."
+  author: Seamus Murphy
+  date: 2026-12-26
+
+- title: "Fuel Emissions"
+  path: ./05-fuel-emissions.qmd
+  image: assets/outputs/05-fuel-emissions.png
+  description: "Fuel and electricity used in logging, transport and milling, equations 12 to 21, 47 and 48."
+  author: Seamus Murphy
+  date: 2026-12-26
+
+- title: "Baseline Emissions"
+  path: ./06-baseline.qmd
+  image: assets/outputs/06-baseline.png
+  description: "Yearly emissions had the forest been logged, equations 22 to 28."
+  author: Seamus Murphy
+  date: 2026-12-26
+
+- title: "Project Emissions"
+  path: ./07-project.qmd
+  image: assets/outputs/07-project.png
+  description: "Growth of the protected forest, less fire, storms and illegal logging, equations 29 to 39."
+  author: Seamus Murphy
+  date: 2026-12-26
+
+- title: "Net Reductions"
+  path: ./08-reductions.qmd
+  image: assets/outputs/08-reductions.png
+  description: "Leakage, uncertainty, emission reductions and removals, equations 40 to 42."
+  author: Seamus Murphy
+  date: 2026-12-26
+
+- title: "Carbon Credits"
+  path: ./09-credits.qmd
+  image: assets/outputs/09-credits.png
+  description: "Buffer contribution and Verified Carbon Units, equations 43 to 46."
+  author: Seamus Murphy
+  date: 2026-12-26

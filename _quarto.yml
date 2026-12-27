@@ -1,25 +1,7 @@
 project:
-  type: book
+  type: website
   output-dir: docs
-
-book:
-  title: "VM0010"
-  subtitle: "Improved Forest Management, Logged to Protected Forest"
-  author:
-    - name: Seamus Murphy
-      orcid: 0000-0002-1792-0351
-  site-url: https://seamusrobertmurphy.github.io/VM0010/
-  repo-url: https://github.com/seamusrobertmurphy/VM0010
-  repo-actions: [source, issue]
-  open-graph: true
-  search: true
-  page-navigation: true
-  sidebar:
-    style: docked
-    collapse-level: 1
-  page-footer:
-    left: "[Source](https://github.com/seamusrobertmurphy/VM0010)"
-  chapters:
+  render:
     - index.qmd
     - 02-inventory.qmd
     - 03-harvested-carbon.qmd
@@ -29,20 +11,90 @@ book:
     - 07-project.qmd
     - 08-reductions.qmd
     - 09-credits.qmd
-  appendices:
+    - equations.qmd
     - appendix.qmd
-    - references.qmd
+  resources:
+    - .nojekyll
+
+website:
+  title: "VM0010"
+  site-url: https://seamusrobertmurphy.github.io/VM0010/
+  open-graph: true
+  page-footer:
+    left: "[Source](https://github.com/seamusrobertmurphy/VM0010)"
+  navbar:
+    title: "VM0010"
+    search: true
+    right:
+      - text: "Home"
+        href: index.qmd
+      - text: "Inventory"
+        href: 02-inventory.qmd
+      - text: "Harvest"
+        href: 03-harvested-carbon.qmd
+      - text: "Products"
+        href: 04-wood-products.qmd
+      - text: "Fuel"
+        href: 05-fuel-emissions.qmd
+      - text: "Baseline"
+        href: 06-baseline.qmd
+      - text: "Project"
+        href: 07-project.qmd
+      - text: "Reductions"
+        href: 08-reductions.qmd
+      - text: "Credits"
+        href: 09-credits.qmd
+    tools:
+      - icon: github
+        menu:
+          - text: Source Code
+            href: https://github.com/seamusrobertmurphy/VM0010
+          - text: Report a Bug
+            href: https://github.com/seamusrobertmurphy/VM0010/issues
+          - text: Repo Collection
+            href: https://github.com/seamusrobertmurphy/
+      - icon: linkedin
+        href: https://linkedin.com/in/seamusrobertmurphy
+  sidebar:
+    pinned: true
+    style: "docked"
+    collapse-level: 1
+    contents:
+      - text: "Home"
+        href: index.qmd
+      - text: "Inventory"
+        href: 02-inventory.qmd
+      - text: "Harvest"
+        href: 03-harvested-carbon.qmd
+      - text: "Products"
+        href: 04-wood-products.qmd
+      - text: "Fuel"
+        href: 05-fuel-emissions.qmd
+      - text: "Baseline"
+        href: 06-baseline.qmd
+      - text: "Project"
+        href: 07-project.qmd
+      - text: "Reductions"
+        href: 08-reductions.qmd
+      - text: "Credits"
+        href: 09-credits.qmd
+      - section: "Appendix"
+        contents:
+          - text: "Equations"
+            href: equations.qmd
+          - text: "Data Audit"
+            href: appendix.qmd
 
 bibliography: references.bib
 
 format:
   html:
     theme: [cosmo, styles.scss]
-    number-depth: 1
     toc: true
     toc-location: right
-    toc-depth: 3
-    toc-title: "Contents"
+    toc-title: "**Contents**"
+    toc-depth: 4
+    toc-expand: 4
     code-copy: true
     highlight-style: github
 

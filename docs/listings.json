@@ -1,0 +1,15 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/02-inventory.html",
+      "/03-harvested-carbon.html",
+      "/04-wood-products.html",
+      "/05-fuel-emissions.html",
+      "/06-baseline.html",
+      "/07-project.html",
+      "/08-reductions.html",
+      "/09-credits.html"
+    ]
+  }
+]
