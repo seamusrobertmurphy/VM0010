@@ -11,10 +11,6 @@ listing:
   categories: false
 ---
 
-::: {.column-margin}
-![](assets/verra-logo.webp){.home-logo fig-alt="Verra logo"}
-:::
-
 Guide to Verra's [VM0010 (V1.4)](https://verra.org/wp-content/uploads/2024/10/VM0010_IFM_LtPF_v1.4_Clean_10282024.pdf) methodology for forests that would have been logged and are protected instead. Every numbered equation is worked in R on a dummy project, built from real tree measurements in a Virginia hardwood forest.
 
 1.  **Timber Volumes.** Merchantable timber is measured in sample plots and a harvest plan is applied.
